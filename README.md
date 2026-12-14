@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-73-5fbf3b">
+  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-80-5fbf3b">
   <img alt="Versiones" src="https://img.shields.io/badge/Minecraft-1.8%20→%2026.x-3a4fa0">
   <img alt="Paper" src="https://img.shields.io/badge/Paper-RCON-d97757">
   <img alt="Licencia" src="https://img.shields.io/badge/licencia-Apache%202.0-lightgrey">
@@ -30,6 +30,7 @@
 | 🏰 **Construir** | Formas, edificios listos, letras gigantes, planos diseñados por Claude (incluso desde una imagen), estructuras vanilla, copiar y deshacer. |
 | ☕ **Programar plugins** | Claude escribe plugins en Java, los compila contra los jars de tu propio server, los instala y los prueba. |
 | 📚 **Saber comandos exactos** | La sintaxis oficial de **52 versiones** (1.13 → 26.4), más una referencia de 1.8–1.12. Adapta cada comando a tu versión y elige el Java correcto. |
+| 🎹 **Convertir tu música** | Pasa tu MP3, MP4, video musical, MIDI o tu propia voz cantando a notas de piano, y de ahí a note blocks de Minecraft. Se toca en vivo con letras, partículas y efectos, o como datapack que funciona sin Claude. |
 | 🎭 **Montar shows en vivo** | Un ejemplo completo de 14 actos con minijuegos, puntajes, música por emociones y un jefe final. |
 
 ## Instalación
@@ -65,9 +66,11 @@ Antes de instalar, Claude te va a pedir que aceptes el [EULA de Minecraft](https
 - *"Instala LuckPerms y EssentialsX y configúralos."*
 - *"Haz un plugin que bloquee el PvP cerca del spawn."*
 - *"¿Cómo era el comando de encantar en la 1.8 y cómo es en la 1.21?"*
+- *"Convierte mi cover de `micancion.mp3` en note blocks y tócalo en el escenario con la letra."*
+- *"Pasa estas notas a Minecraft: C4 E4 G4/2 C5."*
 - *"Organiza un show para mis amigos con minijuegos y un jefe final."*
 
-## Herramientas (73)
+## Herramientas (80)
 
 | Área | Herramientas |
 |---|---|
@@ -79,6 +82,7 @@ Antes de instalar, Claude te va a pedir que aceptes el [EULA de Minecraft](https
 | Construcción | `build-shape`, `build-prefab`, `build-blueprint`, `build-text`, `build-fill`, `build-clone`, `build-commands`, `build-undo`, `build-history`, `build-capture`, `blueprint-list`, `place-structure`, `structure-save` |
 | Plugins | `plugin-search`, `plugin-install`, `plugin-list`, `plugin-remove`, `plugin-inspect`, `bridge-install` |
 | Desarrollo de plugins | `plugin-dev-create`, `plugin-dev-write`, `plugin-dev-read`, `plugin-dev-list`, `plugin-dev-build`, `plugin-dev-addon` |
+| Música | `music-import`, `music-notes`, `music-list`, `music-scene-set`, `music-play`, `music-stop`, `music-export-datapack` |
 | Comandos por versión | `mc-version`, `commands-search`, `commands-list`, `commands-diff`, `commands-history`, `commands-validate`, `registry-search`, `gamerules-list` |
 
 La guía detallada de cada herramienta está en [`docs/ia/herramientas.md`](docs/ia/herramientas.md).
@@ -94,6 +98,18 @@ Están en `skills/` y se instalan solas con `install-global`. Le enseñan a Clau
 | `minecraft-plugin-dev` | Escribir, compilar y depurar plugins de Paper |
 | `minecraft-versions` | Usar la sintaxis exacta de cada versión |
 | `minecraft-shows` | Planear, ensayar y dirigir shows en vivo |
+
+## Tu música en note blocks
+
+1. Pon tu pista en `server/music/input`: MP3, MP4, WAV, un video musical, un `.mid`, o tu voz cantando. Si quieres la letra, agrega un `.lrc` o `.srt`.
+2. Pídele a Claude: *"importa `micover.mp3` y conviértelo a note blocks"*. Se generan:
+   - las notas de piano (`.notes.txt`);
+   - un `.mid` que abre en cualquier piano roll (MuseScore, FL Studio…);
+   - la canción lista para Minecraft.
+3. Arma tu escena: instrumentos por pista, transposición, velocidad, escenario, partículas, bossbar, letra sincronizada, rayos o fuegos artificiales en el segundo exacto.
+4. Tócala en vivo (`music-play`) o expórtala como datapack (`/function mcp_music:<cancion>/play`), que funciona aunque Claude esté cerrado.
+
+Funciona mejor con una sola voz o un instrumento. Para canciones completas, `separate:true` separa la voz con [demucs](https://github.com/facebookresearch/demucs), y `mode:"poly"` saca acordes con [basic-pitch](https://github.com/spotify/basic-pitch); los dos son opcionales y corren en tu PC. Necesitas [ffmpeg](https://ffmpeg.org) (`winget install Gyan.FFmpeg`). Usa música propia, tus covers o canciones que tengas derecho a usar.
 
 ## Ejemplo: un show en vivo dirigido por IA
 
@@ -111,7 +127,7 @@ Incluye el código del plugin **SuperShow**, los constructores del escenario, el
 Si eres una IA trabajando con este repo, empieza por [`CLAUDE.md`](CLAUDE.md). Las guías completas están en [`docs/ia/`](docs/ia/README.md):
 
 - [Cómo usar el MCP](docs/ia/usar-el-mcp.md): flujo de trabajo, recetas y buenas prácticas
-- [Catálogo de herramientas](docs/ia/herramientas.md): las 73 herramientas con sus parámetros
+- [Catálogo de herramientas](docs/ia/herramientas.md): las 80 herramientas con sus parámetros
 - [Límites y problemas conocidos](docs/ia/limites-y-problemas.md): lo que aprendimos rompiéndolo
 - [Desarrollar el repo](docs/ia/desarrollar.md): arquitectura, agregar herramientas, tests y versiones nuevas
 

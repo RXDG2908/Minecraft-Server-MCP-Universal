@@ -1,6 +1,6 @@
 # CLAUDE.md: guía rápida para Claude y otros agentes
 
-Este repo es **Minecraft Server MCP Universal**: un servidor MCP (TypeScript, Node 20+) que da control total de un servidor de Minecraft Java (Paper) por RCON y por sus archivos. Tiene 73 herramientas de administración y un bot Mineflayer opcional.
+Este repo es **Minecraft Server MCP Universal**: un servidor MCP (TypeScript, Node 20+) que da control total de un servidor de Minecraft Java (Paper) por RCON y por sus archivos. Tiene 80 herramientas de administración (incluida la música: audio/MIDI → notas de piano → note blocks) y un bot Mineflayer opcional.
 
 ## Si vas a USAR el MCP (manejar un server de Minecraft)
 
@@ -9,7 +9,7 @@ Este repo es **Minecraft Server MCP Universal**: un servidor MCP (TypeScript, No
    - `minecraft-builder`: construir
    - `minecraft-plugin-dev`: escribir plugins en Java
    - `minecraft-versions`: sintaxis exacta por versión
-   - `minecraft-shows`: shows y eventos en vivo
+   - `minecraft-shows`: shows, eventos en vivo y música de los jugadores (`music-*`)
 2. Empieza siempre igual: `server-status` → `server-notes` (sin argumentos, para recordar lo que se hizo antes) → `mc-version`.
 3. Antes de escribir un comando del que no estés 100 % seguro: `commands-search` o `commands-validate`. Los ids exactos se buscan con `registry-search`. **No escribas comandos de memoria**: la sintaxis cambia mucho entre versiones.
 4. Guarda coordenadas, decisiones y pendientes con `server-notes {key, value}`.
@@ -47,7 +47,7 @@ npm run lint       # eslint, 0 errores
 | `src/main.ts`, `src/config.ts` | Arranque y opciones de línea de comandos (`--no-bot`, `--server-dir`, `--rcon-*`, …) |
 | `src/tool-factory.ts` | Registro de herramientas (`registerTool`, `registerAdminTool`) |
 | `src/tools/*-tools.ts` | Herramientas: `admin-tools`, `build-tools`, `knowledge-tools`, `pro-tools`; las demás son del bot |
-| `src/admin/` | Lógica: `rcon.ts`, `server-manager.ts`, `automation.ts`, `builder.ts`, `plugin-dev.ts`, `knowledge.ts`, `syntax.ts` (traducción de comandos por versión), `bridge.ts` |
+| `src/admin/` | Lógica: `music.ts` (audio/MIDI → notas → note blocks), `rcon.ts`, `server-manager.ts`, `automation.ts`, `builder.ts`, `plugin-dev.ts`, `knowledge.ts`, `syntax.ts` (traducción de comandos por versión), `bridge.ts` |
 | `bridge/` | Código Java del plugin compañero McpBridge |
 | `knowledge/` | Árbol de comandos, gamerules y registros de 52 versiones (se genera, no se edita a mano) |
 | `skills/` | Skills de Claude que se instalan con `install-global` |

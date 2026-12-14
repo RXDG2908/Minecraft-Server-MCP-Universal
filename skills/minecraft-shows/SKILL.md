@@ -25,6 +25,25 @@ These shows are built with the **minecraft-admin** MCP plus a small engine plugi
 - Play on an 8th-note grid with an absolute schedule (`t0 + i*step`) so the timing does not drift. Layer the lead (pling, bit or bell), a bass line, and drums (basedrum, snare, hat).
 - Background music comes from the game's discs (see minecraft-admin). For a mood ("like a superhero film"), **compose an original** piece. Never transcribe a copyrighted theme. If the user gives their own melody, use it and credit it by the name they chose.
 
+## Music from the players' own tracks (music-* tools)
+Players can bring their own songs: a cover, themselves singing, a music video, a MIDI, or notes they wrote. The MCP turns them into piano notes and then note blocks.
+1. They drop the file in `<server>/music/input` (mp3, mp4, wav, ogg, m4a, webm, mid, plus an optional `.lrc`/`.srt` for lyrics).
+2. `music-import {file, name}`. Defaults: `mode:"melody+bass"`, `focus:"voice"`.
+   - For a whistle or a solo instrument: `focus:"instrument"`.
+   - For a full song or music video: `separate:true` isolates the voice with demucs, if installed.
+   - For chords or piano: `mode:"poly"` uses basic-pitch, if installed, or import a `.mid`.
+   - To add the beat: `drums:true`.
+   - Hand-written notes: `notes:"C4 E4 G4/2 R C4+E4+G4"` with `bpm`.
+   It writes the song JSON, a `.mid` and a `.notes.txt`. Show the notes with `music-notes`.
+3. `music-scene-set` stores how to stage it:
+   - `instruments` per track (`melody:"flute"`, `drums:"off"`), `transpose`, `speed`
+   - `at` to play from a stage, `particles`, `bossbar`, `title`
+   - `lyricsFile` (lyrics in the actionbar), `cues` (commands at exact milliseconds), `startCommands` and `endCommands`, `loop`
+4. `music-play {scene}` plays it live and returns an id; stop it with `music-stop`. For playback without Claude: `music-export-datapack`, then `/function mcp_music:<song>/play`.
+- Note blocks cover F#1–F#7 with different instruments (bass, guitar, harp/pling, flute, bell). `arrange` moves each note to the instrument where it sits best and folds octaves otherwise.
+- Transcription from audio follows one voice well. Full mixes are rough: prefer the vocal stem, a clean recording or a MIDI. A sharp or shaky voice improves with a higher `minNoteMs` (120–200).
+- Only use tracks the user has the right to use: their own covers and recordings, or music they're allowed to play. Don't transcribe copyrighted songs on your own initiative.
+
 ## Making it personal
 - Read player names from `ss status` and use them everywhere: the greeting, titles, "Fan de <name>" mobs, giant block letters (`build-text`, A-Z and 0-9 only), and each player's own armor color.
 - Live counters: sidebar points, actionbar (points, rank, players online, time left), a bossbar with the countdown and the leader, a leaderboard hologram, and a spinning stage display with the show's elapsed time.

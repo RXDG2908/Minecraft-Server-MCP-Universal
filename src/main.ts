@@ -20,6 +20,7 @@ import { registerFurnaceTools } from './tools/furnace-tools.js';
 import { registerAdminTools } from './tools/admin-tools.js';
 import { registerBuildTools } from './tools/build-tools.js';
 import { registerProTools } from './tools/pro-tools.js';
+import { registerMusicTools } from './tools/music-tools.js';
 import { registerKnowledgeTools } from './tools/knowledge-tools.js';
 import { ServerContext, loadProfiles } from './admin/context.js';
 import path from 'node:path';
@@ -94,6 +95,7 @@ async function main() {
     registerAdminTools(factory, ctx);
     registerBuildTools(factory, ctx);
     registerProTools(factory, ctx);
+    registerMusicTools(factory, ctx);
     registerKnowledgeTools(factory, ctx);
     log('info', `Admin tools enabled. Server dir: ${ctx.server.serverDir}`);
   }

@@ -36,6 +36,7 @@ MCP server `minecraft-admin` (tools appear as `mcp__minecraft-admin__<tool>`). I
 | Safety | `server-backup` before big changes. Builds can be undone with `build-undo` |
 | Exact syntax for the version | `commands-search`, `commands-validate`, `registry-search`, `gamerules-list`, `commands-diff` |
 | Companion plugin: 24/7 automation, persistent templates, reading blocks | `bridge-install` (once per server; restart needed) |
+| Turn their mp3/mp4/MIDI/singing into note block music | `music-import` → `music-scene-set` → `music-play` / `music-export-datapack` (see **minecraft-shows**) |
 | Memory between chats | `server-notes {key, value}` (coords of builds, decisions, TODOs) |
 
 ## Text

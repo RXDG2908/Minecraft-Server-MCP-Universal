@@ -50,6 +50,16 @@ Todo esto se aprendió usando el MCP con servers y jugadores reales. Si encuentr
 - Discos de 1.21.11: cat, chirp, 13, 11, otherside, pigstep, creator, creator_music_box, relic, precipice, tears, lava_chicken (`registry-search {registry:"sound_event", query:"music_disc"}`).
 - **No transcribas canciones con derechos de autor.** Compón en el estilo pedido, usa los discos o una melodía del usuario.
 
+## Conversión de música
+
+- Necesita **ffmpeg** (`winget install Gyan.FFmpeg`, o la variable `FFMPEG_PATH`).
+- La transcripción de audio (YIN) sigue **una voz**. En mezclas completas sale aproximada: usa `separate:true` (demucs), la pista de voz, o un `.mid`. Para acordes, `mode:"poly"` (basic-pitch).
+- Voz desafinada o con mucho vibrato: sube `minNoteMs` (120–200) para menos notas sueltas.
+- Los note blocks cubren de F#1 a F#7 repartidos entre instrumentos de 2 octavas. Las notas fuera de rango se mueven de instrumento o de octava.
+- Máximo 10 sonidos por tick de 50 ms (se descartan los más suaves) para no saturar RCON.
+- La reproducción en vivo vive en el proceso del MCP: si el MCP se cierra, la música se corta. Para que siga sola, usa `music-export-datapack`.
+- El datapack lee el pack format del jar del server (`version.json`); 1.21+ usa la carpeta `function` y versiones anteriores `functions`.
+
 ## Bots de prueba (Mineflayer)
 
 - Muestran `PartialReadError` con las partículas de polvo. Es inofensivo.

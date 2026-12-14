@@ -19,6 +19,7 @@ const AREAS = [
   ['Construcción', ['build-shape', 'build-prefab', 'build-blueprint', 'build-text', 'build-fill', 'build-clone', 'build-commands', 'build-undo', 'build-history', 'build-capture', 'blueprint-list', 'place-structure', 'structure-save']],
   ['Plugins', ['plugin-search', 'plugin-install', 'plugin-list', 'plugin-remove', 'plugin-inspect', 'bridge-install']],
   ['Desarrollo de plugins', ['plugin-dev-create', 'plugin-dev-write', 'plugin-dev-read', 'plugin-dev-list', 'plugin-dev-build', 'plugin-dev-addon']],
+  ['Música', ['music-import', 'music-notes', 'music-list', 'music-scene-set', 'music-play', 'music-stop', 'music-export-datapack']],
   ['Comandos por versión', ['mc-version', 'commands-search', 'commands-list', 'commands-diff', 'commands-history', 'commands-validate', 'registry-search', 'gamerules-list']],
 ];
 

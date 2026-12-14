@@ -1,4 +1,4 @@
-# Catálogo de herramientas (73)
+# Catálogo de herramientas (80)
 
 > Archivo generado con `node scripts/gen-tools-doc.mjs` desde las herramientas reales del MCP. No lo edites a mano: cambia la descripción en `src/tools/` y vuelve a generarlo.
 
@@ -14,6 +14,7 @@ Las herramientas se llaman `mcp__minecraft-admin__<nombre>`. Las descripciones e
 - **Construcción:** [`build-shape`](#build-shape), [`build-prefab`](#build-prefab), [`build-blueprint`](#build-blueprint), [`build-text`](#build-text), [`build-fill`](#build-fill), [`build-clone`](#build-clone), [`build-commands`](#build-commands), [`build-undo`](#build-undo), [`build-history`](#build-history), [`build-capture`](#build-capture), [`blueprint-list`](#blueprint-list), [`place-structure`](#place-structure), [`structure-save`](#structure-save)
 - **Plugins:** [`plugin-search`](#plugin-search), [`plugin-install`](#plugin-install), [`plugin-list`](#plugin-list), [`plugin-remove`](#plugin-remove), [`plugin-inspect`](#plugin-inspect), [`bridge-install`](#bridge-install)
 - **Desarrollo de plugins:** [`plugin-dev-create`](#plugin-dev-create), [`plugin-dev-write`](#plugin-dev-write), [`plugin-dev-read`](#plugin-dev-read), [`plugin-dev-list`](#plugin-dev-list), [`plugin-dev-build`](#plugin-dev-build), [`plugin-dev-addon`](#plugin-dev-addon)
+- **Música:** [`music-import`](#music-import), [`music-notes`](#music-notes), [`music-list`](#music-list), [`music-scene-set`](#music-scene-set), [`music-play`](#music-play), [`music-stop`](#music-stop), [`music-export-datapack`](#music-export-datapack)
 - **Comandos por versión:** [`mc-version`](#mc-version), [`commands-search`](#commands-search), [`commands-list`](#commands-list), [`commands-diff`](#commands-diff), [`commands-history`](#commands-history), [`commands-validate`](#commands-validate), [`registry-search`](#registry-search), [`gamerules-list`](#gamerules-list)
 
 ## Ciclo de vida del server
@@ -711,6 +712,125 @@ Create an addon plugin project that extends an existing third-party plugin (soft
 |---|---|---|---|
 | `target` | string | sí | Name of the plugin to extend (as in plugin.yml) |
 | `name` | string | sí |  |
+
+
+## Música
+
+### music-import
+
+Turn a track into piano notes and note blocks. Input: any audio or video ffmpeg reads (mp3, mp4, wav, ogg, m4a, webm: covers, the user singing, a music video), a MIDI file (.mid, exact notes), or hand-written notes ("C4 E4 G4/2 R C4+E4+G4"). Audio: YIN pitch tracking for the melody (best on voice or one instrument), plus bass line and drums. separate=true isolates the voice first with demucs; mode=poly transcribes chords with basic-pitch (both optional, if installed). Saves <server>/music/songs/<name>.json, a .mid (opens in any piano roll) and a .notes.txt piano note list. Then use music-play.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `file` | string |  | Path (absolute, or a file name inside <server>/music/input) |
+| `notes` | string |  | Instead of a file: notes like "C4 D4 E4/8 E4/8 F4/2 R/4 C4+E4+G4". Length after / (4 = quarter, 8 = eighth, 2 = half, 4. = dotted) |
+| `bpm` | number |  | Tempo for written notes (default 100) |
+| `name` | string |  | Song name (default: file name) |
+| `mode` | `melody` \| `melody+bass` \| `full` \| `poly` |  | Audio: melody only; melody+bass (default); full = melody+bass+drums; poly = chords via basic-pitch |
+| `focus` | `voice` \| `instrument` |  | voice (default: singing, covers) or instrument (whistle, flute, guitar solo, piano melody) |
+| `drums` | boolean |  | Add drums from the beat (kick, snare, hi-hat) |
+| `separate` | boolean |  | Isolate vocals from the music first with demucs (pip install demucs). Best for full songs and music videos |
+| `start` | number |  | Start at this second of the file |
+| `duration` | number |  | Seconds to take (default whole file) |
+| `minNoteMs` | number |  | Shortest note kept (default 80 ms). Raise it to clean up fast, wobbly singing |
+
+### music-notes
+
+Show the piano notes of an imported song (time, note name like C4/F#3, length), per track.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `song` | string | sí |  |
+| `track` | string |  |  |
+| `from` | number |  | Start second |
+| `count` | number |  |  |
+
+### music-list
+
+List imported songs, saved scenes, tracks waiting in <server>/music/input, and what is playing now.
+
+_Sin parámetros._
+
+### music-scene-set
+
+Save a music scene: a song plus how to stage it (instruments, transpose, speed, stage position, particles, bossbar, title, lyrics file, timed cues like lightning/fireworks, start/end commands, loop). Play it with music-play {scene} or export it with music-export-datapack.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `name` | string | sí |  |
+| `song` | string | sí |  |
+| `instruments` | object |  | Instrument per track name or role, e.g. {"melody":"flute","bass":"bass","drums":"off"}. Melodic: harp, pling, bit, banjo, iron_xylophone, bell, chime, xylophone, flute, cow_bell, guitar, bass, didgeridoo. "off" mutes a track. |
+| `transpose` | integer |  | Semitones up/down |
+| `tracks` | string[] |  | Only these tracks |
+| `autoRange` | boolean |  | Send notes out of range to a lower/higher instrument before folding octaves (default true) |
+| `target` | string |  | Who hears it (selector or name). Default @a |
+| `at` | string |  | "x y z" stage position (directional sound). Omit to play at each listener |
+| `speed` | number |  |  |
+| `volume` | number |  |  |
+| `minVolume` | number |  | Stage mode: 1 = everyone hears it at full volume (default), 0 = fades with distance |
+| `particles` | `players` \| `stage` \| `none` |  | Note particles over players (default) or over the stage |
+| `bossbar` | boolean |  | Progress bar with the song name |
+| `title` | string |  |  |
+| `subtitle` | string |  |  |
+| `lyricsFile` | string |  | .lrc or .srt file (in music/input or absolute): lines appear in the actionbar on time |
+| `cues` | object[] |  | Commands at exact moments (lightning, fireworks, time set, titles). {song} and {target} placeholders |
+| `startCommands` | string[] |  |  |
+| `endCommands` | string[] |  |  |
+| `loop` | boolean |  |  |
+
+### music-play
+
+Play an imported song (or a saved scene) live in the server with note block sounds, in sync, with note particles, optional bossbar, title, lyrics in the actionbar and timed cues. Returns at once with a playback id; use music-stop to stop. Options passed here override the scene.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `song` | string |  |  |
+| `scene` | string |  |  |
+| `instruments` | object |  | Instrument per track name or role, e.g. {"melody":"flute","bass":"bass","drums":"off"}. Melodic: harp, pling, bit, banjo, iron_xylophone, bell, chime, xylophone, flute, cow_bell, guitar, bass, didgeridoo. "off" mutes a track. |
+| `transpose` | integer |  | Semitones up/down |
+| `tracks` | string[] |  | Only these tracks |
+| `autoRange` | boolean |  | Send notes out of range to a lower/higher instrument before folding octaves (default true) |
+| `target` | string |  | Who hears it (selector or name). Default @a |
+| `at` | string |  | "x y z" stage position (directional sound). Omit to play at each listener |
+| `speed` | number |  |  |
+| `volume` | number |  |  |
+| `minVolume` | number |  | Stage mode: 1 = everyone hears it at full volume (default), 0 = fades with distance |
+| `particles` | `players` \| `stage` \| `none` |  | Note particles over players (default) or over the stage |
+| `bossbar` | boolean |  | Progress bar with the song name |
+| `title` | string |  |  |
+| `subtitle` | string |  |  |
+| `lyricsFile` | string |  | .lrc or .srt file (in music/input or absolute): lines appear in the actionbar on time |
+| `cues` | object[] |  | Commands at exact moments (lightning, fireworks, time set, titles). {song} and {target} placeholders |
+| `startCommands` | string[] |  |  |
+| `endCommands` | string[] |  |  |
+| `loop` | boolean |  |  |
+
+### music-stop
+
+Stop music playing from music-play (one id, or all).
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `id` | string |  |  |
+
+### music-export-datapack
+
+Export a song or scene as a datapack in the world, so it plays with /function mcp_music:<song>/play even without the MCP or Claude (command blocks, triggers, other plugins). Stop with /function mcp_music:<song>/stop. Needs a local server, 1.13+.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `song` | string |  |  |
+| `scene` | string |  |  |
+| `instruments` | object |  | Instrument per track name or role, e.g. {"melody":"flute","bass":"bass","drums":"off"}. Melodic: harp, pling, bit, banjo, iron_xylophone, bell, chime, xylophone, flute, cow_bell, guitar, bass, didgeridoo. "off" mutes a track. |
+| `transpose` | integer |  | Semitones up/down |
+| `tracks` | string[] |  | Only these tracks |
+| `autoRange` | boolean |  | Send notes out of range to a lower/higher instrument before folding octaves (default true) |
+| `target` | string |  | Who hears it (selector or name). Default @a |
+| `at` | string |  | "x y z" stage position (directional sound). Omit to play at each listener |
+| `speed` | number |  |  |
+| `volume` | number |  |  |
+| `minVolume` | number |  | Stage mode: 1 = everyone hears it at full volume (default), 0 = fades with distance |
+| `particles` | `players` \| `stage` \| `none` |  | Note particles over players (default) or over the stage |
 
 
 ## Comandos por versión

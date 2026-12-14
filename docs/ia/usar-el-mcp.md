@@ -37,6 +37,7 @@ Guía práctica para manejar un server de Minecraft con el MCP `minecraft-admin`
 | Deshacer una construcción | `build-history`, `build-undo` |
 | Copiar una construcción | `build-capture` → `build-blueprint {file, rotation}`, o `build-clone` |
 | Sintaxis exacta | `commands-search`, `commands-validate`, `registry-search`, `gamerules-list`, `commands-diff` |
+| Música de los jugadores | `music-import`, `music-notes`, `music-scene-set`, `music-play`, `music-stop`, `music-export-datapack` |
 | Respaldo | `server-backup` (funciona con el server prendido) |
 
 ## 3. Recetas
@@ -73,6 +74,14 @@ Guía práctica para manejar un server de Minecraft con el MCP `minecraft-admin`
 3. `plugin-dev-write` para cada archivo, reescribiendo archivos completos.
 4. `plugin-dev-build {project, restart:true}`. Si falla, lee los errores de javac, corrige y vuelve a compilar.
 5. Pruébalo en el juego con `server-command` y `server-logs`.
+
+### Tu canción en note blocks
+1. Pide al usuario que deje el archivo en `<server>/music/input`: mp3, mp4, wav, mid, más un `.lrc`/`.srt` opcional.
+2. `music-import {file:"cover.mp3", name:"Mi cover"}`. Para voz va bien el valor por defecto. Para un instrumento solo: `focus:"instrument"`. Para una canción completa: `separate:true` (necesita demucs). Para acordes: `mode:"poly"` (necesita basic-pitch) o un `.mid`.
+3. Muestra las notas con `music-notes` y comenta el rango y la cantidad.
+4. `music-scene-set {name:"cover", song:"Mi cover", instruments:{melody:"flute"}, at:"0 -60 0", bossbar:true, title:"&6Mi cover", lyricsFile:"cover.lrc", cues:[{at:30000, commands:["summon lightning_bolt 0 -60 10"]}]}`.
+5. `music-play {scene:"cover"}` y `music-stop` para detenerla. Para que suene sin Claude: `music-export-datapack {scene:"cover"}`.
+6. Notas escritas a mano: `music-import {notes:"C4 E4 G4/2 R/4 C4+E4+G4", bpm:90, name:"acordes"}`.
 
 ### Show o evento en vivo
 Sigue la skill `minecraft-shows` y el ejemplo `examples/supershow`. En resumen:
