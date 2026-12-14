@@ -64,7 +64,14 @@ Todo esto se aprendió usando el MCP con servers y jugadores reales. Si encuentr
 
 - `particle flash` pide color: `particle flash{color:[1.0,1.0,1.0,1.0]} x y z 0 0 0 0 1`.
 - **LibsDisguises** (con PacketEvents) disfraza mobs de jugador con cualquier skin, y el mob conserva su IA. Desde la consola **no acepta selectores** (`@e[...]`): invoca el mob con un `UUID:[I;a,b,c,d]` fijo y después corre `disguiseplayer <uuid> player Nombre setSkin <skin> setNameVisible false`. `setScale` agranda el disfraz. Las skins se cargan con `grabskin <archivo en plugins/LibsDisguises/Skins> <nombre>`, que las firma con MineSkin.
-- Sitios como minecraftskins.com están detrás de una verificación de Cloudflare: el usuario baja el PNG desde su navegador.
+- **Cuidado con `setSkin <nombre>`:** si ese nombre no es una skin guardada, LibsDisguises busca en Mojang un jugador real con ese nombre y usa su skin. `grabskin <archivo>` (con un solo argumento) sube el PNG a MineSkin y lo guarda como `skin1`, `skin2`, …; con dos argumentos toma el primero como nombre de jugador. Copiar a mano un archivo de `SavedSkins` no lo registra. Verifica con un bot que el paquete `player_info` del disfraz trae `properties.textures` y compara esa textura con el PNG.
+- `node scripts/skin-render.mjs skin.png render.png` dibuja la skin de frente y de espaldas, para que el usuario la apruebe antes del show.
+- La página de una skin en minecraftskins.com está detrás de Cloudflare, pero el PNG directo (`/uploads/skins/...png`) baja sin problema.
+
+## Cielo y mobs naturales (1.21.11)
+
+- **Quitar las nubes:** desde 1.21.11 el color de las nubes es un atributo del tipo de dimensión (`minecraft:visual/cloud_color`, ARGB). Un datapack que reemplaza `data/minecraft/dimension_type/overworld.json`, copiado del jar con `"#00ffffff"`, las vuelve invisibles para todos. Hace falta reiniciar, porque los tipos de dimensión se cargan al arrancar.
+- **Solo los mobs del show:** `gamerule spawn_monsters false` (1.21.11 lo separa de `spawn_mobs`, así que los animales siguen), más `spawn_phantoms`, `spawn_patrols` y `spawner_blocks_work false`. Mata a los que ya están con `kill @e[type=<tipo>,tag=!<tag del show>]`.
 
 ## Jugadores y skins
 

@@ -47,6 +47,11 @@ Players can bring their own songs: a cover, themselves singing, a music video, a
 ## Shows in real places
 `examples/torre-heroica` is a complete mini show: `map-import` builds Midtown New York, an arena goes on the Empire State's 320 m roof, and a **music scene whose cues are the whole script** (weather, lightning, netherite mob waves, a boss with a health bar, victory fireworks) keeps everything in sync with the song. Pattern: compose (or import) the song with clear sections → place the cues on those seconds → rehearse with `show.mjs --bots 2` (no `CMD-ERROR`) → play with `music-play {scene}`. A note table the user pastes ("0:01.04 | G1 G2 A#2") imports with `music-import {file:"x.txt"}`, but only if they have the right to use that music.
 
+## Custom-skinned enemies, clean sky
+- Mobs with a player skin: LibsDisguises (+ PacketEvents). Summon with a fixed `UUID:[I;...]`, then `disguiseplayer <uuid> player Name setSkin skin1 setNameVisible false` (selectors don't work from console). Load the PNG with `grabskin <file>` → `skin1`; show the user `scripts/skin-render.mjs` output first, and check with a bot that the disguise carries that texture.
+- Only show mobs: `gamerule spawn_monsters false` (+ phantoms, patrols, spawners) and kill the wild ones at show start. Downloaded maps may be in Peaceful: `difficulty hard`.
+- No clouds: datapack overriding the overworld dimension type with `minecraft:visual/cloud_color` `#00ffffff` (1.21.11+), then restart.
+
 ## Making it personal
 - Read player names from `ss status` and use them everywhere: the greeting, titles, "Fan de <name>" mobs, giant block letters (`build-text`, A-Z and 0-9 only), and each player's own armor color.
 - Live counters: sidebar points, actionbar (points, rank, players online, time left), a bossbar with the countdown and the leader, a leaderboard hologram, and a spinning stage display with the show's elapsed time.
