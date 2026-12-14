@@ -176,6 +176,54 @@ export class ServerManager extends EventEmitter {
   }
 
   async command(cmd: string): Promise<string> {
+    const body = cmd.replace(/^\//, '');
+    if (Buffer.byteLength(body, 'utf8') > RconClient.MAX_COMMAND_BYTES && !this.isRemote) {
+      return this.longCommand(body);
+    }
+    return this.rconCommand(body);
+  }
+
+  /**
+   * RCON refuses commands over 1446 bytes (long tellraw/summon/give with components).
+   * On a local server with McpBridge, write the command to the plugin's queue folder and
+   * let the plugin run it as console, returning the captured output.
+   */
+  private async longCommand(body: string): Promise<string> {
+    const jar = path.join(this.serverDir, 'plugins', 'McpBridge.jar');
+    if (!fs.existsSync(jar)) {
+      throw new Error(`Command is ${Buffer.byteLength(body, 'utf8')} bytes but RCON accepts at most ${RconClient.MAX_COMMAND_BYTES}. Run bridge-install so long commands go through the McpBridge plugin, or shorten it.`);
+    }
+    const queue = path.join(this.serverDir, 'plugins', 'McpBridge', 'queue');
+    fs.mkdirSync(queue, { recursive: true });
+    const id = crypto.randomUUID();
+    const file = path.join(queue, `${id}.cmd`);
+    fs.writeFileSync(file, body, 'utf8');
+    const log = path.join(this.serverDir, 'logs', 'latest.log');
+    const start = fs.existsSync(log) ? fs.statSync(log).size : 0;
+    try {
+      const out = await this.rconCommand(`mcpbridge exec ${id}`);
+      if (/unknown subcommand/i.test(out)) throw new Error('McpBridge is too old for long commands: run bridge-install to update it.');
+      if (!/exec ok/.test(out)) throw new Error(out || 'McpBridge exec failed');
+      // The plugin runs it as console; console feedback lands in latest.log.
+      await new Promise((r) => setTimeout(r, 400));
+      let feedback = '';
+      if (fs.existsSync(log) && fs.statSync(log).size > start) {
+        const fd = fs.openSync(log, 'r');
+        const buf = Buffer.alloc(fs.statSync(log).size - start);
+        fs.readSync(fd, buf, 0, buf.length, start);
+        fs.closeSync(fd);
+        feedback = buf.toString('utf8').split(/\r?\n/)
+          .filter((l) => l && !/RCON (Client|Listener)/.test(l))
+          .map((l) => l.replace(/^\[[\d:]+\] \[[^\]]+\/\w+\]: /, ''))
+          .join('\n');
+      }
+      return feedback;
+    } finally {
+      fs.rmSync(file, { force: true });
+    }
+  }
+
+  private async rconCommand(cmd: string): Promise<string> {
     if (this.options.rconPassword) {
       this.rcon.setCredentials(this.options.rconHost, this.options.rconPort ?? 25575, this.options.rconPassword);
       return this.rcon.send(cmd);
@@ -503,8 +551,22 @@ export class ServerManager extends EventEmitter {
       const backupsDir = path.join(this.serverDir, 'backups');
       fs.mkdirSync(backupsDir, { recursive: true });
       const file = `${(name ?? 'backup').replace(/[^A-Za-z0-9_-]/g, '_')}-${new Date().toISOString().replace(/[:.]/g, '-')}.zip`;
-      execFileSync(ServerManager.tarPath(), ['-a', '-c', '-f', path.join('backups', file), ...worlds], { cwd: this.serverDir, stdio: 'ignore' });
-      return `Backup created: backups/${file} (${worlds.join(', ')})`;
+      // Copy to a staging folder first: a running server keeps region files open, and tar cannot
+      // read them on Windows, while Node opens files in shared mode. session.lock is skipped.
+      const staging = path.join(backupsDir, `.staging-${Date.now()}`);
+      try {
+        for (const w of worlds) {
+          fs.cpSync(path.join(this.serverDir, w), path.join(staging, w), {
+            recursive: true,
+            filter: (src) => path.basename(src) !== 'session.lock'
+          });
+        }
+        execFileSync(ServerManager.tarPath(), ['-a', '-c', '-f', path.join('..', file), ...worlds], { cwd: staging, stdio: 'pipe' });
+      } finally {
+        fs.rmSync(staging, { recursive: true, force: true });
+      }
+      const mb = (fs.statSync(path.join(backupsDir, file)).size / 1048576).toFixed(1);
+      return `Backup created: backups/${file} (${mb} MB: ${worlds.join(', ')})`;
     } finally {
       if (running) await this.command('save-on');
     }

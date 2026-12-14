@@ -56,4 +56,5 @@ LuckPerms (ranks/permissions), EssentialsX (homes, warps, kits, spawn, economy),
 
 ## Safety
 - `online-mode=false` lets any name join; that's fine locally or with a bot. Before the server goes public, switch it to `true` and use the whitelist.
+- RCON accepts commands up to 1446 bytes. Longer ones (long gradients in tellraw, summon/give with many components) go through McpBridge automatically on a local server; without the plugin you get a clear error, so shorten the command or run `bridge-install`.
 - Never print the RCON password. Ask before ban, mass kills, world resets or deleting plugins.

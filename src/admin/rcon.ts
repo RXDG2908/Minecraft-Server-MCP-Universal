@@ -51,8 +51,15 @@ export class RconClient {
     this.buffer = Buffer.alloc(0);
   }
 
+  /** Largest command body the vanilla RCON server accepts; longer packets make it drop the connection. */
+  static readonly MAX_COMMAND_BYTES = 1446;
+
   /** Run a console command (without leading slash) and return the server's reply. */
   send(command: string): Promise<string> {
+    const bytes = Buffer.byteLength(command.replace(/^\//, ''), 'utf8');
+    if (bytes > RconClient.MAX_COMMAND_BYTES) {
+      return Promise.reject(new Error(`Command is ${bytes} bytes but RCON accepts at most ${RconClient.MAX_COMMAND_BYTES}. Shorten it, or install McpBridge (bridge-install) so long commands are sent through the plugin.`));
+    }
     const run = async () => {
       await this.ensureConnected();
       return this.request(TYPE_COMMAND, command.replace(/^\//, ''));

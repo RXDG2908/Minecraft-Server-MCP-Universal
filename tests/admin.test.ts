@@ -81,3 +81,13 @@ test('formatText converts color codes and placeholders', (t) => {
   t.is(formatText('&aHola {player}&r!', { player: 'Steve' }), '§aHola Steve§r!');
   t.is(component('&6Hi'), JSON.stringify({ text: '§6Hi' }));
 });
+
+test('commands over the RCON size limit get a clear error instead of a dropped connection', async (t) => {
+  const rcon = new RconClient('127.0.0.1', 1, 'x');
+  const long = 'say ' + 'x'.repeat(RconClient.MAX_COMMAND_BYTES);
+  await t.throwsAsync(() => rcon.send(long), { message: /at most 1446/ });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'long-'));
+  const sm = new ServerManager({ serverDir: dir, memory: '1G', rconHost: '127.0.0.1' });
+  await t.throwsAsync(() => sm.command(long), { message: /bridge-install/ });
+  fs.rmSync(dir, { recursive: true });
+});

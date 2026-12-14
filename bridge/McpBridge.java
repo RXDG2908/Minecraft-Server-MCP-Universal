@@ -21,6 +21,7 @@ import java.util.Map;
  * Companion plugin for minecraft-mcp-server. Console/RCON/op only.
  *   mcpbridge                                   -> "McpBridge ok <version> automation ..."
  *   mcpbridge reload                            -> reload mcp-automation.json
+ *   mcpbridge exec <uuid>                       -> run plugins/McpBridge/queue/<uuid>.cmd as console (commands over the RCON size limit)
  *   mcpbridge structure-save <ns:name> x1 y1 z1 x2 y2 z2 [world] [entities]
  *   mcpbridge blocks x1 y1 z1 x2 y2 z2 [world]  -> compact dump: SIZE|sx,sy,sz  PAL|s0;s1;...  RLE|idx*count,...
  */
@@ -49,6 +50,7 @@ public final class McpBridge extends JavaPlugin {
         try {
             switch (a[0]) {
                 case "reload" -> sender.sendMessage("McpBridge " + automation.reload());
+                case "exec" -> exec(sender, a);
                 case "structure-save" -> structureSave(sender, a);
                 case "blocks" -> blocks(sender, a);
                 default -> sender.sendMessage("McpBridge: unknown subcommand " + a[0]);
@@ -57,6 +59,18 @@ public final class McpBridge extends JavaPlugin {
             sender.sendMessage("McpBridge error: " + e.getClass().getSimpleName() + ": " + e.getMessage());
         }
         return true;
+    }
+
+    private void exec(CommandSender sender, String[] a) throws Exception {
+        if (a.length < 2 || !a[1].matches("[0-9a-fA-F-]{36}")) throw new IllegalArgumentException("usage: mcpbridge exec <uuid>");
+        java.io.File file = new java.io.File(new java.io.File(getDataFolder(), "queue"), a[1] + ".cmd");
+        if (!file.isFile()) throw new IllegalArgumentException("no queued command " + a[1]);
+        String command = java.nio.file.Files.readString(file.toPath(), java.nio.charset.StandardCharsets.UTF_8).trim();
+        file.delete();
+        if (command.startsWith("/")) command = command.substring(1);
+        // Run as console: full permissions, and vanilla feedback is written to the log (the MCP reads it from there).
+        boolean ok = Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+        sender.sendMessage(ok ? "McpBridge exec ok" : "McpBridge exec failed");
     }
 
     @SuppressWarnings("deprecation")
