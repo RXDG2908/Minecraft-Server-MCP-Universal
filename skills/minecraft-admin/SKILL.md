@@ -1,0 +1,59 @@
+---
+name: minecraft-admin
+description: Run and administer a Minecraft Java (Paper) server through the minecraft-admin MCP - install/start/stop/restart, any console command, titles, effects, sounds, particles, bossbars, scoreboards, welcome messages, server rules (!reglas), custom rules/triggers (when X happens do Y), chat filter, announcements, players/moderation, world settings, backups, plugins from Modrinth/Hangar and their configs, several servers (local or remote RCON). Use whenever the user talks about "el server", "mi servidor de Minecraft", a welcome/title/rules/event, installing or configuring a plugin, moderating players, or wants something to happen automatically in the server. For building use minecraft-builder; for writing plugins use minecraft-plugin-dev.
+---
+
+# Minecraft server admin
+
+MCP server `minecraft-admin` (tools appear as `mcp__minecraft-admin__<tool>`). It controls a Paper server through RCON + its files. It is registered globally, so it works from any folder.
+
+## First, always
+0. `mc-version`: commands change from version to version. Follow the **minecraft-versions** skill: `commands-search` / `commands-validate` before any command you're not sure about.
+1. `server-status`: shows whether the server is installed and running, and which plugins it has. Also call `server-notes` (no args) to recall what was done before.
+2. If it isn't installed, **ask the user to accept the Minecraft EULA** (https://aka.ms/MinecraftEULA). Only after they accept, call `server-install { acceptEula: true }`. Never accept it yourself.
+3. If it isn't running, call `server-start`. The server runs detached, so it stays up after Claude closes.
+4. If you're managing more than one server, use `server-profiles` (list/add/use). Remote servers only need RCON host, port and password.
+
+## Tool map
+| Goal | Tool |
+|---|---|
+| Any vanilla/plugin command | `server-command` (`captureLogMs` to see plugin output), `server-commands-batch` |
+| Understand what's going on | `server-snapshot`, `player-info`, `server-logs` (`filter`, `sinceCursor` for incremental) |
+| Titles / chat / effects / sound / particles | `show-title`, `broadcast`, `give-effect`, `play-sound`, `spawn-particles` |
+| Boss bar / scoreboard / teams | `bossbar-manage`, `scoreboard-manage` |
+| Welcome + goodbye | `welcome-configure` → `welcome-preview` |
+| Server rules shown with `!reglas` | `rules-set`, `rules-show` |
+| Custom rules: WHEN event THEN commands | `trigger-set`, `trigger-list`, `trigger-remove` |
+| Chat moderation (bad words → warn → kick/ban) | `chat-filter-set` |
+| Info commands (`!discord`, `!web`) | `chat-command-set` |
+| Repeating announcements | `announcement-add` / `announcement-remove` |
+| Moderation & player actions | `manage-player` |
+| Time, weather, difficulty, gamerules, border, spawn | `world-settings` |
+| server.properties (motd, pvp, slots, online-mode) | `server-properties` + `server-restart` |
+| Mobs / NPCs / clear lag | `entity-manage` |
+| Plugins | `plugin-search` → `plugin-install` → `server-restart` → `plugin-list` → `server-logs {filter}` |
+| Plugin configs | `plugin-inspect` (descriptor, commands, permissions), `server-file-list/read/write`, then reload or restart |
+| Safety | `server-backup` before big changes. Builds can be undone with `build-undo` |
+| Exact syntax for the version | `commands-search`, `commands-validate`, `registry-search`, `gamerules-list`, `commands-diff` |
+| Companion plugin (persistent templates, reading blocks) | `bridge-install` (once per server) |
+| Memory between chats | `server-notes {key, value}` (coords of builds, decisions, TODOs) |
+
+## Text
+`&` codes everywhere: colors `&0-9 &a-f` (`&a` green, `&b` aqua, `&c` red, `&e` yellow, `&6` gold, `&d` pink, `&7` gray, `&f` white), `&l` bold, `&o` italic, `&n` underline, `&k` magic, `&r` reset. Placeholders: `{player}`, `{online}`. Triggers also get `{message}`, `{advancement}`, `{line}` and the regex groups `{1}`…`{9}`. Title times are in ticks (20 = 1 s). Keep titles at 20 characters or fewer.
+
+## Custom rules recipes (`trigger-set`)
+- Kit command: `{id:"kit", event:"chat", match:"^!kit$", commands:["give {player} bread 16","give {player} stone_sword"], cooldownSeconds:600, perPlayer:true}`
+- Death feedback: `{id:"rip", event:"death", commands:["tellraw @a {\"text\":\"§c☠ {message}\"}","effect give {player} resistance 10 1"]}`. On respawn the player gets the effect through a `join` trigger, or use the plugin route.
+- Advancement celebration: `{event:"advancement", commands:["title @a actionbar {\"text\":\"§6{player} §e→ {advancement}\"}","execute as {player} at @s run playsound ui.toast.challenge_complete master @a"]}`
+- Lag alert: `{event:"log", match:"Can't keep up", cooldownSeconds:300, commands:["tellraw @a[tag=staff] {\"text\":\"§cServer lag\"}"]}`
+- Hourly event: `{event:"interval", intervalMinutes:60, commands:["bossbar ...","give @a diamond 1"]}`
+- First join starter: `{event:"first-join", commands:["give {player} oak_log 16"]}`
+
+Triggers, welcome, filter and announcements run inside the MCP process, so they work while Claude/the MCP is open. If the user needs them 24/7, or needs real game mechanics (block PvP in a zone, protect areas, custom items, economy), build a plugin with the **minecraft-plugin-dev** skill or install one.
+
+## Plugins worth suggesting
+LuckPerms (ranks/permissions), EssentialsX (homes, warps, kits, spawn, economy), CoreProtect (rollback), WorldGuard + WorldEdit/FAWE (regions, mass edits), Chunky (pregen), TAB (tablist), DecentHolograms (floating text), Geyser + Floodgate (Bedrock/phone players), ViaVersion, Simple Voice Chat, BlueMap (web map), Vault, PlaceholderAPI, Skript (scripting without Java). Always confirm the server version matches.
+
+## Safety
+- `online-mode=false` lets any name join; that's fine locally or with a bot. Before the server goes public, switch it to `true` and use the whitelist.
+- Never print the RCON password. Ask before ban, mass kills, world resets or deleting plugins.

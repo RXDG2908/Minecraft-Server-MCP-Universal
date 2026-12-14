@@ -1,0 +1,598 @@
+{
+ "advancement": {
+  "since": "1.13",
+  "changedIn": [
+   "1.13.1",
+   "1.17",
+   "1.19",
+   "1.21.2",
+   "26.4"
+  ]
+ },
+ "ban": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "ban-ip": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "banlist": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "bossbar": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19"
+  ]
+ },
+ "clear": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "clone": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.19.4",
+   "1.21.5"
+  ]
+ },
+ "data": {
+  "since": "1.13",
+  "changedIn": [
+   "1.14",
+   "1.15",
+   "1.17",
+   "1.19",
+   "1.19.4",
+   "1.20",
+   "26.3"
+  ]
+ },
+ "datapack": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.21.6",
+   "26.4"
+  ]
+ },
+ "debug": {
+  "since": "1.13",
+  "changedIn": [
+   "1.14.4",
+   "1.17",
+   "1.19"
+  ]
+ },
+ "defaultgamemode": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.19.3"
+  ]
+ },
+ "deop": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "difficulty": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19"
+  ]
+ },
+ "effect": {
+  "since": "1.13",
+  "changedIn": [
+   "1.15",
+   "1.19.4"
+  ]
+ },
+ "enchant": {
+  "since": "1.13",
+  "changedIn": [
+   "1.19.3"
+  ]
+ },
+ "execute": {
+  "since": "1.13",
+  "changedIn": [
+   "1.13.1",
+   "1.14",
+   "1.15",
+   "1.17",
+   "1.19",
+   "1.19.3",
+   "1.19.4",
+   "1.20.3",
+   "1.20.5",
+   "1.21.11",
+   "26.3"
+  ]
+ },
+ "experience": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.21.2"
+  ]
+ },
+ "fill": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.21.5"
+  ]
+ },
+ "function": {
+  "since": "1.13",
+  "changedIn": [
+   "1.20.2",
+   "26.3"
+  ]
+ },
+ "gamemode": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.19.3"
+  ]
+ },
+ "gamerule": {
+  "since": "1.13",
+  "changedIn": [
+   "1.14.3",
+   "1.15",
+   "1.15.2",
+   "1.16",
+   "1.17",
+   "1.19",
+   "1.19.3",
+   "1.19.4",
+   "1.20.2",
+   "1.20.3",
+   "1.20.5",
+   "1.21.2",
+   "1.21.5",
+   "1.21.6",
+   "1.21.9",
+   "1.21.11"
+  ]
+ },
+ "give": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "help": {
+  "since": "1.13",
+  "changedIn": [
+   "26.4"
+  ]
+ },
+ "kick": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "kill": {
+  "since": "1.13",
+  "changedIn": [
+   "1.15"
+  ]
+ },
+ "list": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "locate": {
+  "since": "1.13",
+  "changedIn": [
+   "1.14",
+   "1.16",
+   "1.17",
+   "1.18.2",
+   "1.19"
+  ]
+ },
+ "me": {
+  "since": "1.13",
+  "changedIn": [
+   "1.19"
+  ]
+ },
+ "msg": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "op": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "pardon": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "pardon-ip": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "particle": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "playsound": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.20.5",
+   "1.21.6"
+  ]
+ },
+ "publish": {
+  "since": "1.13",
+  "changedIn": [
+   "1.19.3",
+   "26.3"
+  ]
+ },
+ "recipe": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.21.2"
+  ]
+ },
+ "reload": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "replaceitem": {
+  "since": "1.13",
+  "changedIn": [],
+  "until": "1.17"
+ },
+ "save-all": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "save-off": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "save-on": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "say": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "scoreboard": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.20.3"
+  ]
+ },
+ "seed": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "setblock": {
+  "since": "1.13",
+  "changedIn": [
+   "1.21.5"
+  ]
+ },
+ "setidletimeout": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "setworldspawn": {
+  "since": "1.13",
+  "changedIn": [
+   "1.16.2",
+   "1.21.9"
+  ]
+ },
+ "spawnpoint": {
+  "since": "1.13",
+  "changedIn": [
+   "1.16.2",
+   "1.21.9"
+  ]
+ },
+ "spreadplayers": {
+  "since": "1.13",
+  "changedIn": [
+   "1.16",
+   "1.17",
+   "1.18.2"
+  ]
+ },
+ "stop": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "stopsound": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.21.6"
+  ]
+ },
+ "summon": {
+  "since": "1.13",
+  "changedIn": [
+   "1.14",
+   "1.19.3"
+  ]
+ },
+ "tag": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19"
+  ]
+ },
+ "team": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "26.2"
+  ]
+ },
+ "teleport": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19"
+  ]
+ },
+ "tell": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "tellraw": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "time": {
+  "since": "1.13",
+  "changedIn": [
+   "1.14",
+   "1.17",
+   "1.19",
+   "26.1"
+  ]
+ },
+ "title": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.19.4"
+  ]
+ },
+ "tp": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "trigger": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "w": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "weather": {
+  "since": "1.13",
+  "changedIn": [
+   "1.19.4"
+  ]
+ },
+ "whitelist": {
+  "since": "1.13",
+  "changedIn": [
+   "1.17",
+   "1.19"
+  ]
+ },
+ "worldborder": {
+  "since": "1.13",
+  "changedIn": [
+   "1.13.1",
+   "1.17",
+   "1.19",
+   "1.21.11"
+  ]
+ },
+ "xp": {
+  "since": "1.13",
+  "changedIn": []
+ },
+ "forceload": {
+  "since": "1.13.1",
+  "changedIn": [
+   "1.17",
+   "1.19"
+  ]
+ },
+ "loot": {
+  "since": "1.14",
+  "changedIn": [
+   "1.17",
+   "1.19",
+   "1.20.5"
+  ]
+ },
+ "schedule": {
+  "since": "1.14",
+  "changedIn": [
+   "1.15",
+   "1.17",
+   "1.19",
+   "26.3"
+  ]
+ },
+ "teammsg": {
+  "since": "1.14",
+  "changedIn": []
+ },
+ "tm": {
+  "since": "1.14",
+  "changedIn": []
+ },
+ "spectate": {
+  "since": "1.15",
+  "changedIn": []
+ },
+ "attribute": {
+  "since": "1.16",
+  "changedIn": [
+   "1.17",
+   "1.18.2",
+   "1.19",
+   "1.20.5",
+   "1.21",
+   "1.21.4"
+  ]
+ },
+ "locatebiome": {
+  "since": "1.16",
+  "changedIn": [
+   "1.18.2"
+  ],
+  "until": "1.19"
+ },
+ "item": {
+  "since": "1.17",
+  "changedIn": [
+   "1.19",
+   "1.20.5",
+   "26.3"
+  ]
+ },
+ "perf": {
+  "since": "1.17",
+  "changedIn": []
+ },
+ "jfr": {
+  "since": "1.18",
+  "changedIn": []
+ },
+ "placefeature": {
+  "since": "1.18.2",
+  "changedIn": [],
+  "until": "1.19"
+ },
+ "place": {
+  "since": "1.19",
+  "changedIn": [
+   "1.20.5",
+   "1.21.5",
+   "26.3"
+  ]
+ },
+ "fillbiome": {
+  "since": "1.19.3",
+  "changedIn": []
+ },
+ "damage": {
+  "since": "1.19.4",
+  "changedIn": []
+ },
+ "ride": {
+  "since": "1.19.4",
+  "changedIn": []
+ },
+ "return": {
+  "since": "1.20",
+  "changedIn": [
+   "1.20.3"
+  ]
+ },
+ "random": {
+  "since": "1.20.2",
+  "changedIn": []
+ },
+ "tick": {
+  "since": "1.20.3",
+  "changedIn": []
+ },
+ "transfer": {
+  "since": "1.20.5",
+  "changedIn": [
+   "26.4"
+  ]
+ },
+ "rotate": {
+  "since": "1.21.2",
+  "changedIn": []
+ },
+ "test": {
+  "since": "1.21.5",
+  "changedIn": [
+   "26.4"
+  ]
+ },
+ "dialog": {
+  "since": "1.21.6",
+  "changedIn": []
+ },
+ "version": {
+  "since": "1.21.6",
+  "changedIn": []
+ },
+ "waypoint": {
+  "since": "1.21.6",
+  "changedIn": [
+   "26.2"
+  ]
+ },
+ "fetchprofile": {
+  "since": "1.21.9",
+  "changedIn": [
+   "26.1",
+   "26.4"
+  ]
+ },
+ "stopwatch": {
+  "since": "1.21.11",
+  "changedIn": []
+ },
+ "swing": {
+  "since": "26.1",
+  "changedIn": [
+   "26.3"
+  ]
+ },
+ "unpublish": {
+  "since": "26.2",
+  "changedIn": []
+ },
+ "compute": {
+  "since": "26.3",
+  "changedIn": []
+ },
+ "posteffect": {
+  "since": "26.3",
+  "changedIn": []
+ }
+}

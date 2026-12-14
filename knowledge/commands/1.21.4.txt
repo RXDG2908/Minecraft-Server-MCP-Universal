@@ -1,0 +1,1126 @@
+advancement grant <targets:players> everything
+advancement grant <targets:players> from <advancement:advancement>
+advancement grant <targets:players> only <advancement:advancement>
+advancement grant <targets:players> only <advancement:advancement> <criterion:text…>
+advancement grant <targets:players> through <advancement:advancement>
+advancement grant <targets:players> until <advancement:advancement>
+advancement revoke <targets:players> everything
+advancement revoke <targets:players> from <advancement:advancement>
+advancement revoke <targets:players> only <advancement:advancement>
+advancement revoke <targets:players> only <advancement:advancement> <criterion:text…>
+advancement revoke <targets:players> through <advancement:advancement>
+advancement revoke <targets:players> until <advancement:advancement>
+attribute <target:entity> <attribute:attribute> base get
+attribute <target:entity> <attribute:attribute> base get <scale:double>
+attribute <target:entity> <attribute:attribute> base reset
+attribute <target:entity> <attribute:attribute> base set <value:double>
+attribute <target:entity> <attribute:attribute> get
+attribute <target:entity> <attribute:attribute> get <scale:double>
+attribute <target:entity> <attribute:attribute> modifier add <id:resource_location> <value:double> add_multiplied_base
+attribute <target:entity> <attribute:attribute> modifier add <id:resource_location> <value:double> add_multiplied_total
+attribute <target:entity> <attribute:attribute> modifier add <id:resource_location> <value:double> add_value
+attribute <target:entity> <attribute:attribute> modifier remove <id:resource_location>
+attribute <target:entity> <attribute:attribute> modifier value get <id:resource_location>
+attribute <target:entity> <attribute:attribute> modifier value get <id:resource_location> <scale:double>
+ban <targets:game_profile>
+ban <targets:game_profile> <reason:message>
+ban-ip <target:word>
+ban-ip <target:word> <reason:message>
+banlist
+banlist ips
+banlist players
+bossbar add <id:resource_location> <name:component>
+bossbar get <id:resource_location> max
+bossbar get <id:resource_location> players
+bossbar get <id:resource_location> value
+bossbar get <id:resource_location> visible
+bossbar list
+bossbar remove <id:resource_location>
+bossbar set <id:resource_location> color blue
+bossbar set <id:resource_location> color green
+bossbar set <id:resource_location> color pink
+bossbar set <id:resource_location> color purple
+bossbar set <id:resource_location> color red
+bossbar set <id:resource_location> color white
+bossbar set <id:resource_location> color yellow
+bossbar set <id:resource_location> max <max:integer(1..)>
+bossbar set <id:resource_location> name <name:component>
+bossbar set <id:resource_location> players
+bossbar set <id:resource_location> players <targets:players>
+bossbar set <id:resource_location> style notched_10
+bossbar set <id:resource_location> style notched_12
+bossbar set <id:resource_location> style notched_20
+bossbar set <id:resource_location> style notched_6
+bossbar set <id:resource_location> style progress
+bossbar set <id:resource_location> value <value:integer(0..)>
+bossbar set <id:resource_location> visible <visible:bool>
+clear
+clear <targets:players>
+clear <targets:players> <item:item_predicate>
+clear <targets:players> <item:item_predicate> <maxCount:integer(0..)>
+clone <begin:block_pos> <end:block_pos> <destination:block_pos>
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> filtered <filter:block_predicate>
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> filtered <filter:block_predicate> force
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> filtered <filter:block_predicate> move
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> filtered <filter:block_predicate> normal
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> masked
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> masked force
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> masked move
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> masked normal
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> replace
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> replace force
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> replace move
+clone <begin:block_pos> <end:block_pos> <destination:block_pos> replace normal
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos>
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> filtered <filter:block_predicate>
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> filtered <filter:block_predicate> force
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> filtered <filter:block_predicate> move
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> filtered <filter:block_predicate> normal
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> masked
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> masked force
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> masked move
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> masked normal
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> replace
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> replace force
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> replace move
+clone <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> replace normal
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos>
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> filtered <filter:block_predicate>
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> filtered <filter:block_predicate> force
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> filtered <filter:block_predicate> move
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> filtered <filter:block_predicate> normal
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> masked
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> masked force
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> masked move
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> masked normal
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> replace
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> replace force
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> replace move
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> <destination:block_pos> replace normal
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos>
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> filtered <filter:block_predicate>
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> filtered <filter:block_predicate> force
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> filtered <filter:block_predicate> move
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> filtered <filter:block_predicate> normal
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> masked
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> masked force
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> masked move
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> masked normal
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> replace
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> replace force
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> replace move
+clone from <sourceDimension:dimension> <begin:block_pos> <end:block_pos> to <targetDimension:dimension> <destination:block_pos> replace normal
+damage <target:entity> <amount:float(0..)>
+damage <target:entity> <amount:float(0..)> <damageType:damage_type>
+damage <target:entity> <amount:float(0..)> <damageType:damage_type> at <location:vec3>
+damage <target:entity> <amount:float(0..)> <damageType:damage_type> by <entity:entity>
+damage <target:entity> <amount:float(0..)> <damageType:damage_type> by <entity:entity> from <cause:entity>
+data get block <targetPos:block_pos>
+data get block <targetPos:block_pos> <path:nbt_path>
+data get block <targetPos:block_pos> <path:nbt_path> <scale:double>
+data get entity <target:entity>
+data get entity <target:entity> <path:nbt_path>
+data get entity <target:entity> <path:nbt_path> <scale:double>
+data get storage <target:resource_location>
+data get storage <target:resource_location> <path:nbt_path>
+data get storage <target:resource_location> <path:nbt_path> <scale:double>
+data merge block <targetPos:block_pos> <nbt:nbt_compound_tag>
+data merge entity <target:entity> <nbt:nbt_compound_tag>
+data merge storage <target:resource_location> <nbt:nbt_compound_tag>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append from block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append from entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append from entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append from storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append from storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> append value <value:nbt_tag>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> from block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> from entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> from entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> from storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> from storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> insert <index:integer> value <value:nbt_tag>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge from block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge from entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge from entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge from storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge from storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> merge value <value:nbt_tag>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend from block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend from entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend from entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend from storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend from storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> prepend value <value:nbt_tag>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set from block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set from entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set from entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set from storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set from storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string block <sourcePos:block_pos>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string entity <source:entity>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string storage <source:resource_location>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify block <targetPos:block_pos> <targetPath:nbt_path> set value <value:nbt_tag>
+data modify entity <target:entity> <targetPath:nbt_path> append from block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> append from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> append from entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> append from entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> append from storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> append from storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> append string block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> append string entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> append string storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> append value <value:nbt_tag>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> from block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> from entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> from entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> from storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> from storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> insert <index:integer> value <value:nbt_tag>
+data modify entity <target:entity> <targetPath:nbt_path> merge from block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> merge from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> merge from entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> merge from entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> merge from storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> merge from storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> merge string block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> merge string entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> merge string storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> merge value <value:nbt_tag>
+data modify entity <target:entity> <targetPath:nbt_path> prepend from block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> prepend from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> prepend from entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> prepend from entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> prepend from storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> prepend from storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> prepend value <value:nbt_tag>
+data modify entity <target:entity> <targetPath:nbt_path> set from block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> set from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> set from entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> set from entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> set from storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> set from storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> set string block <sourcePos:block_pos>
+data modify entity <target:entity> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> set string entity <source:entity>
+data modify entity <target:entity> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> set string storage <source:resource_location>
+data modify entity <target:entity> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path>
+data modify entity <target:entity> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify entity <target:entity> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify entity <target:entity> <targetPath:nbt_path> set value <value:nbt_tag>
+data modify storage <target:resource_location> <targetPath:nbt_path> append from block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> append from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> append from entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> append from entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> append from storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> append from storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> append string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> append value <value:nbt_tag>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> from block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> from entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> from entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> from storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> from storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> insert <index:integer> value <value:nbt_tag>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge from block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge from entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge from entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge from storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge from storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> merge value <value:nbt_tag>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend from block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend from entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend from entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend from storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend from storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> prepend value <value:nbt_tag>
+data modify storage <target:resource_location> <targetPath:nbt_path> set from block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> set from block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> set from entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> set from entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> set from storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> set from storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string block <sourcePos:block_pos>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string block <sourcePos:block_pos> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string entity <source:entity>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string entity <source:entity> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string storage <source:resource_location>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path> <start:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> set string storage <source:resource_location> <sourcePath:nbt_path> <start:integer> <end:integer>
+data modify storage <target:resource_location> <targetPath:nbt_path> set value <value:nbt_tag>
+data remove block <targetPos:block_pos> <path:nbt_path>
+data remove entity <target:entity> <path:nbt_path>
+data remove storage <target:resource_location> <path:nbt_path>
+datapack disable <name:"string">
+datapack enable <name:"string">
+datapack enable <name:"string"> after <existing:"string">
+datapack enable <name:"string"> before <existing:"string">
+datapack enable <name:"string"> first
+datapack enable <name:"string"> last
+datapack list
+datapack list available
+datapack list enabled
+debug function <name:function>
+debug start
+debug stop
+defaultgamemode <gamemode:gamemode>
+deop <targets:game_profile>
+difficulty
+difficulty easy
+difficulty hard
+difficulty normal
+difficulty peaceful
+effect clear
+effect clear <targets:entities>
+effect clear <targets:entities> <effect:mob_effect>
+effect give <targets:entities> <effect:mob_effect>
+effect give <targets:entities> <effect:mob_effect> infinite
+effect give <targets:entities> <effect:mob_effect> infinite <amplifier:integer(0..255)>
+effect give <targets:entities> <effect:mob_effect> infinite <amplifier:integer(0..255)> <hideParticles:bool>
+effect give <targets:entities> <effect:mob_effect> <seconds:integer(1..1000000)>
+effect give <targets:entities> <effect:mob_effect> <seconds:integer(1..1000000)> <amplifier:integer(0..255)>
+effect give <targets:entities> <effect:mob_effect> <seconds:integer(1..1000000)> <amplifier:integer(0..255)> <hideParticles:bool>
+enchant <targets:entities> <enchantment:enchantment>
+enchant <targets:entities> <enchantment:enchantment> <level:integer(0..)>
+execute align <axes:swizzle> → execute
+execute anchored <anchor:entity_anchor> → execute
+execute as <targets:entities> → execute
+execute at <targets:entities> → execute
+execute facing entity <targets:entities> <anchor:entity_anchor> → execute
+execute facing <pos:vec3> → execute
+execute if biome <pos:block_pos> <biome:worldgen/biome>
+execute if biome <pos:block_pos> <biome:worldgen/biome> → execute
+execute if block <pos:block_pos> <block:block_predicate>
+execute if block <pos:block_pos> <block:block_predicate> → execute
+execute if blocks <start:block_pos> <end:block_pos> <destination:block_pos> all
+execute if blocks <start:block_pos> <end:block_pos> <destination:block_pos> all → execute
+execute if blocks <start:block_pos> <end:block_pos> <destination:block_pos> masked
+execute if blocks <start:block_pos> <end:block_pos> <destination:block_pos> masked → execute
+execute if data block <sourcePos:block_pos> <path:nbt_path>
+execute if data block <sourcePos:block_pos> <path:nbt_path> → execute
+execute if data entity <source:entity> <path:nbt_path>
+execute if data entity <source:entity> <path:nbt_path> → execute
+execute if data storage <source:resource_location> <path:nbt_path>
+execute if data storage <source:resource_location> <path:nbt_path> → execute
+execute if dimension <dimension:dimension>
+execute if dimension <dimension:dimension> → execute
+execute if entity <entities:entities>
+execute if entity <entities:entities> → execute
+execute if function <name:function> → execute
+execute if items block <pos:block_pos> <slots:item_slots> <item_predicate:item_predicate>
+execute if items block <pos:block_pos> <slots:item_slots> <item_predicate:item_predicate> → execute
+execute if items entity <entities:entities> <slots:item_slots> <item_predicate:item_predicate>
+execute if items entity <entities:entities> <slots:item_slots> <item_predicate:item_predicate> → execute
+execute if loaded <pos:block_pos>
+execute if loaded <pos:block_pos> → execute
+execute if predicate <predicate:loot_predicate>
+execute if predicate <predicate:loot_predicate> → execute
+execute if score <target:score_holder> <targetObjective:objective> < <source:score_holder> <sourceObjective:objective>
+execute if score <target:score_holder> <targetObjective:objective> < <source:score_holder> <sourceObjective:objective> → execute
+execute if score <target:score_holder> <targetObjective:objective> <= <source:score_holder> <sourceObjective:objective>
+execute if score <target:score_holder> <targetObjective:objective> <= <source:score_holder> <sourceObjective:objective> → execute
+execute if score <target:score_holder> <targetObjective:objective> = <source:score_holder> <sourceObjective:objective>
+execute if score <target:score_holder> <targetObjective:objective> = <source:score_holder> <sourceObjective:objective> → execute
+execute if score <target:score_holder> <targetObjective:objective> > <source:score_holder> <sourceObjective:objective>
+execute if score <target:score_holder> <targetObjective:objective> > <source:score_holder> <sourceObjective:objective> → execute
+execute if score <target:score_holder> <targetObjective:objective> >= <source:score_holder> <sourceObjective:objective>
+execute if score <target:score_holder> <targetObjective:objective> >= <source:score_holder> <sourceObjective:objective> → execute
+execute if score <target:score_holder> <targetObjective:objective> matches <range:int_range>
+execute if score <target:score_holder> <targetObjective:objective> matches <range:int_range> → execute
+execute in <dimension:dimension> → execute
+execute on attacker → execute
+execute on controller → execute
+execute on leasher → execute
+execute on origin → execute
+execute on owner → execute
+execute on passengers → execute
+execute on target → execute
+execute on vehicle → execute
+execute positioned as <targets:entities> → execute
+execute positioned over <heightmap:heightmap> → execute
+execute positioned <pos:vec3> → execute
+execute rotated as <targets:entities> → execute
+execute rotated <rot:rotation> → execute
+execute run → (any command)
+execute store result block <targetPos:block_pos> <path:nbt_path> byte <scale:double> → execute
+execute store result block <targetPos:block_pos> <path:nbt_path> double <scale:double> → execute
+execute store result block <targetPos:block_pos> <path:nbt_path> float <scale:double> → execute
+execute store result block <targetPos:block_pos> <path:nbt_path> int <scale:double> → execute
+execute store result block <targetPos:block_pos> <path:nbt_path> long <scale:double> → execute
+execute store result block <targetPos:block_pos> <path:nbt_path> short <scale:double> → execute
+execute store result bossbar <id:resource_location> max → execute
+execute store result bossbar <id:resource_location> value → execute
+execute store result entity <target:entity> <path:nbt_path> byte <scale:double> → execute
+execute store result entity <target:entity> <path:nbt_path> double <scale:double> → execute
+execute store result entity <target:entity> <path:nbt_path> float <scale:double> → execute
+execute store result entity <target:entity> <path:nbt_path> int <scale:double> → execute
+execute store result entity <target:entity> <path:nbt_path> long <scale:double> → execute
+execute store result entity <target:entity> <path:nbt_path> short <scale:double> → execute
+execute store result score <targets:score_holder> <objective:objective> → execute
+execute store result storage <target:resource_location> <path:nbt_path> byte <scale:double> → execute
+execute store result storage <target:resource_location> <path:nbt_path> double <scale:double> → execute
+execute store result storage <target:resource_location> <path:nbt_path> float <scale:double> → execute
+execute store result storage <target:resource_location> <path:nbt_path> int <scale:double> → execute
+execute store result storage <target:resource_location> <path:nbt_path> long <scale:double> → execute
+execute store result storage <target:resource_location> <path:nbt_path> short <scale:double> → execute
+execute store success block <targetPos:block_pos> <path:nbt_path> byte <scale:double> → execute
+execute store success block <targetPos:block_pos> <path:nbt_path> double <scale:double> → execute
+execute store success block <targetPos:block_pos> <path:nbt_path> float <scale:double> → execute
+execute store success block <targetPos:block_pos> <path:nbt_path> int <scale:double> → execute
+execute store success block <targetPos:block_pos> <path:nbt_path> long <scale:double> → execute
+execute store success block <targetPos:block_pos> <path:nbt_path> short <scale:double> → execute
+execute store success bossbar <id:resource_location> max → execute
+execute store success bossbar <id:resource_location> value → execute
+execute store success entity <target:entity> <path:nbt_path> byte <scale:double> → execute
+execute store success entity <target:entity> <path:nbt_path> double <scale:double> → execute
+execute store success entity <target:entity> <path:nbt_path> float <scale:double> → execute
+execute store success entity <target:entity> <path:nbt_path> int <scale:double> → execute
+execute store success entity <target:entity> <path:nbt_path> long <scale:double> → execute
+execute store success entity <target:entity> <path:nbt_path> short <scale:double> → execute
+execute store success score <targets:score_holder> <objective:objective> → execute
+execute store success storage <target:resource_location> <path:nbt_path> byte <scale:double> → execute
+execute store success storage <target:resource_location> <path:nbt_path> double <scale:double> → execute
+execute store success storage <target:resource_location> <path:nbt_path> float <scale:double> → execute
+execute store success storage <target:resource_location> <path:nbt_path> int <scale:double> → execute
+execute store success storage <target:resource_location> <path:nbt_path> long <scale:double> → execute
+execute store success storage <target:resource_location> <path:nbt_path> short <scale:double> → execute
+execute summon <entity:entity_type> → execute
+execute unless biome <pos:block_pos> <biome:worldgen/biome>
+execute unless biome <pos:block_pos> <biome:worldgen/biome> → execute
+execute unless block <pos:block_pos> <block:block_predicate>
+execute unless block <pos:block_pos> <block:block_predicate> → execute
+execute unless blocks <start:block_pos> <end:block_pos> <destination:block_pos> all
+execute unless blocks <start:block_pos> <end:block_pos> <destination:block_pos> all → execute
+execute unless blocks <start:block_pos> <end:block_pos> <destination:block_pos> masked
+execute unless blocks <start:block_pos> <end:block_pos> <destination:block_pos> masked → execute
+execute unless data block <sourcePos:block_pos> <path:nbt_path>
+execute unless data block <sourcePos:block_pos> <path:nbt_path> → execute
+execute unless data entity <source:entity> <path:nbt_path>
+execute unless data entity <source:entity> <path:nbt_path> → execute
+execute unless data storage <source:resource_location> <path:nbt_path>
+execute unless data storage <source:resource_location> <path:nbt_path> → execute
+execute unless dimension <dimension:dimension>
+execute unless dimension <dimension:dimension> → execute
+execute unless entity <entities:entities>
+execute unless entity <entities:entities> → execute
+execute unless function <name:function> → execute
+execute unless items block <pos:block_pos> <slots:item_slots> <item_predicate:item_predicate>
+execute unless items block <pos:block_pos> <slots:item_slots> <item_predicate:item_predicate> → execute
+execute unless items entity <entities:entities> <slots:item_slots> <item_predicate:item_predicate>
+execute unless items entity <entities:entities> <slots:item_slots> <item_predicate:item_predicate> → execute
+execute unless loaded <pos:block_pos>
+execute unless loaded <pos:block_pos> → execute
+execute unless predicate <predicate:loot_predicate>
+execute unless predicate <predicate:loot_predicate> → execute
+execute unless score <target:score_holder> <targetObjective:objective> < <source:score_holder> <sourceObjective:objective>
+execute unless score <target:score_holder> <targetObjective:objective> < <source:score_holder> <sourceObjective:objective> → execute
+execute unless score <target:score_holder> <targetObjective:objective> <= <source:score_holder> <sourceObjective:objective>
+execute unless score <target:score_holder> <targetObjective:objective> <= <source:score_holder> <sourceObjective:objective> → execute
+execute unless score <target:score_holder> <targetObjective:objective> = <source:score_holder> <sourceObjective:objective>
+execute unless score <target:score_holder> <targetObjective:objective> = <source:score_holder> <sourceObjective:objective> → execute
+execute unless score <target:score_holder> <targetObjective:objective> > <source:score_holder> <sourceObjective:objective>
+execute unless score <target:score_holder> <targetObjective:objective> > <source:score_holder> <sourceObjective:objective> → execute
+execute unless score <target:score_holder> <targetObjective:objective> >= <source:score_holder> <sourceObjective:objective>
+execute unless score <target:score_holder> <targetObjective:objective> >= <source:score_holder> <sourceObjective:objective> → execute
+execute unless score <target:score_holder> <targetObjective:objective> matches <range:int_range>
+execute unless score <target:score_holder> <targetObjective:objective> matches <range:int_range> → execute
+experience add <target:players> <amount:integer>
+experience add <target:players> <amount:integer> levels
+experience add <target:players> <amount:integer> points
+experience query <target:player> levels
+experience query <target:player> points
+experience set <target:players> <amount:integer(0..)>
+experience set <target:players> <amount:integer(0..)> levels
+experience set <target:players> <amount:integer(0..)> points
+fill <from:block_pos> <to:block_pos> <block:block_state>
+fill <from:block_pos> <to:block_pos> <block:block_state> destroy
+fill <from:block_pos> <to:block_pos> <block:block_state> hollow
+fill <from:block_pos> <to:block_pos> <block:block_state> keep
+fill <from:block_pos> <to:block_pos> <block:block_state> outline
+fill <from:block_pos> <to:block_pos> <block:block_state> replace
+fill <from:block_pos> <to:block_pos> <block:block_state> replace <filter:block_predicate>
+fillbiome <from:block_pos> <to:block_pos> <biome:worldgen/biome>
+fillbiome <from:block_pos> <to:block_pos> <biome:worldgen/biome> replace <filter:worldgen/biome>
+forceload add <from:column_pos>
+forceload add <from:column_pos> <to:column_pos>
+forceload query
+forceload query <pos:column_pos>
+forceload remove all
+forceload remove <from:column_pos>
+forceload remove <from:column_pos> <to:column_pos>
+function <name:function>
+function <name:function> <arguments:nbt_compound_tag>
+function <name:function> with block <sourcePos:block_pos>
+function <name:function> with block <sourcePos:block_pos> <path:nbt_path>
+function <name:function> with entity <source:entity>
+function <name:function> with entity <source:entity> <path:nbt_path>
+function <name:function> with storage <source:resource_location>
+function <name:function> with storage <source:resource_location> <path:nbt_path>
+gamemode <gamemode:gamemode>
+gamemode <gamemode:gamemode> <target:players>
+gamerule announceAdvancements
+gamerule announceAdvancements <value:bool>
+gamerule blockExplosionDropDecay
+gamerule blockExplosionDropDecay <value:bool>
+gamerule commandBlockOutput
+gamerule commandBlockOutput <value:bool>
+gamerule commandModificationBlockLimit
+gamerule commandModificationBlockLimit <value:integer>
+gamerule disableElytraMovementCheck
+gamerule disableElytraMovementCheck <value:bool>
+gamerule disablePlayerMovementCheck
+gamerule disablePlayerMovementCheck <value:bool>
+gamerule disableRaids
+gamerule disableRaids <value:bool>
+gamerule doDaylightCycle
+gamerule doDaylightCycle <value:bool>
+gamerule doEntityDrops
+gamerule doEntityDrops <value:bool>
+gamerule doFireTick
+gamerule doFireTick <value:bool>
+gamerule doImmediateRespawn
+gamerule doImmediateRespawn <value:bool>
+gamerule doInsomnia
+gamerule doInsomnia <value:bool>
+gamerule doLimitedCrafting
+gamerule doLimitedCrafting <value:bool>
+gamerule doMobLoot
+gamerule doMobLoot <value:bool>
+gamerule doMobSpawning
+gamerule doMobSpawning <value:bool>
+gamerule doPatrolSpawning
+gamerule doPatrolSpawning <value:bool>
+gamerule doTileDrops
+gamerule doTileDrops <value:bool>
+gamerule doTraderSpawning
+gamerule doTraderSpawning <value:bool>
+gamerule doVinesSpread
+gamerule doVinesSpread <value:bool>
+gamerule doWardenSpawning
+gamerule doWardenSpawning <value:bool>
+gamerule doWeatherCycle
+gamerule doWeatherCycle <value:bool>
+gamerule drowningDamage
+gamerule drowningDamage <value:bool>
+gamerule enderPearlsVanishOnDeath
+gamerule enderPearlsVanishOnDeath <value:bool>
+gamerule fallDamage
+gamerule fallDamage <value:bool>
+gamerule fireDamage
+gamerule fireDamage <value:bool>
+gamerule forgiveDeadPlayers
+gamerule forgiveDeadPlayers <value:bool>
+gamerule freezeDamage
+gamerule freezeDamage <value:bool>
+gamerule globalSoundEvents
+gamerule globalSoundEvents <value:bool>
+gamerule keepInventory
+gamerule keepInventory <value:bool>
+gamerule lavaSourceConversion
+gamerule lavaSourceConversion <value:bool>
+gamerule logAdminCommands
+gamerule logAdminCommands <value:bool>
+gamerule maxCommandChainLength
+gamerule maxCommandChainLength <value:integer>
+gamerule maxCommandForkCount
+gamerule maxCommandForkCount <value:integer>
+gamerule maxEntityCramming
+gamerule maxEntityCramming <value:integer>
+gamerule minecartMaxSpeed
+gamerule minecartMaxSpeed <value:integer(1..1000)>
+gamerule mobExplosionDropDecay
+gamerule mobExplosionDropDecay <value:bool>
+gamerule mobGriefing
+gamerule mobGriefing <value:bool>
+gamerule naturalRegeneration
+gamerule naturalRegeneration <value:bool>
+gamerule playersNetherPortalCreativeDelay
+gamerule playersNetherPortalCreativeDelay <value:integer>
+gamerule playersNetherPortalDefaultDelay
+gamerule playersNetherPortalDefaultDelay <value:integer>
+gamerule playersSleepingPercentage
+gamerule playersSleepingPercentage <value:integer>
+gamerule projectilesCanBreakBlocks
+gamerule projectilesCanBreakBlocks <value:bool>
+gamerule randomTickSpeed
+gamerule randomTickSpeed <value:integer>
+gamerule reducedDebugInfo
+gamerule reducedDebugInfo <value:bool>
+gamerule sendCommandFeedback
+gamerule sendCommandFeedback <value:bool>
+gamerule showDeathMessages
+gamerule showDeathMessages <value:bool>
+gamerule snowAccumulationHeight
+gamerule snowAccumulationHeight <value:integer>
+gamerule spawnChunkRadius
+gamerule spawnChunkRadius <value:integer(0..32)>
+gamerule spawnRadius
+gamerule spawnRadius <value:integer>
+gamerule spectatorsGenerateChunks
+gamerule spectatorsGenerateChunks <value:bool>
+gamerule tntExplosionDropDecay
+gamerule tntExplosionDropDecay <value:bool>
+gamerule universalAnger
+gamerule universalAnger <value:bool>
+gamerule waterSourceConversion
+gamerule waterSourceConversion <value:bool>
+give <targets:players> <item:item_stack>
+give <targets:players> <item:item_stack> <count:integer(1..)>
+help
+help <command:text…>
+item modify block <pos:block_pos> <slot:item_slot> <modifier:loot_modifier>
+item modify entity <targets:entities> <slot:item_slot> <modifier:loot_modifier>
+item replace block <pos:block_pos> <slot:item_slot> from block <source:block_pos> <sourceSlot:item_slot>
+item replace block <pos:block_pos> <slot:item_slot> from block <source:block_pos> <sourceSlot:item_slot> <modifier:loot_modifier>
+item replace block <pos:block_pos> <slot:item_slot> from entity <source:entity> <sourceSlot:item_slot>
+item replace block <pos:block_pos> <slot:item_slot> from entity <source:entity> <sourceSlot:item_slot> <modifier:loot_modifier>
+item replace block <pos:block_pos> <slot:item_slot> with <item:item_stack>
+item replace block <pos:block_pos> <slot:item_slot> with <item:item_stack> <count:integer(1..99)>
+item replace entity <targets:entities> <slot:item_slot> from block <source:block_pos> <sourceSlot:item_slot>
+item replace entity <targets:entities> <slot:item_slot> from block <source:block_pos> <sourceSlot:item_slot> <modifier:loot_modifier>
+item replace entity <targets:entities> <slot:item_slot> from entity <source:entity> <sourceSlot:item_slot>
+item replace entity <targets:entities> <slot:item_slot> from entity <source:entity> <sourceSlot:item_slot> <modifier:loot_modifier>
+item replace entity <targets:entities> <slot:item_slot> with <item:item_stack>
+item replace entity <targets:entities> <slot:item_slot> with <item:item_stack> <count:integer(1..99)>
+jfr start
+jfr stop
+kick <targets:players>
+kick <targets:players> <reason:message>
+kill
+kill <targets:entities>
+list
+list uuids
+locate biome <biome:worldgen/biome>
+locate poi <poi:point_of_interest_type>
+locate structure <structure:worldgen/structure>
+loot give <players:players> fish <loot_table:loot_table> <pos:block_pos>
+loot give <players:players> fish <loot_table:loot_table> <pos:block_pos> mainhand
+loot give <players:players> fish <loot_table:loot_table> <pos:block_pos> offhand
+loot give <players:players> fish <loot_table:loot_table> <pos:block_pos> <tool:item_stack>
+loot give <players:players> kill <target:entity>
+loot give <players:players> loot <loot_table:loot_table>
+loot give <players:players> mine <pos:block_pos>
+loot give <players:players> mine <pos:block_pos> mainhand
+loot give <players:players> mine <pos:block_pos> offhand
+loot give <players:players> mine <pos:block_pos> <tool:item_stack>
+loot insert <targetPos:block_pos> fish <loot_table:loot_table> <pos:block_pos>
+loot insert <targetPos:block_pos> fish <loot_table:loot_table> <pos:block_pos> mainhand
+loot insert <targetPos:block_pos> fish <loot_table:loot_table> <pos:block_pos> offhand
+loot insert <targetPos:block_pos> fish <loot_table:loot_table> <pos:block_pos> <tool:item_stack>
+loot insert <targetPos:block_pos> kill <target:entity>
+loot insert <targetPos:block_pos> loot <loot_table:loot_table>
+loot insert <targetPos:block_pos> mine <pos:block_pos>
+loot insert <targetPos:block_pos> mine <pos:block_pos> mainhand
+loot insert <targetPos:block_pos> mine <pos:block_pos> offhand
+loot insert <targetPos:block_pos> mine <pos:block_pos> <tool:item_stack>
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> fish <loot_table:loot_table> <pos:block_pos>
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> fish <loot_table:loot_table> <pos:block_pos> mainhand
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> fish <loot_table:loot_table> <pos:block_pos> offhand
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> fish <loot_table:loot_table> <pos:block_pos> <tool:item_stack>
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> kill <target:entity>
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> loot <loot_table:loot_table>
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> mine <pos:block_pos>
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> mine <pos:block_pos> mainhand
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> mine <pos:block_pos> offhand
+loot replace block <targetPos:block_pos> <slot:item_slot> <count:integer(0..)> mine <pos:block_pos> <tool:item_stack>
+loot replace block <targetPos:block_pos> <slot:item_slot> fish <loot_table:loot_table> <pos:block_pos>
+loot replace block <targetPos:block_pos> <slot:item_slot> fish <loot_table:loot_table> <pos:block_pos> mainhand
+loot replace block <targetPos:block_pos> <slot:item_slot> fish <loot_table:loot_table> <pos:block_pos> offhand
+loot replace block <targetPos:block_pos> <slot:item_slot> fish <loot_table:loot_table> <pos:block_pos> <tool:item_stack>
+loot replace block <targetPos:block_pos> <slot:item_slot> kill <target:entity>
+loot replace block <targetPos:block_pos> <slot:item_slot> loot <loot_table:loot_table>
+loot replace block <targetPos:block_pos> <slot:item_slot> mine <pos:block_pos>
+loot replace block <targetPos:block_pos> <slot:item_slot> mine <pos:block_pos> mainhand
+loot replace block <targetPos:block_pos> <slot:item_slot> mine <pos:block_pos> offhand
+loot replace block <targetPos:block_pos> <slot:item_slot> mine <pos:block_pos> <tool:item_stack>
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> fish <loot_table:loot_table> <pos:block_pos>
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> fish <loot_table:loot_table> <pos:block_pos> mainhand
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> fish <loot_table:loot_table> <pos:block_pos> offhand
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> fish <loot_table:loot_table> <pos:block_pos> <tool:item_stack>
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> kill <target:entity>
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> loot <loot_table:loot_table>
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> mine <pos:block_pos>
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> mine <pos:block_pos> mainhand
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> mine <pos:block_pos> offhand
+loot replace entity <entities:entities> <slot:item_slot> <count:integer(0..)> mine <pos:block_pos> <tool:item_stack>
+loot replace entity <entities:entities> <slot:item_slot> fish <loot_table:loot_table> <pos:block_pos>
+loot replace entity <entities:entities> <slot:item_slot> fish <loot_table:loot_table> <pos:block_pos> mainhand
+loot replace entity <entities:entities> <slot:item_slot> fish <loot_table:loot_table> <pos:block_pos> offhand
+loot replace entity <entities:entities> <slot:item_slot> fish <loot_table:loot_table> <pos:block_pos> <tool:item_stack>
+loot replace entity <entities:entities> <slot:item_slot> kill <target:entity>
+loot replace entity <entities:entities> <slot:item_slot> loot <loot_table:loot_table>
+loot replace entity <entities:entities> <slot:item_slot> mine <pos:block_pos>
+loot replace entity <entities:entities> <slot:item_slot> mine <pos:block_pos> mainhand
+loot replace entity <entities:entities> <slot:item_slot> mine <pos:block_pos> offhand
+loot replace entity <entities:entities> <slot:item_slot> mine <pos:block_pos> <tool:item_stack>
+loot spawn <targetPos:vec3> fish <loot_table:loot_table> <pos:block_pos>
+loot spawn <targetPos:vec3> fish <loot_table:loot_table> <pos:block_pos> mainhand
+loot spawn <targetPos:vec3> fish <loot_table:loot_table> <pos:block_pos> offhand
+loot spawn <targetPos:vec3> fish <loot_table:loot_table> <pos:block_pos> <tool:item_stack>
+loot spawn <targetPos:vec3> kill <target:entity>
+loot spawn <targetPos:vec3> loot <loot_table:loot_table>
+loot spawn <targetPos:vec3> mine <pos:block_pos>
+loot spawn <targetPos:vec3> mine <pos:block_pos> mainhand
+loot spawn <targetPos:vec3> mine <pos:block_pos> offhand
+loot spawn <targetPos:vec3> mine <pos:block_pos> <tool:item_stack>
+me <action:message>
+msg <targets:players> <message:message>
+op <targets:game_profile>
+pardon <targets:game_profile>
+pardon-ip <target:word>
+particle <name:particle>
+particle <name:particle> <pos:vec3>
+particle <name:particle> <pos:vec3> <delta:vec3> <speed:float(0..)> <count:integer(0..)>
+particle <name:particle> <pos:vec3> <delta:vec3> <speed:float(0..)> <count:integer(0..)> force
+particle <name:particle> <pos:vec3> <delta:vec3> <speed:float(0..)> <count:integer(0..)> force <viewers:players>
+particle <name:particle> <pos:vec3> <delta:vec3> <speed:float(0..)> <count:integer(0..)> normal
+particle <name:particle> <pos:vec3> <delta:vec3> <speed:float(0..)> <count:integer(0..)> normal <viewers:players>
+perf start
+perf stop
+place feature <feature:worldgen/configured_feature>
+place feature <feature:worldgen/configured_feature> <pos:block_pos>
+place jigsaw <pool:worldgen/template_pool> <target:resource_location> <max_depth:integer(1..20)>
+place jigsaw <pool:worldgen/template_pool> <target:resource_location> <max_depth:integer(1..20)> <position:block_pos>
+place structure <structure:worldgen/structure>
+place structure <structure:worldgen/structure> <pos:block_pos>
+place template <template:resource_location>
+place template <template:resource_location> <pos:block_pos>
+place template <template:resource_location> <pos:block_pos> <rotation:template_rotation>
+place template <template:resource_location> <pos:block_pos> <rotation:template_rotation> <mirror:template_mirror>
+place template <template:resource_location> <pos:block_pos> <rotation:template_rotation> <mirror:template_mirror> <integrity:float(0..1)>
+place template <template:resource_location> <pos:block_pos> <rotation:template_rotation> <mirror:template_mirror> <integrity:float(0..1)> <seed:integer>
+playsound <sound:resource_location>
+playsound <sound:resource_location> ambient
+playsound <sound:resource_location> ambient <targets:players>
+playsound <sound:resource_location> ambient <targets:players> <pos:vec3>
+playsound <sound:resource_location> ambient <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> ambient <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> ambient <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> block
+playsound <sound:resource_location> block <targets:players>
+playsound <sound:resource_location> block <targets:players> <pos:vec3>
+playsound <sound:resource_location> block <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> block <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> block <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> hostile
+playsound <sound:resource_location> hostile <targets:players>
+playsound <sound:resource_location> hostile <targets:players> <pos:vec3>
+playsound <sound:resource_location> hostile <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> hostile <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> hostile <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> master
+playsound <sound:resource_location> master <targets:players>
+playsound <sound:resource_location> master <targets:players> <pos:vec3>
+playsound <sound:resource_location> master <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> master <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> master <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> music
+playsound <sound:resource_location> music <targets:players>
+playsound <sound:resource_location> music <targets:players> <pos:vec3>
+playsound <sound:resource_location> music <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> music <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> music <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> neutral
+playsound <sound:resource_location> neutral <targets:players>
+playsound <sound:resource_location> neutral <targets:players> <pos:vec3>
+playsound <sound:resource_location> neutral <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> neutral <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> neutral <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> player
+playsound <sound:resource_location> player <targets:players>
+playsound <sound:resource_location> player <targets:players> <pos:vec3>
+playsound <sound:resource_location> player <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> player <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> player <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> record
+playsound <sound:resource_location> record <targets:players>
+playsound <sound:resource_location> record <targets:players> <pos:vec3>
+playsound <sound:resource_location> record <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> record <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> record <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> voice
+playsound <sound:resource_location> voice <targets:players>
+playsound <sound:resource_location> voice <targets:players> <pos:vec3>
+playsound <sound:resource_location> voice <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> voice <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> voice <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+playsound <sound:resource_location> weather
+playsound <sound:resource_location> weather <targets:players>
+playsound <sound:resource_location> weather <targets:players> <pos:vec3>
+playsound <sound:resource_location> weather <targets:players> <pos:vec3> <volume:float(0..)>
+playsound <sound:resource_location> weather <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)>
+playsound <sound:resource_location> weather <targets:players> <pos:vec3> <volume:float(0..)> <pitch:float(0..2)> <minVolume:float(0..1)>
+publish
+publish <allowCommands:bool>
+publish <allowCommands:bool> <gamemode:gamemode>
+publish <allowCommands:bool> <gamemode:gamemode> <port:integer(0..65535)>
+random reset *
+random reset * <seed:integer>
+random reset * <seed:integer> <includeWorldSeed:bool>
+random reset * <seed:integer> <includeWorldSeed:bool> <includeSequenceId:bool>
+random reset <sequence:resource_location>
+random reset <sequence:resource_location> <seed:integer>
+random reset <sequence:resource_location> <seed:integer> <includeWorldSeed:bool>
+random reset <sequence:resource_location> <seed:integer> <includeWorldSeed:bool> <includeSequenceId:bool>
+random roll <range:int_range>
+random roll <range:int_range> <sequence:resource_location>
+random value <range:int_range>
+random value <range:int_range> <sequence:resource_location>
+recipe give <targets:players> *
+recipe give <targets:players> <recipe:recipe>
+recipe take <targets:players> *
+recipe take <targets:players> <recipe:recipe>
+reload
+return fail
+return run → (any command)
+return <value:integer>
+ride <target:entity> dismount
+ride <target:entity> mount <vehicle:entity>
+rotate <target:entity> facing entity <facingEntity:entity>
+rotate <target:entity> facing entity <facingEntity:entity> <facingAnchor:entity_anchor>
+rotate <target:entity> facing <facingLocation:vec3>
+rotate <target:entity> <rotation:rotation>
+save-all
+save-all flush
+save-off
+save-on
+say <message:message>
+schedule clear <function:text…>
+schedule function <function:function> <time:time>
+schedule function <function:function> <time:time> append
+schedule function <function:function> <time:time> replace
+scoreboard objectives add <objective:word> <criteria:objective_criteria>
+scoreboard objectives add <objective:word> <criteria:objective_criteria> <displayName:component>
+scoreboard objectives list
+scoreboard objectives modify <objective:objective> displayautoupdate <value:bool>
+scoreboard objectives modify <objective:objective> displayname <displayName:component>
+scoreboard objectives modify <objective:objective> numberformat
+scoreboard objectives modify <objective:objective> numberformat blank
+scoreboard objectives modify <objective:objective> numberformat fixed <contents:component>
+scoreboard objectives modify <objective:objective> numberformat styled <style:style>
+scoreboard objectives modify <objective:objective> rendertype hearts
+scoreboard objectives modify <objective:objective> rendertype integer
+scoreboard objectives remove <objective:objective>
+scoreboard objectives setdisplay <slot:scoreboard_slot>
+scoreboard objectives setdisplay <slot:scoreboard_slot> <objective:objective>
+scoreboard players add <targets:score_holder> <objective:objective> <score:integer(0..)>
+scoreboard players display name <targets:score_holder> <objective:objective>
+scoreboard players display name <targets:score_holder> <objective:objective> <name:component>
+scoreboard players display numberformat <targets:score_holder> <objective:objective>
+scoreboard players display numberformat <targets:score_holder> <objective:objective> blank
+scoreboard players display numberformat <targets:score_holder> <objective:objective> fixed <contents:component>
+scoreboard players display numberformat <targets:score_holder> <objective:objective> styled <style:style>
+scoreboard players enable <targets:score_holder> <objective:objective>
+scoreboard players get <target:score_holder> <objective:objective>
+scoreboard players list
+scoreboard players list <target:score_holder>
+scoreboard players operation <targets:score_holder> <targetObjective:objective> <operation:operation> <source:score_holder> <sourceObjective:objective>
+scoreboard players remove <targets:score_holder> <objective:objective> <score:integer(0..)>
+scoreboard players reset <targets:score_holder>
+scoreboard players reset <targets:score_holder> <objective:objective>
+scoreboard players set <targets:score_holder> <objective:objective> <score:integer>
+seed
+setblock <pos:block_pos> <block:block_state>
+setblock <pos:block_pos> <block:block_state> destroy
+setblock <pos:block_pos> <block:block_state> keep
+setblock <pos:block_pos> <block:block_state> replace
+setidletimeout <minutes:integer(0..)>
+setworldspawn
+setworldspawn <pos:block_pos>
+setworldspawn <pos:block_pos> <angle:angle>
+spawnpoint
+spawnpoint <targets:players>
+spawnpoint <targets:players> <pos:block_pos>
+spawnpoint <targets:players> <pos:block_pos> <angle:angle>
+spectate
+spectate <target:entity>
+spectate <target:entity> <player:player>
+spreadplayers <center:vec2> <spreadDistance:float(0..)> <maxRange:float(1..)> <respectTeams:bool> <targets:entities>
+spreadplayers <center:vec2> <spreadDistance:float(0..)> <maxRange:float(1..)> under <maxHeight:integer> <respectTeams:bool> <targets:entities>
+stop
+stopsound <targets:players>
+stopsound <targets:players> * <sound:resource_location>
+stopsound <targets:players> ambient
+stopsound <targets:players> ambient <sound:resource_location>
+stopsound <targets:players> block
+stopsound <targets:players> block <sound:resource_location>
+stopsound <targets:players> hostile
+stopsound <targets:players> hostile <sound:resource_location>
+stopsound <targets:players> master
+stopsound <targets:players> master <sound:resource_location>
+stopsound <targets:players> music
+stopsound <targets:players> music <sound:resource_location>
+stopsound <targets:players> neutral
+stopsound <targets:players> neutral <sound:resource_location>
+stopsound <targets:players> player
+stopsound <targets:players> player <sound:resource_location>
+stopsound <targets:players> record
+stopsound <targets:players> record <sound:resource_location>
+stopsound <targets:players> voice
+stopsound <targets:players> voice <sound:resource_location>
+stopsound <targets:players> weather
+stopsound <targets:players> weather <sound:resource_location>
+summon <entity:entity_type>
+summon <entity:entity_type> <pos:vec3>
+summon <entity:entity_type> <pos:vec3> <nbt:nbt_compound_tag>
+tag <targets:entities> add <name:word>
+tag <targets:entities> list
+tag <targets:entities> remove <name:word>
+team add <team:word>
+team add <team:word> <displayName:component>
+team empty <team:team>
+team join <team:team>
+team join <team:team> <members:score_holder>
+team leave <members:score_holder>
+team list
+team list <team:team>
+team modify <team:team> collisionRule always
+team modify <team:team> collisionRule never
+team modify <team:team> collisionRule pushOtherTeams
+team modify <team:team> collisionRule pushOwnTeam
+team modify <team:team> color <value:color>
+team modify <team:team> deathMessageVisibility always
+team modify <team:team> deathMessageVisibility hideForOtherTeams
+team modify <team:team> deathMessageVisibility hideForOwnTeam
+team modify <team:team> deathMessageVisibility never
+team modify <team:team> displayName <displayName:component>
+team modify <team:team> friendlyFire <allowed:bool>
+team modify <team:team> nametagVisibility always
+team modify <team:team> nametagVisibility hideForOtherTeams
+team modify <team:team> nametagVisibility hideForOwnTeam
+team modify <team:team> nametagVisibility never
+team modify <team:team> prefix <prefix:component>
+team modify <team:team> seeFriendlyInvisibles <allowed:bool>
+team modify <team:team> suffix <suffix:component>
+team remove <team:team>
+teammsg <message:message>
+teleport <destination:entity>
+teleport <location:vec3>
+teleport <targets:entities> <destination:entity>
+teleport <targets:entities> <location:vec3>
+teleport <targets:entities> <location:vec3> facing entity <facingEntity:entity>
+teleport <targets:entities> <location:vec3> facing entity <facingEntity:entity> <facingAnchor:entity_anchor>
+teleport <targets:entities> <location:vec3> facing <facingLocation:vec3>
+teleport <targets:entities> <location:vec3> <rotation:rotation>
+tell → msg
+tellraw <targets:players> <message:component>
+tick freeze
+tick query
+tick rate <rate:float(1..10000)>
+tick sprint stop
+tick sprint <time:time>
+tick step
+tick step stop
+tick step <time:time>
+tick unfreeze
+time add <time:time>
+time query day
+time query daytime
+time query gametime
+time set day
+time set midnight
+time set night
+time set noon
+time set <time:time>
+title <targets:players> actionbar <title:component>
+title <targets:players> clear
+title <targets:players> reset
+title <targets:players> subtitle <title:component>
+title <targets:players> times <fadeIn:time> <stay:time> <fadeOut:time>
+title <targets:players> title <title:component>
+tm → teammsg
+tp → teleport
+transfer <hostname:"string">
+transfer <hostname:"string"> <port:integer(1..65535)>
+transfer <hostname:"string"> <port:integer(1..65535)> <players:players>
+trigger <objective:objective>
+trigger <objective:objective> add <value:integer>
+trigger <objective:objective> set <value:integer>
+w → msg
+weather clear
+weather clear <duration:time>
+weather rain
+weather rain <duration:time>
+weather thunder
+weather thunder <duration:time>
+whitelist add <targets:game_profile>
+whitelist list
+whitelist off
+whitelist on
+whitelist reload
+whitelist remove <targets:game_profile>
+worldborder add <distance:double(-59999968..59999968)>
+worldborder add <distance:double(-59999968..59999968)> <time:integer(0..)>
+worldborder center <pos:vec2>
+worldborder damage amount <damagePerBlock:float(0..)>
+worldborder damage buffer <distance:float(0..)>
+worldborder get
+worldborder set <distance:double(-59999968..59999968)>
+worldborder set <distance:double(-59999968..59999968)> <time:integer(0..)>
+worldborder warning distance <distance:integer(0..)>
+worldborder warning time <time:integer(0..)>
+xp → experience
