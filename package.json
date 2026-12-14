@@ -31,7 +31,7 @@
     "minecraft-data": "^3.113.1",
     "mineflayer": "^4.37.1",
     "mineflayer-pathfinder": "^2.4.2",
-    "vec3": "^0.1.8",
+    "vec3": "^0.2.0",
     "yargs": "^18.0.0",
     "zod": "^3.25.76"
   },
