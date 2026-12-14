@@ -51,10 +51,19 @@ MCP server `minecraft-admin` (tools appear as `mcp__minecraft-admin__<tool>`). I
 
 Welcome, goodbye, rules, chat commands, triggers, the chat filter and announcements are stored in `mcp-automation.json`. Without McpBridge they only run while the MCP is open. **Always run `bridge-install` once per server**: then the plugin runs them inside the server 24/7 (with Claude closed), reloads the file by itself when you change something, and the chat filter *blocks* the message instead of just warning. `automation-get` shows which engine is active. `log` triggers always run in the MCP. For real game mechanics (block PvP in a zone, protect areas, custom items, economy), build a plugin with the **minecraft-plugin-dev** skill or install one.
 
+## Skins, music and sound (learned in live shows)
+- **Skins with `online-mode=false`**: install **SkinsRestorer** (`plugin-install modrinth skinsrestorer`, restart). Players whose name is a premium account get their real skin on join automatically. Give any other skin from the console with `skin set <skinName> <player>` (skin first, then the player). The reply comes asynchronously, so read it with `server-logs`, not from the RCON answer.
+- **Background music for everyone**: `playsound music_disc.<name> record @a <x y z> 1 1 1`. The last argument (minVolume=1) makes every player hear it at full volume wherever they are. Switch songs with `stopsound @a record`. Discs in 1.21.11 include cat, chirp, 13, 11, otherside, pigstep, creator, creator_music_box, relic, precipice, tears and lava_chicken; check with `registry-search {registry:"sound_event", query:"music_disc"}`.
+- **A real jukebox**: `setblock <pos> jukebox`, then `item replace block <pos> container.0 with music_disc_cat` starts the song, and nearby allays and parrots dance. Replace the block with air to stop it.
+- Mood kits: happy (cat + jukebox, confetti dust, fireworks), suspense (13, `block.note_block.hat` clock + `entity.warden.heartbeat` speeding up, short `darkness`), horror (11, midnight thunder, NoAI mobs with carved pumpkins, `entity.warden.emerge`, distant `summon lightning_bolt`), heroic or villain (original note-block music, `event.raid.horn`, `entity.wither.spawn`).
+- **Never transcribe copyrighted songs** (film themes, pop songs) into note blocks. Compose an original piece in that style, use the game's own discs, or play a melody the user wrote themself.
+- Melodies with commands alone are enough: no command blocks or redstone needed. A full show script lives in **minecraft-shows**.
+
 ## Plugins worth suggesting
 LuckPerms (ranks/permissions), EssentialsX (homes, warps, kits, spawn, economy), CoreProtect (rollback), WorldGuard + WorldEdit/FAWE (regions, mass edits), Chunky (pregen), TAB (tablist), DecentHolograms (floating text), Geyser + Floodgate (Bedrock/phone players), ViaVersion, Simple Voice Chat, BlueMap (web map), Vault, PlaceholderAPI, Skript (scripting without Java). Always confirm the server version matches.
 
 ## Safety
 - `online-mode=false` lets any name join; that's fine locally or with a bot. Before the server goes public, switch it to `true` and use the whitelist.
 - RCON accepts commands up to 1446 bytes. Longer ones (long gradients in tellraw, summon/give with many components) go through McpBridge automatically on a local server; without the plugin you get a clear error, so shorten the command or run `bridge-install`.
+- `server-properties` hides every key containing `password` or `secret` (for example `management-server-secret`); never print them another way.
 - Never print the RCON password. Ask before ban, mass kills, world resets or deleting plugins.

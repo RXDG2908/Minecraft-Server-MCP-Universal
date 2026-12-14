@@ -43,7 +43,7 @@ How to read the syntax: `<name:type>`. `entities` / `players` are selectors (`@a
 | 1.21.2 | `rotate` |
 | **1.21.5** | text components in SNBT: `click_event`/`hover_event` (snake_case), `{text:"hi",color:"gold"}` |
 | 1.21.6 | `dialog`, `waypoint`, `version` |
-| **1.21.11** | **gamerules renamed**: `keepInventory`→`keep_inventory`, `doDaylightCycle`→`advance_time`, `doMobSpawning`→`spawn_mobs`, `disableRaids`→`raids` (**inverted**)… |
+| **1.21.11** | **gamerules renamed**: `keepInventory`→`keep_inventory`, `doDaylightCycle`→`advance_time`, `doMobSpawning`→`spawn_mobs`, `disableRaids`→`raids` (**inverted**), `spawnRadius`→`respawn_radius`, `doFireTick`→`fire_spread_radius_around_player` (**now a number**: 0 = fire does not spread; `world-settings` maps `false`→0, `true`→128)… |
 | 26.x | new numbering (26.1…26.4), needs **Java 25** |
 
 The command tree shows **syntax**. The *format* inside an argument (item components vs NBT, text JSON vs SNBT) appears in `mc-version`/features and in the table above. Check both.

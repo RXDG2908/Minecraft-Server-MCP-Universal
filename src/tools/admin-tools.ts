@@ -148,8 +148,10 @@ export function registerAdminTools(factory: ToolFactory, ctx: ServerContext): vo
         ctx.server.writeProperties(updates);
       }
       const props = ctx.server.readProperties();
-      const entries = [...props.entries()].filter(([k]) => !keys || keys.includes(k)).filter(([k]) => k !== 'rcon.password');
-      return ok((set ? 'Updated. Restart the server to apply.\n' : '') + entries.map(([k, v]) => `${k}=${v}`).join('\n'));
+      const entries = [...props.entries()].filter(([k]) => !keys || keys.includes(k));
+      // never print secrets (rcon.password, management-server-secret, keystore passwords...)
+      const secret = (k: string) => /password|secret/i.test(k);
+      return ok((set ? 'Updated. Restart the server to apply.\n' : '') + entries.map(([k, v]) => `${k}=${secret(k) && v ? '******' : v}`).join('\n'));
     }
   );
 

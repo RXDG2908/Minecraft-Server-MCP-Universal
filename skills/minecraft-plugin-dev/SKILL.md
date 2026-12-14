@@ -41,6 +41,16 @@ Use `plugin-dev-read` and `plugin-dev-list` to see a project's current state bef
 - Join flow: `PlayerJoinEvent` → `player.showTitle(Title.title(...))`, `player.addPotionEffect(...)`.
 - Cooldowns: `Map<UUID, Long>`.
 
+## Gotchas learned building the SuperShow plugin
+- **Adventure style inheritance**: `Component.text("Claude", BOLD).append(msg)` makes `msg` bold too, because children inherit style. Start with `Component.empty().append(a).append(b)` to keep the parts as siblings.
+- **A teleport does not fire `PlayerMoveEvent`** (it fires `PlayerTeleportEvent`). Mechanics such as "step on a block" only react to walking, so test them with a bot that walks, not one that is teleported.
+- **Entities in unloaded chunks disappear**: `forceload add` the area before spawning holograms or displays where no player is standing.
+- **Head holograms**: spawn a `TextDisplay` (billboard CENTER, `setPersistent(false)`), make it the player's passenger with `addPassenger`, and hide it from its own player with `hideEntity`. Respawn it if `!isValid()` (deaths, world changes).
+- **Smooth display animation**: every 2 ticks, call `setInterpolationDelay(0)`, `setInterpolationDuration(4)` and `setTransformation(...)`.
+- **Particle effects that follow players**: one `runTaskTimer` every 2 ticks draws per-player shapes (trail, halo, helix, wings) with `Particle.DUST` in the player's color.
+- **Plugin state lives in memory**: points and positions are lost on restart. Keep a setup script and run it again after every restart, or save state to `config.yml`.
+- **Testing with mineflayer bots** (in this repo's `node_modules`): the bots log `PartialReadError` for dust particles, which is harmless. They also don't reliably report actionbar text or chat rendered by the plugin, so check those in game.
+
 ## Improving existing plugins
 - `plugin-inspect { file: "X.jar" }` shows its plugin.yml (commands, permissions), its resources and its packages. `entry: "config.yml"` reads a default file from inside the jar.
 - Most improvements are config edits: `server-file-read/write plugins/<Name>/config.yml`, then the plugin's reload command, or a restart.

@@ -96,11 +96,18 @@ export class Syntax {
     let val = value;
     const invert = (v: string | number | boolean) => (v === true || v === 'true' ? 'false' : v === false || v === 'false' ? 'true' : v);
     if (atLeast(this.version, '1.21.11')) {
+      // doFireTick (bool) became a numeric radius: false -> 0 (no spread), true -> 128 (default)
+      if (name === 'doFireTick') {
+        return `gamerule fire_spread_radius_around_player ${value === false || value === 'false' ? 0 : value === true || value === 'true' ? 128 : value}`;
+      }
       if (GAMERULE_RENAMES[name]) {
         rule = GAMERULE_RENAMES[name];
         if (GAMERULE_INVERTED.has(name)) val = invert(value);
       }
     } else {
+      if (name.replace(/^minecraft:/, '') === 'fire_spread_radius_around_player') {
+        return `gamerule doFireTick ${Number(value) > 0}`;
+      }
       const back = Object.entries(GAMERULE_RENAMES).find(([, n]) => n === name.replace(/^minecraft:/, ''));
       if (back) {
         rule = back[0];

@@ -91,9 +91,15 @@ Requires Java 21+ JDK (`winget install Microsoft.OpenJDK.21`).
 | Companion plugin | `bridge-install` (McpBridge: runs welcome/rules/triggers/chat filter/announcements **24/7 inside the server** without Claude, persistent `structure-save`), `build-capture` (existing build → blueprint), `blueprint-list` |
 | Plugin development | `plugin-dev-create/write/read/list/build/addon` — write Java plugins, compile with the JDK against the server's Paper jars, install and reload |
 
-Skills in `skills/` (installed to `~/.claude/skills`): `minecraft-admin`, `minecraft-builder`, `minecraft-plugin-dev`.
+Skills in `skills/` (installed to `~/.claude/skills`): `minecraft-admin`, `minecraft-builder`, `minecraft-plugin-dev`, `minecraft-versions`, `minecraft-shows`.
 
 Options: `--server-dir`, `--java`, `--memory 2G`, `--rcon-host`, `--rcon-port`, `--rcon-password` (or env `MC_RCON_PASSWORD`), `--no-bot`, `--no-admin`. Profiles live in `~/.minecraft-mcp/profiles.json`.
+
+### Example: a live show run by AI (`examples/supershow`)
+
+A 14-act show for 3+ players, built and run entirely through this MCP. It greets each player by name and keeps live counters (holograms over heads, sidebar, actionbar, bossbar, leaderboard). Effects and pets follow each player. Minigames are scored automatically: jumps, item rain, zombie hunt, a floor piano with "Simon says", and chat trivia. There is a music scene by mood (happy, suspense, horror, heroic, and a boss fight), plus a podium and fireworks. Includes the **SuperShow** engine plugin source, the stage builders, the show script and rehearsals with bots. See [`examples/supershow/README.md`](examples/supershow/README.md). Players in offline mode get their own skins through SkinsRestorer.
+
+Music in the example uses only the game's own discs and original compositions. No copyrighted soundtracks are transcribed.
 
 ### Multi-version command knowledge
 

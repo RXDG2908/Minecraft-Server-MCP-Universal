@@ -35,6 +35,8 @@ test('gamerule names are translated per version', (t) => {
   t.is(new Syntax('1.21.11').gamerule('disableRaids', true), 'gamerule raids false');
   t.is(new Syntax('1.20.4').gamerule('keep_inventory', true), 'gamerule keepInventory true');
   t.is(new Syntax('1.20.4').gamerule('raids', false), 'gamerule disableRaids true');
+  t.is(new Syntax('1.21.11').gamerule('doFireTick', false), 'gamerule fire_spread_radius_around_player 0');
+  t.is(new Syntax('1.20.4').gamerule('fire_spread_radius_around_player', 0), 'gamerule doFireTick false');
 });
 
 test('Syntax emits legacy and modern forms', (t) => {

@@ -1,0 +1,14 @@
+name: SuperShow
+version: '1.0.0'
+main: com.mcpserver.supershow.SuperShow
+api-version: '1.21'
+description: Live show engine driven by Claude through minecraft-mcp (holograms, effects, live scores, minigames)
+author: Claude + minecraft-mcp
+commands:
+  supershow:
+    description: Control del super show
+    aliases: [ss]
+    permission: supershow.admin
+permissions:
+  supershow.admin:
+    default: op
