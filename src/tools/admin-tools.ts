@@ -440,7 +440,11 @@ export function registerAdminTools(factory: ToolFactory, ctx: ServerContext): vo
   factory.registerAdminTool('automation-get', 'Show the whole automation config (welcome, goodbye, rules, chat commands, announcements).', {},
     async () => {
       const { seenPlayers, ...rest } = ctx.automation.get();
-      return ok(JSON.stringify({ ...rest, seenPlayersCount: seenPlayers.length }, null, 2));
+      if (await ctx.bridge.hasAutomation().catch(() => false)) ctx.automation.setDelegated(true);
+      const engine = ctx.automation.isDelegated
+        ? 'Engine: McpBridge plugin inside the server (runs 24/7, even with Claude closed)'
+        : 'Engine: this MCP process (stops when Claude closes). Run bridge-install to make it 24/7.';
+      return ok(`${engine}\n${JSON.stringify({ ...rest, seenPlayersCount: seenPlayers.length }, null, 2)}`);
     });
 
   // ---------------- plugins ----------------

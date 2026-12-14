@@ -5,15 +5,25 @@ import { ServerManager } from './server-manager.js';
 import { PluginDev } from './plugin-dev.js';
 import { Blueprint } from './builder.js';
 
-const SOURCE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'bridge', 'McpBridge.java');
+const SOURCE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'bridge');
+const SOURCE = path.join(SOURCE_DIR, 'McpBridge.java');
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+-=?@^~!<>/|()[]{}:;,\'"`';
 
 /** Companion plugin: persistent structure templates + reading blocks (capture builds as blueprints). */
 export class Bridge {
   constructor(private server: ServerManager, private dev: PluginDev) {}
 
+  async status(): Promise<string> {
+    return this.server.command('mcpbridge').catch(() => '');
+  }
+
   async isLoaded(): Promise<boolean> {
-    return (await this.server.command('mcpbridge').catch(() => '')).includes('McpBridge ok');
+    return (await this.status()).includes('McpBridge ok');
+  }
+
+  /** True when the installed McpBridge runs the automation engine in-server (24/7). */
+  async hasAutomation(): Promise<boolean> {
+    return /McpBridge ok .*automation/.test(await this.status());
   }
 
   async install(restart: boolean): Promise<string> {
@@ -21,11 +31,12 @@ export class Bridge {
     if (!projects.includes('McpBridge')) {
       this.dev.create({
         name: 'McpBridge',
-        description: 'Companion plugin for minecraft-mcp-server (structures, block capture)',
+        description: 'Companion plugin for minecraft-mcp-server (24/7 automation, structures, block capture)',
         commands: [{ name: 'mcpbridge', description: 'minecraft-mcp bridge', permission: 'mcpbridge.use' }]
       }, fs.readFileSync(SOURCE, 'utf8'), await this.server.mcVersion());
-    } else {
-      this.dev.write('McpBridge', 'McpBridge.java', fs.readFileSync(SOURCE, 'utf8'));
+    }
+    for (const f of fs.readdirSync(SOURCE_DIR).filter((x) => x.endsWith('.java'))) {
+      this.dev.write('McpBridge', f, fs.readFileSync(path.join(SOURCE_DIR, f), 'utf8'));
     }
     const r = await this.dev.build('McpBridge', true);
     if (!r.ok) throw new Error(`McpBridge build failed:\n${r.output}`);

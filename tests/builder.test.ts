@@ -122,3 +122,29 @@ test('Bridge.decode turns a block dump into a blueprint', (t) => {
   t.deepEqual(bp.palette, { A: 'stone', B: 'oak_log[axis=y]' });
   t.is(bp.blocks, 3);
 });
+
+test('automation hands events to McpBridge when the plugin announces it, and takes them back when it stops', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'auto-'));
+  const sent: string[] = [];
+  const fake = Object.assign(new EventEmitter(), {
+    serverDir: dir,
+    command: async (c: string) => { sent.push(c); return 'There are 1 of a max'; }
+  }) as unknown as ServerManager;
+  const auto = new Automation(fake, () => undefined);
+  auto.setTrigger({ id: 'hi', event: 'chat', match: '^!hi$', commands: ['say hi {player}'], enabled: true });
+  auto.setTrigger({ id: 'err', event: 'log', match: 'ERROR (\\w+)', commands: ['say error {1}'], enabled: true });
+  fake.emit('event', { type: 'log', line: '[10:00:00] [Server thread/INFO]: [McpBridge] McpBridge ready (automation loaded triggers=2)' });
+  await new Promise((r) => setTimeout(r, 20));
+  t.true(auto.isDelegated);
+  fake.emit('event', { type: 'chat', player: 'Steve', message: '!hi' });
+  fake.emit('event', { type: 'log', line: 'ERROR boom' });
+  await new Promise((r) => setTimeout(r, 30));
+  t.deepEqual(sent, ['say error boom'], 'chat handled by the plugin, log triggers still here');
+  fake.emit('event', { type: 'log', line: '[10:01:00] [Server thread/INFO]: [McpBridge] Disabling McpBridge v1.0.0' });
+  fake.emit('event', { type: 'chat', player: 'Steve', message: '!hi' });
+  await new Promise((r) => setTimeout(r, 30));
+  t.false(auto.isDelegated);
+  t.true(sent.includes('say hi Steve'));
+  auto.dispose();
+  fs.rmSync(dir, { recursive: true });
+});

@@ -19,16 +19,20 @@ import java.util.Map;
 
 /**
  * Companion plugin for minecraft-mcp-server. Console/RCON/op only.
- *   mcpbridge                                   -> "McpBridge ok <version>"
+ *   mcpbridge                                   -> "McpBridge ok <version> automation ..."
+ *   mcpbridge reload                            -> reload mcp-automation.json
  *   mcpbridge structure-save <ns:name> x1 y1 z1 x2 y2 z2 [world] [entities]
  *   mcpbridge blocks x1 y1 z1 x2 y2 z2 [world]  -> compact dump: SIZE|sx,sy,sz  PAL|s0;s1;...  RLE|idx*count,...
  */
 public final class McpBridge extends JavaPlugin {
     private static final int MAX_BLOCKS = 65536;
+    private Automation automation;
 
     @Override
     public void onEnable() {
-        getLogger().info("McpBridge ready");
+        automation = new Automation(this);
+        automation.start();
+        getLogger().info("McpBridge ready (" + automation.status() + ")");
     }
 
     @Override
@@ -39,11 +43,12 @@ public final class McpBridge extends JavaPlugin {
             return true;
         }
         if (a.length == 0) {
-            sender.sendMessage("McpBridge ok " + version());
+            sender.sendMessage("McpBridge ok " + version() + " " + automation.status());
             return true;
         }
         try {
             switch (a[0]) {
+                case "reload" -> sender.sendMessage("McpBridge " + automation.reload());
                 case "structure-save" -> structureSave(sender, a);
                 case "blocks" -> blocks(sender, a);
                 default -> sender.sendMessage("McpBridge: unknown subcommand " + a[0]);

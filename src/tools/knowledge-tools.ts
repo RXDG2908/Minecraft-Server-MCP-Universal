@@ -48,9 +48,27 @@ function registryFallback(version: string): Record<string, string[]> {
   }
 }
 
+/** Split a command on spaces, keeping [...], {...} and quoted strings (item components, NBT, JSON) as one token. */
+export function tokenizeCommand(command: string): string[] {
+  const out: string[] = [];
+  let cur = '', depth = 0, quote = '';
+  for (const ch of command.trim().replace(/^\//, '')) {
+    if (quote) {
+      cur += ch;
+      if (ch === quote && cur[cur.length - 2] !== '\\') quote = '';
+    } else if (ch === '"' || ch === "'") { quote = ch; cur += ch; }
+    else if (ch === '[' || ch === '{') { depth++; cur += ch; }
+    else if (ch === ']' || ch === '}') { depth = Math.max(0, depth - 1); cur += ch; }
+    else if (/\s/.test(ch) && depth === 0) { if (cur) out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
 /** Heuristic: match a command string against the known syntax lines of a version. */
 export function validateCommand(version: string, command: string): { ok: boolean; matches: string[]; hint?: string } {
-  const tokens = command.trim().replace(/^\//, '').split(/\s+/);
+  const tokens = tokenizeCommand(command);
   const lines = commandLines(version).filter((l) => l.split(' ')[0] === tokens[0]);
   if (lines.length === 0) return { ok: false, matches: [], hint: `"${tokens[0]}" is not a command in ${version}` };
   // Aliases such as "tp → teleport" or "w → msg": validate against the target command.

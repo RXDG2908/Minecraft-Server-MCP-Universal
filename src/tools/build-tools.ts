@@ -63,7 +63,7 @@ export function registerBuildTools(factory: ToolFactory, ctx: ServerContext): vo
 
   factory.registerAdminTool(
     'bridge-install',
-    'Compile and install the McpBridge companion plugin (from this repo) into the server: enables persistent structure-save to disk and build-capture (read blocks of an existing build into a blueprint). Needs a Paper/Spigot server started once.',
+    'Compile and install the McpBridge companion plugin (from this repo) into the server: runs welcome/rules/triggers/chat filter/announcements 24/7 inside the server (no Claude needed, chat filter blocks messages), enables persistent structure-save to disk and build-capture (read blocks of an existing build into a blueprint). Needs a Paper/Spigot server started once.',
     { restart: z.boolean().default(true) },
     async ({ restart }) => ok(await ctx.bridge.install(restart))
   );

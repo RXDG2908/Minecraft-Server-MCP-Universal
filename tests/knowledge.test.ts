@@ -63,3 +63,8 @@ test('requiredJava per version', (t) => {
   t.is(ServerManager.requiredJava('1.21.11'), 21);
   t.is(ServerManager.requiredJava('26.4'), 25);
 });
+
+test('validateCommand keeps item components and text as one token', (t) => {
+  t.true(validateCommand('1.21.11', 'give @p diamond_sword[custom_name={text:"Espada de Claude"},enchantments={sharpness:5}] 1').ok);
+  t.true(validateCommand('1.21.11', 'tellraw @a {text:"hola mundo",color:"gold"}').ok);
+});

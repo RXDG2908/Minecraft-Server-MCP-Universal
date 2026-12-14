@@ -35,7 +35,7 @@ MCP server `minecraft-admin` (tools appear as `mcp__minecraft-admin__<tool>`). I
 | Plugin configs | `plugin-inspect` (descriptor, commands, permissions), `server-file-list/read/write`, then reload or restart |
 | Safety | `server-backup` before big changes. Builds can be undone with `build-undo` |
 | Exact syntax for the version | `commands-search`, `commands-validate`, `registry-search`, `gamerules-list`, `commands-diff` |
-| Companion plugin (persistent templates, reading blocks) | `bridge-install` (once per server) |
+| Companion plugin: 24/7 automation, persistent templates, reading blocks | `bridge-install` (once per server; restart needed) |
 | Memory between chats | `server-notes {key, value}` (coords of builds, decisions, TODOs) |
 
 ## Text
@@ -49,7 +49,7 @@ MCP server `minecraft-admin` (tools appear as `mcp__minecraft-admin__<tool>`). I
 - Hourly event: `{event:"interval", intervalMinutes:60, commands:["bossbar ...","give @a diamond 1"]}`
 - First join starter: `{event:"first-join", commands:["give {player} oak_log 16"]}`
 
-Triggers, welcome, filter and announcements run inside the MCP process, so they work while Claude/the MCP is open. If the user needs them 24/7, or needs real game mechanics (block PvP in a zone, protect areas, custom items, economy), build a plugin with the **minecraft-plugin-dev** skill or install one.
+Welcome, goodbye, rules, chat commands, triggers, the chat filter and announcements are stored in `mcp-automation.json`. Without McpBridge they only run while the MCP is open. **Always run `bridge-install` once per server**: then the plugin runs them inside the server 24/7 (with Claude closed), reloads the file by itself when you change something, and the chat filter *blocks* the message instead of just warning. `automation-get` shows which engine is active. `log` triggers always run in the MCP. For real game mechanics (block PvP in a zone, protect areas, custom items, economy), build a plugin with the **minecraft-plugin-dev** skill or install one.
 
 ## Plugins worth suggesting
 LuckPerms (ranks/permissions), EssentialsX (homes, warps, kits, spawn, economy), CoreProtect (rollback), WorldGuard + WorldEdit/FAWE (regions, mass edits), Chunky (pregen), TAB (tablist), DecentHolograms (floating text), Geyser + Floodgate (Bedrock/phone players), ViaVersion, Simple Voice Chat, BlueMap (web map), Vault, PlaceholderAPI, Skript (scripting without Java). Always confirm the server version matches.

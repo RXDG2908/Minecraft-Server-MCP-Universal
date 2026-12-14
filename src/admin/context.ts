@@ -63,6 +63,9 @@ export class ServerContext {
     this.dev = new PluginDev(this.server);
     this.bridge = new Bridge(this.server, this.dev);
     this.server.startLogWatcher();
+    // If the McpBridge plugin runs the automation in-server, don't run it twice from here.
+    const automation = this.automation;
+    this.bridge.hasAutomation().then((v) => automation.setDelegated(v)).catch(() => undefined);
   }
 
   useProfile(name: string): string {

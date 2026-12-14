@@ -121,6 +121,8 @@ export class Automation {
   private config: AutomationConfig;
   private timers = new Map<string, ReturnType<typeof setInterval>>();
   private cooldowns = new Map<string, number>();
+  /** When McpBridge runs the engine inside the server, this process only handles "log" triggers. */
+  private delegated = false;
   private warnings = new Map<string, number>();
   private listener = (e: ServerEvent) => {
     this.handle(e).catch((err) => this.log('error', `Automation error: ${err instanceof Error ? err.message : err}`));
@@ -156,6 +158,18 @@ export class Automation {
   save(): void {
     fs.mkdirSync(this.server.serverDir, { recursive: true });
     fs.writeFileSync(this.file, JSON.stringify(this.config, null, 2), 'utf8');
+  }
+
+  /** Hand the events to the McpBridge plugin (true) or run them here (false). */
+  setDelegated(value: boolean): void {
+    if (value === this.delegated) return;
+    this.delegated = value;
+    this.scheduleAnnouncements();
+    this.log('info', value ? 'Automation runs inside the server (McpBridge, 24/7)' : 'Automation runs in this MCP process');
+  }
+
+  get isDelegated(): boolean {
+    return this.delegated;
   }
 
   get(): AutomationConfig {
@@ -280,6 +294,7 @@ export class Automation {
   private scheduleAnnouncements(): void {
     for (const t of this.timers.values()) clearInterval(t);
     this.timers.clear();
+    if (this.delegated) return;
     for (const t of this.config.triggers) {
       if (!t.enabled || t.event !== 'interval') continue;
       const timer = setInterval(() => {
@@ -338,6 +353,11 @@ export class Automation {
   }
 
   private async handle(e: ServerEvent): Promise<void> {
+    if (e.type === 'log') {
+      if (/McpBridge ready \(automation/.test(e.line)) this.setDelegated(true);
+      else if (/Disabling McpBridge/.test(e.line) || /Stopping (the )?server/i.test(e.line)) this.setDelegated(false);
+    }
+    if (this.delegated && e.type !== 'log') return;
     if (e.type === 'join') {
       const firstJoin = !this.config.seenPlayers.includes(e.player);
       if (firstJoin) {

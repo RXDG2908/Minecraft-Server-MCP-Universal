@@ -5,6 +5,7 @@ An MCP server that gives Claude (or any MCP client) **full control of a self-hos
 - 73 tools: server admin, automation, building, plugin development, multi-version command knowledge, plus the optional Mineflayer bot.
 - Version aware: generates commands for the server's version (gamerule renames, `effect` vs `effect give`, item components, `place` vs `placefeature`…) and picks the right Java (8/16/17/21/25).
 - Knowledge base generated from Mojang's official server jars for 52 releases (1.13 → 26.4).
+- Automation runs 24/7 inside the server through the McpBridge companion plugin (welcome, rules, triggers, chat filter that blocks messages, announcements), even with Claude closed.
 - Claude Code skills included in `skills/` (admin, builder, plugin-dev, versions).
 
 > Based on [yuniko-software/minecraft-mcp-server](https://github.com/yuniko-software/minecraft-mcp-server) (Apache 2.0), extended with the server-admin, building, plugin-dev and version-knowledge layers. The original Mineflayer bot tools are still available with `--bot`.
@@ -87,7 +88,7 @@ Requires Java 21+ JDK (`winget install Microsoft.OpenJDK.21`).
 | Building | `build-shape` (14 shapes), `build-prefab` (house, tower, spawn-hub, arena, pvp-arena, bridge, maze, stage, portal-frame), `build-blueprint`, `build-text`, `build-fill`, `build-clone`, `build-commands`, `build-undo/history`, `place-structure` (vanilla structures/features/templates), `structure-save` |
 | Plugins | `plugin-search` (Modrinth + Hangar), `plugin-install/list/remove`, `plugin-inspect` |
 | Commands per version | `mc-version`, `commands-search`, `commands-list`, `commands-diff`, `commands-history`, `commands-validate`, `registry-search`, `gamerules-list`, `server-versions` |
-| Companion plugin | `bridge-install` (McpBridge: persistent `structure-save`), `build-capture` (existing build → blueprint), `blueprint-list` |
+| Companion plugin | `bridge-install` (McpBridge: runs welcome/rules/triggers/chat filter/announcements **24/7 inside the server** without Claude, persistent `structure-save`), `build-capture` (existing build → blueprint), `blueprint-list` |
 | Plugin development | `plugin-dev-create/write/read/list/build/addon` — write Java plugins, compile with the JDK against the server's Paper jars, install and reload |
 
 Skills in `skills/` (installed to `~/.claude/skills`): `minecraft-admin`, `minecraft-builder`, `minecraft-plugin-dev`.
