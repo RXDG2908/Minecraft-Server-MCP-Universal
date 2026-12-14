@@ -6,7 +6,7 @@ import { ServerContext } from '../admin/context.js';
 import { readZip } from '../admin/plugin-dev.js';
 import {
   Song, Track, ArrangeOptions, PlayOptions, MusicPlayer, Cue,
-  transcribeAudio, transcribePolyphonic, separateVocals, parseMidi, writeMidi, parseNoteText, notesAsText,
+  transcribeAudio, transcribePolyphonic, separateVocals, parseMidi, writeMidi, parseNoteText, parseNoteTable, looksLikeNoteTable, notesAsText,
   arrange, parseLyrics, buildDatapack, midiToName, songDuration, slug, INSTRUMENT_BASE, PERCUSSION, PackVersion,
 } from '../admin/music.js';
 
@@ -80,7 +80,7 @@ export function registerMusicTools(factory: ToolFactory, ctx: ServerContext): vo
     'music-import',
     'Turn a track into piano notes and note blocks. Input: any audio or video ffmpeg reads (mp3, mp4, wav, ogg, m4a, webm: covers, the user singing, a music video), a MIDI file (.mid, exact notes), or hand-written notes ("C4 E4 G4/2 R C4+E4+G4"). Audio: YIN pitch tracking for the melody (best on voice or one instrument), plus bass line and drums. separate=true isolates the voice first with demucs; mode=poly transcribes chords with basic-pitch (both optional, if installed). Saves <server>/music/songs/<name>.json, a .mid (opens in any piano roll) and a .notes.txt piano note list. Then use music-play.',
     {
-      file: z.string().optional().describe('Path (absolute, or a file name inside <server>/music/input)'),
+      file: z.string().optional().describe('Path (absolute, or a file name inside <server>/music/input): audio/video, .mid, or a .txt note table ("0:01.04 | G1 G2 A#2" per line)'),
       notes: z.string().optional().describe('Instead of a file: notes like "C4 D4 E4/8 E4/8 F4/2 R/4 C4+E4+G4". Length after / (4 = quarter, 8 = eighth, 2 = half, 4. = dotted)'),
       bpm: z.number().min(30).max(300).optional().describe('Tempo for written notes (default 100)'),
       name: z.string().optional().describe('Song name (default: file name)'),
@@ -103,7 +103,11 @@ export function registerMusicTools(factory: ToolFactory, ctx: ServerContext): vo
         const input = resolveInput(file!);
         source = path.basename(input);
         const ext = path.extname(input).toLowerCase();
-        if (ext === '.mid' || ext === '.midi') {
+        if (ext === '.txt' || ext === '.csv') {
+          const text = fs.readFileSync(input, 'utf8');
+          if (!looksLikeNoteTable(text)) throw new Error('Text files must be a note table: one line per moment, "0:01.04 | G1 G2 A#2" (names in English, optionally in parentheses).');
+          tracks = parseNoteTable(text);
+        } else if (ext === '.mid' || ext === '.midi') {
           const m = parseMidi(fs.readFileSync(input));
           tracks = m.tracks;
           songBpm = m.bpm;

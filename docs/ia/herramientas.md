@@ -1,4 +1,4 @@
-# Catálogo de herramientas (84)
+# Catálogo de herramientas (86)
 
 > Archivo generado con `node scripts/gen-tools-doc.mjs` desde las herramientas reales del MCP. No lo edites a mano: cambia la descripción en `src/tools/` y vuelve a generarlo.
 
@@ -16,7 +16,7 @@ Las herramientas se llaman `mcp__minecraft-admin__<nombre>`. Las descripciones e
 - **Desarrollo de plugins:** [`plugin-dev-create`](#plugin-dev-create), [`plugin-dev-write`](#plugin-dev-write), [`plugin-dev-read`](#plugin-dev-read), [`plugin-dev-list`](#plugin-dev-list), [`plugin-dev-build`](#plugin-dev-build), [`plugin-dev-addon`](#plugin-dev-addon)
 - **Música:** [`music-import`](#music-import), [`music-notes`](#music-notes), [`music-list`](#music-list), [`music-scene-set`](#music-scene-set), [`music-play`](#music-play), [`music-stop`](#music-stop), [`music-export-datapack`](#music-export-datapack)
 - **Comandos por versión:** [`mc-version`](#mc-version), [`commands-search`](#commands-search), [`commands-list`](#commands-list), [`commands-diff`](#commands-diff), [`commands-history`](#commands-history), [`commands-validate`](#commands-validate), [`registry-search`](#registry-search), [`gamerules-list`](#gamerules-list)
-- **Otras:** [`plugin-library`](#plugin-library), [`plugin-recommend`](#plugin-recommend), [`plugin-library-install`](#plugin-library-install), [`plugin-updates`](#plugin-updates)
+- **Otras:** [`plugin-library`](#plugin-library), [`plugin-recommend`](#plugin-recommend), [`plugin-library-install`](#plugin-library-install), [`plugin-updates`](#plugin-updates), [`map-import`](#map-import), [`world-install`](#world-install)
 
 ## Ciclo de vida del server
 
@@ -724,7 +724,7 @@ Turn a track into piano notes and note blocks. Input: any audio or video ffmpeg 
 
 | Parámetro | Tipo | Requerido | Descripción |
 |---|---|---|---|
-| `file` | string |  | Path (absolute, or a file name inside <server>/music/input) |
+| `file` | string |  | Path (absolute, or a file name inside <server>/music/input): audio/video, .mid, or a .txt note table ("0:01.04 \| G1 G2 A#2" per line) |
 | `notes` | string |  | Instead of a file: notes like "C4 D4 E4/8 E4/8 F4/2 R/4 C4+E4+G4". Length after / (4 = quarter, 8 = eighth, 2 = half, 4. = dotted) |
 | `bpm` | number |  | Tempo for written notes (default 100) |
 | `name` | string |  | Song name (default: file name) |
@@ -956,4 +956,33 @@ Check every installed plugin jar for a newer build compatible with the server ve
 | `allowPrerelease` | boolean |  |  |
 | `allowDowngrade` | boolean |  | Also replace jars built for a newer Minecraft with the newest build made for this version |
 | `restart` | boolean |  |  |
+
+### map-import
+
+Build a real place from OpenStreetMap: every building with its real height (and setbacks/spires when mapped as parts), parks, plazas and water, on asphalt ground. Give a place name ("Times Square, New York") or a center lat/lon, plus a radius in meters. scale = blocks per meter (0.5 keeps 400 m towers under the build limit). rotate = street grid angle in degrees clockwise from north, to line streets up with the blocks (Manhattan 29). Builds tile by tile with forceload; big areas take a few minutes. Returns the tallest landmarks with their roof coordinates. Use a far empty spot of a flat world, and server-backup first.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `place` | string |  | Place name to geocode, e.g. "Empire State Building, New York" |
+| `lat` | number |  |  |
+| `lon` | number |  |  |
+| `radius` | number |  | Meters around the center (default 400) |
+| `bbox` | object |  | Exact area instead of center+radius |
+| `at` | string | sí | "x y z": where the center of the area goes; y = first block above the ground (flat world: -60) |
+| `scale` | number |  | Blocks per meter (default 1) |
+| `rotate` | number |  | Street grid angle clockwise from north (Manhattan: 29) |
+| `name` | string |  | Name to remember it by (server-notes map:<name>) |
+| `roofLights` | boolean |  | Sea lanterns on the roofs of tall buildings, nice at night (default true) |
+| `dryRun` | boolean |  | Only download and plan: counts, bounds and landmarks |
+
+### world-install
+
+Install a ready-made Minecraft world/map from a .zip (an https URL the user gave you, or a file already on disk): finds the folder with level.dat and extracts it into the server folder under a new name. activate=true points level-name at it (restart to load). Never overwrites an existing folder. Only download maps the user asked for, from sites they trust.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `url` | string |  | https:// link to the .zip |
+| `file` | string |  | Path to a .zip on disk |
+| `name` | string | sí | Folder name for the world |
+| `activate` | boolean |  | Set level-name to this world (default false). Restart afterwards |
 

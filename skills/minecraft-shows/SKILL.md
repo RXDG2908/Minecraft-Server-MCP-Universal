@@ -44,6 +44,9 @@ Players can bring their own songs: a cover, themselves singing, a music video, a
 - Transcription from audio follows one voice well. Full mixes are rough: prefer the vocal stem, a clean recording or a MIDI. A sharp or shaky voice improves with a higher `minNoteMs` (120–200).
 - Only use tracks the user has the right to use: their own covers and recordings, or music they're allowed to play. Don't transcribe copyrighted songs on your own initiative.
 
+## Shows in real places
+`examples/torre-heroica` is a complete mini show: `map-import` builds Midtown New York, an arena goes on the Empire State's 320 m roof, and a **music scene whose cues are the whole script** (weather, lightning, netherite mob waves, a boss with a health bar, victory fireworks) keeps everything in sync with the song. Pattern: compose (or import) the song with clear sections → place the cues on those seconds → rehearse with `show.mjs --bots 2` (no `CMD-ERROR`) → play with `music-play {scene}`. A note table the user pastes ("0:01.04 | G1 G2 A#2") imports with `music-import {file:"x.txt"}`, but only if they have the right to use that music.
+
 ## Making it personal
 - Read player names from `ss status` and use them everywhere: the greeting, titles, "Fan de <name>" mobs, giant block letters (`build-text`, A-Z and 0-9 only), and each player's own armor color.
 - Live counters: sidebar points, actionbar (points, rank, players online, time left), a bossbar with the countdown and the leader, a leaderboard hologram, and a spinning stage display with the show's elapsed time.

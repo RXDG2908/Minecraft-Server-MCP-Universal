@@ -63,6 +63,12 @@ Guía práctica para manejar un server de Minecraft con el MCP `minecraft-admin`
 3. `build-blueprint {at:"<jugador>", layers, palette, clearFirst:true}`. Si no quedó bien, `build-undo` y vuelve a intentar.
 4. Decora con `place-structure kind=feature` (árboles), ilumina y escribe el nombre con `build-text`.
 
+### Construir un lugar real
+1. Elige un sitio lejano y vacío de un mundo plano, y haz `server-backup`.
+2. `map-import {place:"Times Square, New York", radius:400, at:"5000 -60 5000", scale:0.5, rotate:29, dryRun:true}` para ver cuántos edificios y comandos son.
+3. Sin `dryRun` lo construye por zonas de 128×128 (Midtown: unos 39 000 comandos, varios minutos). Devuelve los edificios más altos con las coordenadas de su techo y lo guarda en `server-notes` (`map:<name>`).
+4. Para un mapa ya hecho que el usuario descargó: `world-install {url, name, activate:true}` y `server-restart`.
+
 ### Armar el server con el taller de plugins
 1. Un server nuevo con `server-install` ya trae el pack esencial (a menos que pases `essentials:false`).
 2. Pregunta qué tipo de server es y llama `plugin-recommend {profile:"publico"}` (o `amigos`, `minijuegos`, `creativo`, `shows`, `comunidad`).

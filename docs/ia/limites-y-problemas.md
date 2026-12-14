@@ -41,6 +41,15 @@ Todo esto se aprendió usando el MCP con servers y jugadores reales. Si encuentr
 - **Floodgate** ya no publica la build de Spigot/Paper en Modrinth (solo Fabric/NeoForge). El catálogo la baja de `download.geysermc.org`, y por eso `plugin-updates` dice "sin datos" para ese jar. Para actualizarla, reinstálala con `plugin-library-install {ids:["floodgate"]}`.
 - **spark** y **Dynmap** no tienen build de Paper para 1.21.11 en Modrinth, así que no están en el catálogo (Paper ya trae spark incluido: `/spark`).
 
+## Mapas reales (OpenStreetMap)
+
+- **Overpass a veces responde 502/504 o "osm3s_osm_base"** (espejo roto). `map-import` prueba cuatro servidores. Si todos fallan, espera un minuto o achica el área.
+- **Edificios por partes:** si un edificio tiene `building:part` adentro, se dibujan las partes y no el contorno, que si no taparía las terrazas. El techo que devuelve `map-import` es el de la parte más alta con al menos 4 bloques, y en el Empire State eso es la antena (443 m). La terraza principal está a 320 m.
+- **RCON es lento para ciudades:** corre unos 20 comandos por segundo, así que Midtown (39 000 comandos) tarda media hora. Desde 1.19.4, en un server local, `map-import` escribe cada zona como función de un datapack temporal (`mcp_maps`) y la corre en un tick. Así tarda segundos por zona y después borra las funciones.
+- **Límite de altura:** de y = -64 a 319. A escala 1 el Empire State no entra: usa `scale:0.5`.
+- **Sin `rotate`, Manhattan sale en serrucho:** su cuadrícula está girada 29°. Con `rotate:29` los edificios llenan el 87 % de su caja, contra el 49 % sin rotar.
+- Los multipolígonos (edificios con patio, mapeados como relación) no se importan todavía. Algunos edificios grandes pueden faltar.
+
 ## Jugadores y skins
 
 - Con `online-mode=false`, los jugadores aparecen sin skin. Instala **SkinsRestorer**: aplica solo la skin de la cuenta premium con el mismo nombre, y `skin set <skin> <jugador>` (primero la skin) cambia cualquiera.

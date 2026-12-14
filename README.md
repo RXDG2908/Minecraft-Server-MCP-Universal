@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-84-5fbf3b">
+  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-86-5fbf3b">
   <img alt="Versiones" src="https://img.shields.io/badge/Minecraft-1.8%20→%2026.x-3a4fa0">
   <img alt="Paper" src="https://img.shields.io/badge/Paper-RCON-d97757">
   <img alt="Licencia" src="https://img.shields.io/badge/licencia-Apache%202.0-lightgrey">
@@ -28,6 +28,7 @@
 | ✨ **Presentar** | Títulos, chat con colores, sonidos, partículas, efectos, bossbars y scoreboards. |
 | 🤖 **Automatizar 24/7** | Bienvenida, reglas con `!reglas`, comandos de chat, anuncios, filtro de malas palabras y reglas del tipo *"cuando pase X, haz Y"*. Con el plugin **McpBridge** todo sigue funcionando aunque cierres Claude. |
 | 🏰 **Construir** | Formas, edificios listos, letras gigantes, planos diseñados por Claude (incluso desde una imagen), estructuras vanilla, copiar y deshacer. |
+| 🗺️ **Mapas reales** | Construye cualquier lugar del mundo desde OpenStreetMap: cada edificio con su altura real, parques y agua. Nueva York, tu barrio o tu colegio en minutos. También instala mapas descargados (.zip). |
 | 🧩 **Taller de plugins** | Una biblioteca de 41 plugins confiables con descripción en español. Claude te recomienda los que le sirven a *tu* server, instala el pack esencial con cada server nuevo, revisa actualizaciones y solo elige versiones que de verdad cargan en tu Minecraft y tu Java. |
 | ☕ **Programar plugins** | Claude escribe plugins en Java, los compila contra los jars de tu propio server, los instala y los prueba. |
 | 📚 **Saber comandos exactos** | La sintaxis oficial de **52 versiones** (1.13 → 26.4), más una referencia de 1.8–1.12. Adapta cada comando a tu versión y elige el Java correcto. |
@@ -71,8 +72,9 @@ Antes de instalar, Claude te va a pedir que aceptes el [EULA de Minecraft](https
 - *"Convierte mi cover de `micancion.mp3` en note blocks y tócalo en el escenario con la letra."*
 - *"Pasa estas notas a Minecraft: C4 E4 G4/2 C5."*
 - *"Organiza un show para mis amigos con minijuegos y un jefe final."*
+- *"Construye Times Square y el Empire State, y monta una pelea épica en la azotea."*
 
-## Herramientas (84)
+## Herramientas (86)
 
 | Área | Herramientas |
 |---|---|
@@ -114,7 +116,7 @@ Una biblioteca curada (`knowledge/plugin-catalog.json`) de 41 plugins conocidos 
 
 ## Tu música en note blocks
 
-1. Pon tu pista en `server/music/input`: MP3, MP4, WAV, un video musical, un `.mid`, o tu voz cantando. Si quieres la letra, agrega un `.lrc` o `.srt`.
+1. Pon tu pista en `server/music/input`: MP3, MP4, WAV, un video musical, un `.mid`, tu voz cantando, o una tabla de notas en `.txt` (`0:01.04 | Sol1 (G1) Sol2 (G2)`), como las que exportan las apps de transcripción. Si quieres la letra, agrega un `.lrc` o `.srt`.
 2. Pídele a Claude: *"importa `micover.mp3` y conviértelo a note blocks"*. Se generan:
    - las notas de piano (`.notes.txt`);
    - un `.mid` que abre en cualquier piano roll (MuseScore, FL Studio…);
@@ -123,6 +125,12 @@ Una biblioteca curada (`knowledge/plugin-catalog.json`) de 41 plugins conocidos 
 4. Tócala en vivo (`music-play`) o expórtala como datapack (`/function mcp_music:<cancion>/play`), que funciona aunque Claude esté cerrado.
 
 Funciona mejor con una sola voz o un instrumento. Para canciones completas, `separate:true` separa la voz con [demucs](https://github.com/facebookresearch/demucs), y `mode:"poly"` saca acordes con [basic-pitch](https://github.com/spotify/basic-pitch); los dos son opcionales y corren en tu PC. Necesitas [ffmpeg](https://ffmpeg.org) (`winget install Gyan.FFmpeg`). Usa música propia, tus covers o canciones que tengas derecho a usar.
+
+## Mapas reales
+
+`map-import {place:"Times Square, New York", radius:400, at:"5000 -60 5000", scale:0.5, rotate:29}` descarga los edificios de [OpenStreetMap](https://www.openstreetmap.org) y los construye con su altura real. Si el edificio está mapeado por partes, también salen sus terrazas escalonadas y la aguja. Con `rotate` la cuadrícula de calles queda alineada con los bloques (Manhattan: 29°). `world-install` instala un mapa ya hecho desde un `.zip`.
+
+El ejemplo [`examples/torre-heroica`](examples/torre-heroica) usa Midtown para un mini show de 1:50 sobre el Empire State: tormenta, oleadas de zombis y esqueletos de netherite, un jefe y la victoria al amanecer, todo sincronizado con un tema original.
 
 ## Ejemplo: un show en vivo dirigido por IA
 
@@ -140,7 +148,7 @@ Incluye el código del plugin **SuperShow**, los constructores del escenario, el
 Si eres una IA trabajando con este repo, empieza por [`CLAUDE.md`](CLAUDE.md). Las guías completas están en [`docs/ia/`](docs/ia/README.md):
 
 - [Cómo usar el MCP](docs/ia/usar-el-mcp.md): flujo de trabajo, recetas y buenas prácticas
-- [Catálogo de herramientas](docs/ia/herramientas.md): las 84 herramientas con sus parámetros
+- [Catálogo de herramientas](docs/ia/herramientas.md): las 86 herramientas con sus parámetros
 - [Límites y problemas conocidos](docs/ia/limites-y-problemas.md): lo que aprendimos rompiéndolo
 - [Desarrollar el repo](docs/ia/desarrollar.md): arquitectura, agregar herramientas, tests y versiones nuevas
 

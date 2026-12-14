@@ -32,6 +32,7 @@ MCP server `minecraft-admin` (tools appear as `mcp__minecraft-admin__<tool>`). I
 | server.properties (motd, pvp, slots, online-mode) | `server-properties` + `server-restart` |
 | Mobs / NPCs / clear lag | `entity-manage` |
 | Plugin workshop (curated, Spanish descriptions) | `plugin-recommend {profile}` → show the user → `plugin-library-install {ids}` → `server-restart`. Browse: `plugin-library {category}`. Essentials pack: `plugin-library-install {essentials:true}` |
+| Real places / downloaded maps | `map-import` (OpenStreetMap, see minecraft-builder) · `world-install {url, name, activate}` |
 | Keep plugins updated | `plugin-updates` (check) → `plugin-updates {apply:true}` (old jars kept in `plugins/.mcp-old/`) → `server-restart` |
 | Any other plugin | `plugin-search` → `plugin-install` → `server-restart` → `plugin-list` → `server-logs {filter}` |
 | Plugin configs | `plugin-inspect` (descriptor, commands, permissions), `server-file-list/read/write`, then reload or restart |

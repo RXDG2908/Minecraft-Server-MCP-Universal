@@ -449,6 +449,45 @@ export function parseNoteText(text: string, bpm = 100): Track {
   return { name: 'notes', role: 'melody', notes };
 }
 
+/**
+ * Timed note tables, as exported by many transcription apps:
+ *   0:01.04  | Sol1 (G1)  Sol2 (G2)  La#2 (A#2)
+ *   1:02.88  | Mi1 (E1)  Mi2 (E2)
+ * Each line is "time | notes". Note names are read in English (C4, F#3, Bb5), from parentheses when present.
+ * A note lasts until the next line (at most 1.5 s). Pitches split into bass (< C3), chords (C3–B3) and melody (C4+).
+ */
+export function looksLikeNoteTable(text: string): boolean {
+  return text.split(/\r?\n/).filter((l) => /^\s*\d+:\d{1,2}(?:\.\d+)?\s*\|/.test(l)).length >= 3;
+}
+
+export function parseNoteTable(text: string): Track[] {
+  const rows: { t: number; midis: number[] }[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^\s*(\d+):(\d{1,2}(?:\.\d+)?)\s*\|(.*)$/.exec(line);
+    if (!m) continue;
+    const t = (Number(m[1]) * 60 + Number(m[2])) * 1000;
+    const inParens = [...m[3].matchAll(/\(([A-Ga-g][#b]?-?\d)\)/g)].map((x) => x[1]);
+    const names = inParens.length ? inParens : m[3].split(/[\s,]+/).filter((x) => /^[A-Ga-g][#b]?-?\d$/.test(x));
+    const midis = [...new Set(names.map(nameToMidi))];
+    if (midis.length) rows.push({ t, midis });
+  }
+  rows.sort((a, b) => a.t - b.t);
+  const tracks: Record<'bass' | 'chords' | 'melody', Track> = {
+    bass: { name: 'bass', role: 'bass', notes: [] },
+    chords: { name: 'chords', role: 'chords', notes: [] },
+    melody: { name: 'melody', role: 'melody', notes: [] },
+  };
+  rows.forEach((r, i) => {
+    const next = rows[i + 1]?.t ?? r.t + 500;
+    const d = Math.max(80, Math.min(1500, next - r.t));
+    for (const midi of r.midis) {
+      const role = midi < 48 ? 'bass' : midi < 60 ? 'chords' : 'melody';
+      tracks[role].notes.push({ t: Math.round(r.t), d: Math.round(d), midi, vel: role === 'melody' ? 0.9 : 0.75 });
+    }
+  });
+  return Object.values(tracks).filter((t) => t.notes.length);
+}
+
 /** Piano notes as readable text: one line per note. */
 export function notesAsText(track: Track, limit = Infinity): string {
   return track.notes.slice(0, limit).map((n) => `${(n.t / 1000).toFixed(2).padStart(7)}s  ${midiToName(n.midi).padEnd(4)} ${(n.d / 1000).toFixed(2)}s`).join('\n');

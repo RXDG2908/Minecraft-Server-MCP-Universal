@@ -22,6 +22,7 @@ import { registerBuildTools } from './tools/build-tools.js';
 import { registerProTools } from './tools/pro-tools.js';
 import { registerMusicTools } from './tools/music-tools.js';
 import { registerPluginLibraryTools } from './tools/plugin-library-tools.js';
+import { registerMapTools } from './tools/map-tools.js';
 import { registerKnowledgeTools } from './tools/knowledge-tools.js';
 import { ServerContext, loadProfiles } from './admin/context.js';
 import path from 'node:path';
@@ -98,6 +99,7 @@ async function main() {
     registerProTools(factory, ctx);
     registerMusicTools(factory, ctx);
     registerPluginLibraryTools(factory, ctx);
+    registerMapTools(factory, ctx);
     registerKnowledgeTools(factory, ctx);
     log('info', `Admin tools enabled. Server dir: ${ctx.server.serverDir}`);
   }
