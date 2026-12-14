@@ -11,8 +11,8 @@
 1. Fork this repository on GitHub
 2. Clone your fork locally:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/minecraft-mcp-server.git
-   cd minecraft-mcp-server
+   git clone https://github.com/YOUR_USERNAME/Minecraft-Server-MCP-Universal.git
+   cd Minecraft-Server-MCP-Universal
    ```
 
 ### 2. Create a Feature Branch
@@ -103,3 +103,7 @@ Once you're happy with your changes:
 1. Push your feature branch to your fork
 2. Create a Pull Request from your fork to the main repository
 3. Others can test your changes by pointing their config to your fork/branch
+
+## For AI agents
+
+Read [CLAUDE.md](CLAUDE.md) and [docs/ia/desarrollar.md](docs/ia/desarrollar.md) before changing code. Run `npm run docs:tools` when tools change.

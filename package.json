@@ -24,7 +24,8 @@
     "lint:fix": "eslint \"{src,tests}/**/*.ts\" --fix",
     "install-global": "node scripts/install-global.mjs",
     "sync-commands": "node scripts/sync-commands.mjs",
-    "mcp-call": "node scripts/mcp-call.mjs"
+    "mcp-call": "node scripts/mcp-call.mjs",
+    "docs:tools": "node scripts/gen-tools-doc.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",

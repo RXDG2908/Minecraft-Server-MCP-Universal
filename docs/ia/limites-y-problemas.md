@@ -1,0 +1,63 @@
+# Límites y problemas conocidos
+
+Todo esto se aprendió usando el MCP con servers y jugadores reales. Si encuentras algo nuevo, agrégalo aquí.
+
+## RCON
+
+| Problema | Qué pasa | Solución |
+|---|---|---|
+| Comandos de más de **1446 bytes** | El server corta o rechaza el paquete | En un server local el MCP los manda solo por McpBridge (`bridge-install`). Sin el puente, acorta el comando: menos degradados en `tellraw` o menos componentes en `summon`/`give` |
+| Muchos comandos seguidos desde scripts | Lanzar `mcp-call` por cada comando tarda cerca de 1 s | Abre una sola conexión con `RconClient` de `dist/admin/rcon.js` y reutilízala |
+| Respuesta vacía de un plugin | Algunos plugins responden de forma asíncrona, fuera de RCON (por ejemplo SkinsRestorer) | `server-command {captureLogMs:1500}` o `server-logs {filter}` |
+| Contraseña | Está en `server.properties` | Nunca la imprimas. `server-properties` oculta todo lo que contenga `password` o `secret` |
+
+## Versiones y sintaxis
+
+- **1.21.11 renombró las gamerules** a snake_case: `keepInventory`→`keep_inventory`, `doDaylightCycle`→`advance_time`, `doMobSpawning`→`spawn_mobs`, `spawnRadius`→`respawn_radius`. `disableRaids`→`raids` **se invierte**, y `doFireTick`→`fire_spread_radius_around_player` **ahora es un número** (0 = el fuego no se propaga). `world-settings` traduce los nombres viejos; en `server-command` usa `gamerules-list`.
+- **1.20.5+:** los ítems usan componentes (`diamond_sword[enchantments={sharpness:5}]`). El NBT `{Enchantments:[...]}` ya no funciona.
+- **1.21.5+:** los componentes de texto van en SNBT y con snake_case (`click_event`, `hover_event`).
+- **summon en 1.21.x:** equipo con `equipment:{head:{id:"..."}}` y `drop_chances`; tamaño con `attributes:[{id:"minecraft:scale",base:3}]`.
+- **Partícula de polvo:** `particle dust{color:[1.0,0.2,0.2],scale:2}`.
+- **26.x** necesita Java 25. El MCP elige el Java según la versión; si falta: `winget install Microsoft.OpenJDK.25`.
+- Ante la duda: `commands-search`, `commands-validate` y `registry-search`. No escribas de memoria.
+
+## Mundo y entidades
+
+- **Chunks descargados:** las entidades (hologramas, displays) que aparecen donde no hay jugadores pueden no aparecer o desaparecer. Haz `forceload add x1 z1 x2 z2` sobre el escenario.
+- **`/fill` tiene un límite de 32768 bloques.** `build-fill` y `build-shape` dividen solos; en `server-command` hazlo tú.
+- **El undo** guarda las últimas 8 construcciones y necesita 1.14+ (usa `forceload`). El historial vive en el proceso del MCP: si el MCP se reinicia, se pierde. Para borrar después, usa `build-fill` con aire.
+- **`structure-save` sin McpBridge** solo guarda hasta 48³ y en memoria. Con McpBridge guarda cualquier tamaño en disco. `build-capture` necesita McpBridge.
+- **Mundo plano:** el suelo por defecto está en y = -61, y el spawn en y = -60.
+
+## Plugins (Paper)
+
+- **Hereda estilo en Adventure:** `Component.text("x", BOLD).append(msg)` pone en negrita también `msg`. Empieza con `Component.empty().append(a).append(b)`.
+- **Teletransportar no dispara `PlayerMoveEvent`.** Las mecánicas de "pisar un bloque" solo reaccionan al caminar.
+- **Estado en memoria:** posiciones y puntajes se pierden al reiniciar. Usa un script de setup o guarda en `config.yml`.
+- **Instalar un plugin** requiere `server-restart`. Revisa después con `plugin-list` y `server-logs {filter}`.
+- Un 403 de GitHub en el log de un plugin suele ser su chequeo de actualizaciones: no es grave.
+
+## Jugadores y skins
+
+- Con `online-mode=false`, los jugadores aparecen sin skin. Instala **SkinsRestorer**: aplica solo la skin de la cuenta premium con el mismo nombre, y `skin set <skin> <jugador>` (primero la skin) cambia cualquiera.
+- Antes de abrir el server a internet: `online-mode=true` y la whitelist.
+
+## Música y sonido
+
+- `playsound <sonido> record @a <x y z> <vol> <pitch> 1`: con el último argumento (minVolume) en 1, todos lo escuchan al máximo estén donde estén.
+- Tono de una nota n (0..24) del note block: `2^((n-12)/12)`.
+- Para que el ritmo no se desfase, programa las notas en tiempo absoluto (`t0 + i*paso`), no con esperas encadenadas.
+- Discos de 1.21.11: cat, chirp, 13, 11, otherside, pigstep, creator, creator_music_box, relic, precipice, tears, lava_chicken (`registry-search {registry:"sound_event", query:"music_disc"}`).
+- **No transcribas canciones con derechos de autor.** Compón en el estilo pedido, usa los discos o una melodía del usuario.
+
+## Bots de prueba (Mineflayer)
+
+- Muestran `PartialReadError` con las partículas de polvo. Es inofensivo.
+- No reciben de forma confiable el actionbar ni el chat renderizado por plugins. Verifica eso en el juego.
+- Para probar mecánicas de "pisar", haz que el bot camine, no lo teletransportes.
+
+## Windows
+
+- Usa `python`, no `python3`.
+- Una salida larga pasada por `grep` puede parecer colgada: mejor escríbela a un archivo.
+- El server corre desacoplado. `server-stop` lo apaga bien y guarda los mundos.

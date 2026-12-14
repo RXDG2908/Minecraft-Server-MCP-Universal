@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Fuente del banner. Exporta a PNG con: node assets/banner/render.mjs -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+  :root { --w: 1280px; --h: 640px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: var(--w); height: var(--h); overflow: hidden; background: #0b1020; }
+  body { font-family: Inter, "Segoe UI", sans-serif; color: #fff; }
+  .stage { position: relative; width: var(--w); height: var(--h); overflow: hidden;
+    background: linear-gradient(180deg, #1b2a5c 0%, #3a4fa0 45%, #7aa3e6 78%, #b9d4f5 100%); }
+
+  /* pixel stars + clouds */
+  .star { position: absolute; width: 4px; height: 4px; background: #fff; opacity: .8; }
+  .cloud { position: absolute; height: 24px; background: #fff; opacity: .85;
+    box-shadow: 24px -16px 0 0 #fff, 48px 0 0 0 #fff, 72px -8px 0 0 #fff; width: 48px; }
+
+  /* sun as a square block */
+  .sun { position: absolute; width: 72px; height: 72px; background: #ffe066; right: 60px; top: 40px;
+    box-shadow: 0 0 0 8px rgba(255,224,102,.25), 0 0 60px rgba(255,224,102,.6); }
+
+  /* ground: rows of grass + dirt + stone blocks drawn with gradients */
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--ground, 150px);
+    background:
+      linear-gradient(#5fbf3b 0 18px, #3f8f24 18px 26px, transparent 26px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 4px, transparent 4px 40px),
+      repeating-linear-gradient(180deg, transparent 0 36px, rgba(0,0,0,.12) 36px 40px),
+      linear-gradient(#8a5a35 0 70px, #6e6e6e 70px);
+  }
+  .ground::before { content: ""; position: absolute; inset: 26px 0 0 0;
+    background-image:
+      radial-gradient(#5c3b22 2px, transparent 2.5px),
+      radial-gradient(#a7774e 2px, transparent 2.5px);
+    background-size: 24px 20px, 32px 28px; background-position: 0 0, 12px 10px; opacity: .7; }
+  .ore { position: absolute; width: 10px; height: 10px; }
+
+  /* little voxel castle on the right */
+  .castle { position: absolute; right: 70px; bottom: calc(var(--ground, 150px) - 2px); }
+  .castle .b { position: absolute; background: #9aa0a8; border: 3px solid #6f757d; }
+  .castle .w { position: absolute; background: #2b3346; }
+  .flag { position: absolute; width: 34px; height: 22px; background: #d97757; }
+
+  /* content */
+  .content { position: absolute; left: 72px; top: var(--top, 92px); width: 760px; }
+  .eyebrow { font-family: "Press Start 2P", monospace; font-size: 14px; letter-spacing: 1px;
+    color: #ffe066; text-shadow: 3px 3px 0 #1b2a5c; margin-bottom: 22px; }
+  h1 { font-family: "Press Start 2P", monospace; font-weight: 400; font-size: var(--h1, 50px); line-height: 1.25;
+    color: #fff; text-shadow: 5px 5px 0 #1a1f3a, -2px -2px 0 #1a1f3a, 2px -2px 0 #1a1f3a, -2px 2px 0 #1a1f3a; }
+  h1 .u { color: #7cf06b; }
+  .tag { margin-top: 24px; font-size: var(--tag, 24px); font-weight: 700; line-height: 1.35; max-width: 700px;
+    text-shadow: 0 2px 10px rgba(10,15,40,.6); }
+  .chips { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .chip { font-weight: 800; font-size: 16px; padding: 9px 14px; background: rgba(15,20,45,.72);
+    border: 3px solid #e8edf7; box-shadow: 4px 4px 0 #1a1f3a; }
+  .chip b { color: #7cf06b; }
+
+  /* chat card */
+  .chat { position: absolute; right: 96px; top: var(--chat-top, 88px); width: 380px; padding: 16px 18px;
+    background: rgba(10,12,28,.82); border: 4px solid #e8edf7; box-shadow: 8px 8px 0 #1a1f3a;
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 15px; line-height: 1.6; }
+  .chat .you { color: #ffe066; }
+  .chat .ai { color: #f0a587; }
+  .chat .ok { color: #7cf06b; }
+  .chat .dim { color: #9aa6c4; }
+  .credit { position: absolute; left: 72px; bottom: 26px; font-family: "Press Start 2P", monospace;
+    font-size: 12px; color: #fff; text-shadow: 2px 2px 0 #000; }
+  .credit span { color: #ffe066; }
+
+  /* compact README size */
+  body.wide { --h: 400px; --top: 44px; --h1: 40px; --tag: 21px; --ground: 70px; --chat-top: 62px; }
+  body.wide .chips { margin-top: 18px; }
+  body.wide .eyebrow { margin-bottom: 16px; }
+  body.wide .castle, body.wide .sun, body.wide .cloud { display: none; }
+  body.wide .credit { bottom: 22px; }
+  body.wide .ground::before { display: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="sun"></div>
+  <div class="cloud c1" style="left:690px;top:40px;transform:scale(.7)"></div>
+  <div class="cloud c2" style="left:560px;top:250px;transform:scale(.6)"></div>
+  <div class="cloud c3" style="left:1150px;top:250px;transform:scale(.6)"></div>
+
+  <div class="castle" id="castle"></div>
+  <div class="ground" id="ground"></div>
+
+  <div class="content">
+    <div class="eyebrow">▶ MCP PARA CLAUDE · DE FANS PARA FANS</div>
+    <h1>Minecraft Server<br>MCP <span class="u">Universal</span></h1>
+    <p class="tag">Habla con Claude y él instala, administra, construye, programa plugins y monta shows en tu server de Minecraft.</p>
+    <div class="chips">
+      <div class="chip"><b>73</b> herramientas</div>
+      <div class="chip"><b>1.8 → 26.x</b> comandos exactos</div>
+      <div class="chip">Paper + <b>RCON</b></div>
+      <div class="chip">Shows <b>en vivo</b></div>
+    </div>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="you">&lt;Tú&gt; arma un show para 3 amigos</div>
+    <div class="ai">&lt;Claude&gt; ¡Va! Escenario, piano y jefe</div>
+    <div class="dim">› build-prefab stage … ok</div>
+    <div class="dim">› plugin-dev-build SuperShow … ok</div>
+    <div class="ok">✔ 3/3 jugadores conectados</div>
+  </div>
+
+  <div class="credit">Creado por <span>Renzuky</span> · github.com/RXDG2908</div>
+</div>
+<script>
+  if (location.hash === '#wide') document.body.classList.add('wide');
+  const W = 1280, H = location.hash === '#wide' ? 400 : 640;
+  const st = document.getElementById('stage');
+  // deterministic pixel stars
+  let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 40; i++) { const d = document.createElement('div'); d.className = 'star';
+    d.style.left = (rnd() * W | 0) + 'px'; d.style.top = (rnd() * H * 0.35 | 0) + 'px'; st.prepend(d); }
+  // ores in the stone layer
+  const g = document.getElementById('ground'); const ores = ['#5ee0e6', '#ffd23f', '#e04b4b'];
+  for (let i = 0; i < 22; i++) { const o = document.createElement('div'); o.className = 'ore';
+    o.style.background = ores[i % 3]; o.style.left = (rnd() * W | 0) + 'px'; o.style.top = (104 + rnd() * 36 | 0) + 'px'; g.appendChild(o); }
+  // voxel castle
+  const c = document.getElementById('castle');
+  const box = (x, y, w, h, cls = 'b') => { const e = document.createElement('div'); e.className = cls;
+    Object.assign(e.style, { left: x + 'px', bottom: y + 'px', width: w + 'px', height: h + 'px' }); c.appendChild(e); };
+  box(-220, 0, 220, 110); box(-250, 0, 60, 170); box(-30, 0, 60, 170);
+  for (let i = 0; i < 6; i++) box(-215 + i * 36, 110, 22, 22);
+  box(-250, 170, 18, 18); box(-209, 170, 18, 18); box(-30, 170, 18, 18); box(12, 170, 18, 18);
+  box(-135, 0, 50, 70, 'w'); box(-232, 110, 22, 30, 'w'); box(-12, 110, 22, 30, 'w');
+  const f = document.createElement('div'); f.className = 'flag'; Object.assign(f.style, { left: '-4px', bottom: '214px' }); c.appendChild(f);
+  box(-6, 188, 6, 50, 'w');
+</script>
+</body>
+</html>
