@@ -36,6 +36,10 @@ Todo esto se aprendió usando el MCP con servers y jugadores reales. Si encuentr
 - **Estado en memoria:** posiciones y puntajes se pierden al reiniciar. Usa un script de setup o guarda en `config.yml`.
 - **Instalar un plugin** requiere `server-restart`. Revisa después con `plugin-list` y `server-logs {filter}`.
 - Un 403 de GitHub en el log de un plugin suele ser su chequeo de actualizaciones: no es grave.
+- **"Para 1.21.11" en Modrinth no garantiza que cargue.** WorldEdit 7.4.3–7.4.6 están marcadas para 1.21.11 pero compiladas para Java 25, y en un server con Java 21 fallan con `UnsupportedClassVersionError (class file version 69.0)`. Un error así también tumba a WorldGuard. Los instaladores del MCP leen la versión de la clase principal del jar (69 = Java 25, 65 = Java 21) y bajan a la build más nueva que corre. `plugin-updates` avisa de los jars que no van a cargar.
+- **La "actualización" que propone Modrinth puede ser más vieja.** Si el jar instalado es de una versión más nueva de Minecraft, Modrinth responde con la última build para tu versión, que es anterior. `plugin-updates` lo marca como cambio a la versión compatible y no lo aplica sin `allowDowngrade`.
+- **Floodgate** ya no publica la build de Spigot/Paper en Modrinth (solo Fabric/NeoForge). El catálogo la baja de `download.geysermc.org`, y por eso `plugin-updates` dice "sin datos" para ese jar. Para actualizarla, reinstálala con `plugin-library-install {ids:["floodgate"]}`.
+- **spark** y **Dynmap** no tienen build de Paper para 1.21.11 en Modrinth, así que no están en el catálogo (Paper ya trae spark incluido: `/spark`).
 
 ## Jugadores y skins
 

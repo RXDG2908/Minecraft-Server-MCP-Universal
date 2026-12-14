@@ -1,0 +1,314 @@
+{
+  "$comment": "Workshop de plugins: catálogo curado. Las versiones, descargas y compatibilidad se consultan en vivo en Modrinth/Hangar; aquí solo va lo que no cambia. Para agregar uno: copia una entrada, verifica el slug con plugin-library {refresh:true} y abre un PR.",
+  "updated": "2026-12-14",
+  "categories": {
+    "esenciales": "Lo que casi todo server necesita",
+    "proteccion": "Proteger construcciones y deshacer destrozos",
+    "admin": "Herramientas para administrar y moderar",
+    "versiones": "Dejar entrar jugadores de otras versiones o de Bedrock (celular, consola)",
+    "chat": "Chat, tablist, hologramas y NPCs",
+    "mapas": "Mapa web en vivo del mundo",
+    "economia": "Dinero, tiendas y comercio",
+    "mundos": "Varios mundos, portales y generación",
+    "diversion": "Mecánicas extra para jugar",
+    "comunidad": "Discord, voz y estadísticas",
+    "seguridad": "Login y anti-trampas"
+  },
+  "profiles": {
+    "amigos": { "label": "Survival con amigos (pocos jugadores, confianza)", "tags": ["survival", "amigos"] },
+    "publico": { "label": "Server público (gente desconocida)", "tags": ["survival", "publico", "seguridad"] },
+    "minijuegos": { "label": "Minijuegos y eventos", "tags": ["minijuegos", "eventos"] },
+    "creativo": { "label": "Creativo / construcción", "tags": ["creativo"] },
+    "shows": { "label": "Shows y eventos en vivo", "tags": ["eventos", "visual"] },
+    "comunidad": { "label": "Comunidad grande con Discord", "tags": ["publico", "comunidad"] }
+  },
+  "plugins": [
+    {
+      "id": "luckperms", "name": "LuckPerms", "category": "esenciales", "essential": true, "pluginName": "LuckPerms",
+      "sources": [{ "source": "modrinth", "id": "luckperms" }],
+      "tags": ["survival", "publico", "amigos", "minijuegos", "creativo", "comunidad"],
+      "description": "Rangos y permisos: decide qué puede hacer cada jugador (admin, mod, vip, jugador). Tiene editor web.",
+      "tip": "Editor web: /lp editor. Crea rangos con /lp creategroup vip."
+    },
+    {
+      "id": "essentialsx", "name": "EssentialsX", "category": "esenciales", "essential": true, "pluginName": "Essentials",
+      "sources": [{ "source": "modrinth", "id": "essentialsx" }],
+      "tags": ["survival", "publico", "amigos", "comunidad"],
+      "description": "Los comandos básicos que todos esperan: /home, /spawn, /tpa, /warp, /kit, /msg, /afk, economía simple y mucho más.",
+      "tip": "Config en plugins/Essentials/config.yml. Usa VaultUnlocked para que otros plugins vean su economía."
+    },
+    {
+      "id": "vaultunlocked", "name": "VaultUnlocked", "category": "esenciales", "essential": true, "pluginName": "Vault",
+      "sources": [{ "source": "modrinth", "id": "vaultunlocked" }],
+      "tags": ["survival", "publico", "amigos", "comunidad"],
+      "description": "Puente de economía y permisos que usan muchos plugins (tiendas, trabajos, rangos). Reemplazo mantenido y compatible de Vault.",
+      "tip": "No tiene comandos: solo debe estar instalado."
+    },
+    {
+      "id": "coreprotect", "name": "CoreProtect", "category": "proteccion", "essential": true, "pluginName": "CoreProtect",
+      "sources": [{ "source": "modrinth", "id": "coreprotect" }],
+      "tags": ["survival", "publico", "amigos", "comunidad", "creativo"],
+      "description": "Registra quién puso, rompió o sacó cada bloque y cofre. Permite deshacer destrozos (rollback) de cualquier jugador.",
+      "tip": "/co inspect para mirar bloques; /co rollback u:Nombre t:2h r:20 deshace 2 horas de un jugador."
+    },
+    {
+      "id": "worldedit", "name": "WorldEdit", "category": "admin", "essential": true, "pluginName": "WorldEdit", "conflicts": ["fastasyncworldedit"],
+      "sources": [{ "source": "modrinth", "id": "worldedit" }],
+      "tags": ["creativo", "survival", "publico", "minijuegos", "eventos"],
+      "description": "Edición masiva: copiar, pegar, rellenar y rotar miles de bloques en segundos. Lo necesitan WorldGuard y muchos plugins de construcción.",
+      "tip": "Hacha de madera para seleccionar (//wand), luego //set, //copy, //paste, //undo."
+    },
+    {
+      "id": "fastasyncworldedit", "name": "FastAsyncWorldEdit (FAWE)", "category": "admin", "pluginName": "FastAsyncWorldEdit", "conflicts": ["worldedit"],
+      "sources": [{ "source": "modrinth", "id": "fastasyncworldedit" }],
+      "tags": ["creativo"],
+      "description": "Versión más rápida de WorldEdit para ediciones gigantes sin trabar el server. Usa los mismos comandos. Instala uno u otro, no ambos.",
+      "tip": "Elige FAWE en lugar de WorldEdit si construyes cosas enormes."
+    },
+    {
+      "id": "worldguard", "name": "WorldGuard", "category": "proteccion", "essential": true, "pluginName": "WorldGuard", "requires": ["worldedit|fastasyncworldedit"],
+      "sources": [{ "source": "modrinth", "id": "worldguard" }],
+      "tags": ["survival", "publico", "minijuegos", "eventos", "comunidad"],
+      "description": "Zonas protegidas: spawn sin PvP, sin romper bloques, sin mobs, sin fuego. Ideal para spawn, arenas y escenarios.",
+      "tip": "Selecciona con //wand y /rg define spawn; /rg flag spawn pvp deny."
+    },
+    {
+      "id": "chunky", "name": "Chunky", "category": "admin", "essential": true, "pluginName": "Chunky",
+      "sources": [{ "source": "modrinth", "id": "chunky" }],
+      "tags": ["survival", "publico", "amigos", "comunidad"],
+      "description": "Pre-genera el mundo antes de que entren los jugadores, para que explorar no dé lag.",
+      "tip": "/chunky radius 3000 y /chunky start. Combínalo con un borde del mundo."
+    },
+    {
+      "id": "skinsrestorer", "name": "SkinsRestorer", "category": "esenciales", "essential": "offline", "pluginName": "SkinsRestorer",
+      "sources": [{ "source": "modrinth", "id": "skinsrestorer" }],
+      "tags": ["amigos", "publico", "offline"],
+      "description": "Con online-mode=false los jugadores aparecen sin skin. Esto les pone su skin real (o la que elijan con /skin).",
+      "tip": "Automático al entrar. Desde consola: skin set <skin> <jugador>."
+    },
+    {
+      "id": "griefprevention", "name": "GriefPrevention", "category": "proteccion", "pluginName": "GriefPrevention",
+      "sources": [{ "source": "modrinth", "id": "griefprevention" }],
+      "tags": ["publico", "survival", "comunidad"],
+      "description": "Cada jugador protege su terreno con una pala de oro. Nadie puede romper ni robar dentro. Perfecto para servers públicos.",
+      "tip": "Los jugadores reclaman con pala de oro; /trust Nombre para compartir."
+    },
+    {
+      "id": "authmereloaded", "name": "AuthMeReloaded", "category": "seguridad", "pluginName": "AuthMe", "recommendWhen": "offline-public",
+      "sources": [{ "source": "modrinth", "id": "authmereloaded" }],
+      "tags": ["publico", "offline", "seguridad"],
+      "description": "Contraseña al entrar (/register, /login). Obligatorio en servers con online-mode=false abiertos a desconocidos, para que nadie entre con tu nombre.",
+      "tip": "Solo hace falta con online-mode=false. Con online-mode=true no lo necesitas."
+    },
+    {
+      "id": "grimac", "name": "Grim Anticheat", "category": "seguridad", "pluginName": "GrimAC",
+      "sources": [{ "source": "modrinth", "id": "grimac" }],
+      "tags": ["publico", "minijuegos", "comunidad"],
+      "description": "Anti-trampas moderno: detecta vuelo, velocidad, killaura y otros hacks sin castigar a jugadores legales.",
+      "tip": "Revisa alertas con /grim alerts."
+    },
+    {
+      "id": "maintenance", "name": "Maintenance", "category": "admin", "pluginName": "Maintenance",
+      "sources": [{ "source": "modrinth", "id": "maintenance" }],
+      "tags": ["publico", "comunidad"],
+      "description": "Modo mantenimiento con un MOTD bonito: solo entran los admins mientras arreglas algo.",
+      "tip": "/maintenance on y /maintenance add Nombre."
+    },
+    {
+      "id": "invseeplusplus", "name": "InvSee++", "category": "admin", "pluginName": "InvSeePlusPlus",
+      "sources": [{ "source": "modrinth", "id": "invsee++" }],
+      "tags": ["publico", "comunidad", "amigos"],
+      "description": "Ver y editar el inventario y el ender chest de cualquier jugador, incluso desconectado.",
+      "tip": "/invsee Nombre y /endersee Nombre."
+    },
+    {
+      "id": "viaversion", "name": "ViaVersion", "category": "versiones", "pluginName": "ViaVersion",
+      "sources": [{ "source": "modrinth", "id": "viaversion" }],
+      "tags": ["publico", "amigos", "comunidad"],
+      "description": "Deja entrar jugadores con versiones de Minecraft más nuevas que la del server.",
+      "tip": "Con ViaBackwards también entran versiones más viejas."
+    },
+    {
+      "id": "viabackwards", "name": "ViaBackwards", "category": "versiones", "pluginName": "ViaBackwards", "requires": ["viaversion"],
+      "sources": [{ "source": "modrinth", "id": "viabackwards" }],
+      "tags": ["publico", "comunidad"],
+      "description": "Deja entrar jugadores con versiones más viejas que la del server. Necesita ViaVersion.",
+      "tip": "Sin configuración."
+    },
+    {
+      "id": "geyser", "name": "Geyser", "category": "versiones", "pluginName": "Geyser-Spigot",
+      "sources": [{ "source": "modrinth", "id": "geyser" }],
+      "tags": ["amigos", "publico", "bedrock", "comunidad"],
+      "description": "Jugadores de Bedrock (celular, consola, Windows Bedrock) pueden entrar a tu server Java.",
+      "tip": "Abre el puerto UDP 19132. Instálalo junto a Floodgate para que no necesiten cuenta Java."
+    },
+    {
+      "id": "floodgate", "name": "Floodgate", "category": "versiones", "pluginName": "floodgate", "requires": ["geyser"],
+      "sources": [{ "source": "url", "id": "https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot", "file": "floodgate-spigot.jar" }],
+      "tags": ["bedrock"],
+      "description": "Complemento de Geyser: los jugadores de Bedrock entran sin tener una cuenta de Java.",
+      "tip": "Los nombres de Bedrock aparecen con un prefijo (por defecto un punto)."
+    },
+    {
+      "id": "tab", "name": "TAB", "category": "chat", "pluginName": "TAB",
+      "sources": [{ "source": "modrinth", "id": "tab-was-taken" }],
+      "tags": ["publico", "comunidad", "visual", "minijuegos"],
+      "description": "Lista de jugadores (tecla Tab) personalizada: encabezado, pie, rangos con color, ping, nombres sobre la cabeza.",
+      "tip": "Config en plugins/TAB/config.yml; /tab reload."
+    },
+    {
+      "id": "placeholderapi", "name": "PlaceholderAPI", "category": "chat", "pluginName": "PlaceholderAPI",
+      "sources": [{ "source": "modrinth", "id": "placeholderapi" }],
+      "tags": ["publico", "comunidad", "visual"],
+      "description": "Variables como %player_name% o %vault_eco_balance% para usar en TAB, hologramas, scoreboards y chat.",
+      "tip": "Descarga expansiones con /papi ecloud download <nombre>."
+    },
+    {
+      "id": "decentholograms", "name": "DecentHolograms", "category": "chat", "pluginName": "DecentHolograms",
+      "sources": [{ "source": "modrinth", "id": "decentholograms" }],
+      "tags": ["visual", "eventos", "publico", "minijuegos"],
+      "description": "Textos flotantes (hologramas) con colores, animaciones e ítems: reglas en el spawn, rankings, carteles.",
+      "tip": "/dh create bienvenida &6¡Hola!"
+    },
+    {
+      "id": "fancynpcs", "name": "FancyNpcs", "category": "chat", "pluginName": "FancyNpcs",
+      "sources": [{ "source": "modrinth", "id": "fancynpcs" }],
+      "tags": ["visual", "eventos", "minijuegos", "publico"],
+      "description": "NPCs con skin de jugador que hablan, miran y ejecutan comandos al hacer clic: guías, tiendas, menús.",
+      "tip": "/npc create Guia y /npc action Guia ..."
+    },
+    {
+      "id": "carbon", "name": "Carbon Chat", "category": "chat", "pluginName": "CarbonChat",
+      "sources": [{ "source": "modrinth", "id": "carbon" }],
+      "tags": ["comunidad", "publico"],
+      "description": "Chat moderno con canales (global, local, staff), mensajes privados, ignorar y formato por rango.",
+      "tip": "Si usas EssentialsX, desactiva su chat para no duplicar formatos."
+    },
+    {
+      "id": "bluemap", "name": "BlueMap", "category": "mapas", "pluginName": "BlueMap", "conflicts": ["squaremap", "pl3xmap"],
+      "sources": [{ "source": "modrinth", "id": "bluemap" }],
+      "tags": ["amigos", "publico", "comunidad", "creativo"],
+      "description": "Mapa 3D del mundo en el navegador, con jugadores en vivo. Precioso para mostrar construcciones.",
+      "tip": "Acepta su licencia en plugins/BlueMap/core.conf. Se ve en http://IP:8100."
+    },
+    {
+      "id": "squaremap", "name": "squaremap", "category": "mapas", "pluginName": "squaremap", "conflicts": ["bluemap", "pl3xmap"],
+      "sources": [{ "source": "modrinth", "id": "squaremap" }],
+      "tags": ["publico", "comunidad"],
+      "description": "Mapa web 2D muy liviano y rápido, ideal si tu PC o host es modesto.",
+      "tip": "Se ve en http://IP:8080."
+    },
+    {
+      "id": "pl3xmap", "name": "Pl3xMap", "category": "mapas", "pluginName": "Pl3xMap", "conflicts": ["bluemap", "squaremap"],
+      "sources": [{ "source": "modrinth", "id": "pl3xmap" }],
+      "tags": ["publico", "comunidad", "amigos"],
+      "description": "Mapa web 2D moderno y rápido, con capas, marcadores y jugadores en vivo.",
+      "tip": "Se ve en http://IP:8080."
+    },
+    {
+      "id": "quickshop-hikari", "name": "QuickShop-Hikari", "category": "economia", "pluginName": "QuickShop-Hikari", "requires": ["vaultunlocked"],
+      "sources": [{ "source": "modrinth", "id": "quickshop-hikari" }],
+      "tags": ["publico", "survival", "comunidad"],
+      "description": "Tiendas en cofres: los jugadores venden y compran poniendo un cartel en un cofre.",
+      "tip": "Golpea un cofre con el ítem en la mano y escribe el precio en el chat."
+    },
+    {
+      "id": "huskhomes", "name": "HuskHomes", "category": "admin", "pluginName": "HuskHomes",
+      "sources": [{ "source": "modrinth", "id": "huskhomes" }],
+      "tags": ["publico", "comunidad"],
+      "description": "Casas, warps, /tpa y /rtp (teletransporte aleatorio) con menús bonitos. Alternativa a los de EssentialsX.",
+      "tip": "Si lo usas, desactiva los /home de EssentialsX para no duplicar."
+    },
+    {
+      "id": "multiverse-core", "name": "Multiverse-Core", "category": "mundos", "pluginName": "Multiverse-Core",
+      "sources": [{ "source": "modrinth", "id": "multiverse-core" }],
+      "tags": ["minijuegos", "creativo", "eventos", "publico"],
+      "description": "Varios mundos en un mismo server: survival, creativo, minijuegos, un mundo plano para eventos…",
+      "tip": "/mv create creativo normal -t flat y /mv tp creativo."
+    },
+    {
+      "id": "multiverse-portals", "name": "Multiverse-Portals", "category": "mundos", "pluginName": "Multiverse-Portals", "requires": ["multiverse-core"],
+      "sources": [{ "source": "modrinth", "id": "multiverse-portals" }],
+      "tags": ["minijuegos", "creativo", "eventos"],
+      "description": "Portales para viajar entre los mundos de Multiverse.",
+      "tip": "/mvp create nombre y apunta el destino."
+    },
+    {
+      "id": "skript", "name": "Skript", "category": "diversion", "pluginName": "Skript",
+      "sources": [{ "source": "modrinth", "id": "skript" }],
+      "tags": ["minijuegos", "eventos", "creativo"],
+      "description": "Crea mecánicas con un lenguaje casi en inglés, sin Java: comandos, eventos, minijuegos sencillos.",
+      "tip": "Scripts en plugins/Skript/scripts/*.sk y /sk reload all."
+    },
+    {
+      "id": "auraskills", "name": "AuraSkills", "category": "diversion", "pluginName": "AuraSkills",
+      "sources": [{ "source": "modrinth", "id": "auraskills" }],
+      "tags": ["survival", "publico", "amigos"],
+      "description": "Habilidades estilo RPG (minería, combate, agricultura…) que suben de nivel y dan ventajas.",
+      "tip": "/skills abre el menú."
+    },
+    {
+      "id": "axgraves", "name": "AxGraves", "category": "diversion", "pluginName": "AxGraves",
+      "sources": [{ "source": "modrinth", "id": "axgraves" }],
+      "tags": ["survival", "amigos", "publico"],
+      "description": "Al morir, tus cosas quedan en una tumba en vez de desaparecer o regarse por el suelo.",
+      "tip": "Sin configuración necesaria."
+    },
+    {
+      "id": "gsit", "name": "GSit", "category": "diversion", "pluginName": "GSit",
+      "sources": [{ "source": "modrinth", "id": "gsit" }],
+      "tags": ["amigos", "publico", "visual"],
+      "description": "Sentarse en escaleras y losas, acostarse y gatear. Muy social para servers de amigos.",
+      "tip": "Clic derecho a una escalera o /sit."
+    },
+    {
+      "id": "veinminer", "name": "VeinMiner", "category": "diversion", "pluginName": "VeinMiner",
+      "sources": [{ "source": "modrinth", "id": "veinminer" }],
+      "tags": ["survival", "amigos"],
+      "description": "Rompe una veta de mineral o un árbol entero de un solo golpe (agachado).",
+      "tip": "Agáchate mientras rompes."
+    },
+    {
+      "id": "chestsort", "name": "ChestSort", "category": "diversion", "pluginName": "ChestSort",
+      "sources": [{ "source": "modrinth", "id": "chestsort" }],
+      "tags": ["survival", "amigos"],
+      "description": "Ordena automáticamente cofres e inventarios.",
+      "tip": "/sort para activarlo."
+    },
+    {
+      "id": "imageframe", "name": "ImageFrame", "category": "chat", "pluginName": "ImageFrame",
+      "sources": [{ "source": "modrinth", "id": "imageframe" }],
+      "tags": ["visual", "eventos", "creativo"],
+      "description": "Pon imágenes y GIFs de internet en marcos de ítems: carteles, logos, fotos del grupo.",
+      "tip": "/imageframe create nombre <url> 4 3"
+    },
+    {
+      "id": "simple-voice-chat", "name": "Simple Voice Chat", "category": "comunidad", "pluginName": "voicechat",
+      "sources": [{ "source": "modrinth", "id": "simple-voice-chat" }],
+      "tags": ["amigos", "eventos", "comunidad"],
+      "description": "Chat de voz por proximidad dentro del juego. Los jugadores también necesitan el mod en su cliente.",
+      "tip": "Abre el puerto UDP 24454."
+    },
+    {
+      "id": "discordsrv", "name": "DiscordSRV", "category": "comunidad", "pluginName": "DiscordSRV",
+      "sources": [{ "source": "modrinth", "id": "discordsrv" }],
+      "tags": ["comunidad", "publico"],
+      "description": "Une el chat del server con un canal de Discord, en ambas direcciones, más avisos de entradas y logros.",
+      "tip": "Necesita un bot de Discord (token) en plugins/DiscordSRV/config.yml."
+    },
+    {
+      "id": "plan", "name": "Plan (Player Analytics)", "category": "comunidad", "pluginName": "Plan",
+      "sources": [{ "source": "modrinth", "id": "plan" }],
+      "tags": ["comunidad", "publico"],
+      "description": "Estadísticas web: cuánta gente entra, cuánto juegan, horarios, retención y rendimiento.",
+      "tip": "Se ve en http://IP:8804."
+    },
+    {
+      "id": "axshulkers", "name": "AxShulkers", "category": "diversion", "pluginName": "AxShulkers",
+      "sources": [{ "source": "modrinth", "id": "axshulkers" }],
+      "tags": ["survival", "amigos"],
+      "description": "Abre las shulker boxes directamente desde el inventario, sin ponerlas en el suelo.",
+      "tip": "Clic derecho a la shulker en el aire."
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 # CLAUDE.md: guía rápida para Claude y otros agentes
 
-Este repo es **Minecraft Server MCP Universal**: un servidor MCP (TypeScript, Node 20+) que da control total de un servidor de Minecraft Java (Paper) por RCON y por sus archivos. Tiene 80 herramientas de administración (incluida la música: audio/MIDI → notas de piano → note blocks) y un bot Mineflayer opcional.
+Este repo es **Minecraft Server MCP Universal**: un servidor MCP (TypeScript, Node 20+) que da control total de un servidor de Minecraft Java (Paper) por RCON y por sus archivos. Tiene 84 herramientas de administración (incluidas la música: audio/MIDI → notas de piano → note blocks, y un taller de plugins con biblioteca curada, recomendaciones y actualizaciones) y un bot Mineflayer opcional.
 
 ## Si vas a USAR el MCP (manejar un server de Minecraft)
 
 1. Lee la skill que corresponde. Están en `skills/` y, si el repo se instaló con `npm run install-global`, también en `~/.claude/skills`:
-   - `minecraft-admin`: administrar, automatizar, plugins, música, skins
+   - `minecraft-admin`: administrar, automatizar, plugins (taller: `plugin-library`, `plugin-recommend`), música, skins
    - `minecraft-builder`: construir
    - `minecraft-plugin-dev`: escribir plugins en Java
    - `minecraft-versions`: sintaxis exacta por versión
@@ -49,7 +49,7 @@ npm run lint       # eslint, 0 errores
 | `src/tools/*-tools.ts` | Herramientas: `admin-tools`, `build-tools`, `knowledge-tools`, `pro-tools`; las demás son del bot |
 | `src/admin/` | Lógica: `music.ts` (audio/MIDI → notas → note blocks), `rcon.ts`, `server-manager.ts`, `automation.ts`, `builder.ts`, `plugin-dev.ts`, `knowledge.ts`, `syntax.ts` (traducción de comandos por versión), `bridge.ts` |
 | `bridge/` | Código Java del plugin compañero McpBridge |
-| `knowledge/` | Árbol de comandos, gamerules y registros de 52 versiones (se genera, no se edita a mano) |
+| `knowledge/` | Árbol de comandos, gamerules y registros de 52 versiones (se genera, no se edita a mano). `plugin-catalog.json` sí se edita a mano: es la biblioteca de plugins |
 | `skills/` | Skills de Claude que se instalan con `install-global` |
 | `examples/supershow/` | Show en vivo completo: plugin SuperShow y scripts |
 | `scripts/` | `install-global.mjs`, `mcp-call.mjs`, `sync-commands.mjs` |

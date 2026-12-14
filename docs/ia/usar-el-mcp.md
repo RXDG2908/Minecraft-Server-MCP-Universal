@@ -30,7 +30,8 @@ Guía práctica para manejar un server de Minecraft con el MCP `minecraft-admin`
 | Comandos de chat (`!discord`) | `chat-command-set` |
 | Anuncios repetidos | `announcement-add` |
 | Que todo funcione sin Claude | `bridge-install`, una vez por server |
-| Plugins existentes | `plugin-search` → `plugin-install` → `server-restart` → `plugin-list` → `server-logs {filter}` |
+| Taller de plugins | `plugin-recommend {profile}` → `plugin-library-install {ids}`; `plugin-library` para explorar; `plugin-updates` para actualizar |
+| Cualquier otro plugin | `plugin-search` → `plugin-install` → `server-restart` → `plugin-list` → `server-logs {filter}` |
 | Configurar un plugin | `plugin-inspect`, `server-file-read`, `server-file-write`, luego reload o restart |
 | Plugin propio | `plugin-dev-create` → `plugin-dev-write` → `plugin-dev-build {restart:true}` |
 | Construir | `build-prefab`, `build-shape`, `build-blueprint`, `build-text`, `build-fill`, `place-structure` |
@@ -61,6 +62,12 @@ Guía práctica para manejar un server de Minecraft con el MCP `minecraft-admin`
 2. Arma un plano por capas: `layers[y][z]`, donde cada carácter es un bloque en x. `layers[0]` es el suelo.
 3. `build-blueprint {at:"<jugador>", layers, palette, clearFirst:true}`. Si no quedó bien, `build-undo` y vuelve a intentar.
 4. Decora con `place-structure kind=feature` (árboles), ilumina y escribe el nombre con `build-text`.
+
+### Armar el server con el taller de plugins
+1. Un server nuevo con `server-install` ya trae el pack esencial (a menos que pases `essentials:false`).
+2. Pregunta qué tipo de server es y llama `plugin-recommend {profile:"publico"}` (o `amigos`, `minijuegos`, `creativo`, `shows`, `comunidad`).
+3. Muestra la lista con su "Por qué" y deja elegir. Instala con `plugin-library-install {ids:[...], restart:true}`: agrega dependencias y salta los que chocan.
+4. De vez en cuando: `plugin-updates`, y si hay algo, `server-backup` → `plugin-updates {apply:true, restart:true}`.
 
 ### Agregar un plugin y configurarlo
 1. `plugin-search {query:"essentials"}` → `plugin-install {source:"modrinth", id:"essentialsx"}` → `server-restart`.

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { USER_AGENT, ServerManager } from './server-manager.js';
+import { readZipBuffer } from './plugin-dev.js';
 
 export interface PluginSearchResult {
   source: 'modrinth' | 'hangar';
@@ -19,6 +20,24 @@ async function getJson<T>(url: string): Promise<T> {
 function safeJarName(name: string): string {
   const base = path.basename(name).replace(/[^A-Za-z0-9._+-]/g, '_');
   return base.toLowerCase().endsWith('.jar') ? base : `${base}.jar`;
+}
+
+/**
+ * Java major a plugin jar needs, from the class-file version of its main class
+ * (class major 52 = Java 8, 65 = Java 21, 69 = Java 25). 0 when it can't tell.
+ */
+export function jarJavaVersion(jar: Buffer): number {
+  try {
+    const zip = readZipBuffer(jar);
+    const yml = (zip.get('paper-plugin.yml') ?? zip.get('plugin.yml'))?.().toString('utf8') ?? '';
+    const main = /^main:\s*['"]?([\w.$]+)/m.exec(yml)?.[1];
+    const entry = main ? zip.get(`${main.replace(/\./g, '/')}.class`) : undefined;
+    const cls = entry?.();
+    if (!cls || cls.readUInt32BE(0) !== 0xcafebabe) return 0;
+    return cls.readUInt16BE(6) - 44;
+  } catch {
+    return 0;
+  }
 }
 
 export class PluginManager {
@@ -61,24 +80,71 @@ export class PluginManager {
     return all.sort((a, b) => b.downloads - a.downloads);
   }
 
-  async install(params: { source: 'modrinth' | 'hangar' | 'url'; id: string; gameVersion?: string }): Promise<string> {
+  /** Java major the server runs on (the JDK the MCP starts it with), or the minimum for its version. */
+  async serverJava(gameVersion?: string): Promise<number> {
+    const mc = gameVersion ?? await this.gameVersion();
+    const need = mc ? ServerManager.requiredJava(mc) : 0;
+    if (this.server.isRemote) return need || 21;
+    try {
+      const chosen = this.server.findJava(mc || undefined);
+      const major = this.server.listJavas().find((j) => j.path === chosen)?.major;
+      if (major) return major;
+    } catch { /* no java found: fall back */ }
+    return need || 21;
+  }
+
+  private async download(url: string): Promise<Buffer> {
+    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, redirect: 'follow' });
+    if (!res.ok) throw new Error(`Download failed: HTTP ${res.status}`);
+    const bytes = Buffer.from(await res.arrayBuffer());
+    // A jar is a zip: check the PK magic so we never drop an HTML error page into plugins/.
+    if (bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) throw new Error('Downloaded file is not a .jar');
+    return bytes;
+  }
+
+  private save(bytes: Buffer, fileName: string): string {
+    fs.mkdirSync(this.server.pluginsDir, { recursive: true });
+    const target = path.join(this.server.pluginsDir, safeJarName(fileName));
+    fs.writeFileSync(target, bytes);
+    return target;
+  }
+
+  async install(params: { source: 'modrinth' | 'hangar' | 'url'; id: string; gameVersion?: string; fileName?: string }): Promise<string> {
     const version = params.gameVersion ?? await this.gameVersion();
-    let url: string;
-    let fileName: string;
-    let label: string;
+    const java = await this.serverJava(version);
+    const tooNew = (bytes: Buffer) => {
+      const needs = jarJavaVersion(bytes);
+      return needs && needs > java ? needs : 0;
+    };
 
     if (params.source === 'modrinth') {
       const qs = `loaders=${encodeURIComponent(JSON.stringify(['paper', 'spigot', 'bukkit', 'purpur']))}` +
         (version ? `&game_versions=${encodeURIComponent(JSON.stringify([version]))}` : '');
-      const versions = await getJson<{ version_number: string; files: { url: string; filename: string; primary: boolean }[] }[]>(
+      const versions = await getJson<{ version_number: string; version_type?: string; files: { url: string; filename: string; primary: boolean }[] }[]>(
         `https://api.modrinth.com/v2/project/${encodeURIComponent(params.id)}/version?${qs}`
       );
       if (versions.length === 0) throw new Error(`No Modrinth release of "${params.id}" for Paper${version ? ` ${version}` : ''}`);
-      const file = versions[0].files.find((f) => f.primary) ?? versions[0].files[0];
-      url = file.url;
-      fileName = file.filename;
-      label = `${params.id} ${versions[0].version_number} (Modrinth)`;
-    } else if (params.source === 'hangar') {
+      // Newest stable first, then betas. Some builds are tagged for this Minecraft but compiled for a newer Java:
+      // open each jar and step back until one runs on the server's Java.
+      const ordered = [...versions.filter((v) => v.version_type === 'release'), ...versions.filter((v) => v.version_type !== 'release')];
+      const skipped: string[] = [];
+      for (const v of ordered.slice(0, 8)) {
+        const file = v.files.find((f) => f.primary) ?? v.files[0];
+        const bytes = await this.download(file.url);
+        const needs = tooNew(bytes);
+        if (needs) { skipped.push(`${v.version_number} (Java ${needs})`); continue; }
+        const target = this.save(bytes, file.filename);
+        const tag = v.version_type && v.version_type !== 'release' ? ` (${v.version_type})` : '';
+        const note = skipped.length ? ` Skipped builds that need a newer Java than the server's ${java}: ${skipped.join(', ')}.` : '';
+        return `Installed ${params.id} ${v.version_number}${tag} (Modrinth) -> plugins/${path.basename(target)} (${Math.round(bytes.length / 1024)} KB).${note} Restart the server to load it.`;
+      }
+      throw new Error(`Every recent build of "${params.id}" for ${version} needs a newer Java than the server's Java ${java} (${skipped.join(', ')}). Install a newer JDK or use another plugin.`);
+    }
+
+    let url: string;
+    let fileName: string;
+    let label: string;
+    if (params.source === 'hangar') {
       const latest = await fetch(`https://hangar.papermc.io/api/v1/projects/${encodeURIComponent(params.id)}/latestrelease`, {
         headers: { 'User-Agent': USER_AGENT }
       });
@@ -90,19 +156,13 @@ export class PluginManager {
     } else {
       if (!/^https:\/\//i.test(params.id)) throw new Error('URL installs must use https://');
       url = params.id;
-      fileName = new URL(url).pathname.split('/').pop() || 'plugin.jar';
+      fileName = params.fileName ?? (new URL(url).pathname.split('/').pop() || 'plugin.jar');
       label = url;
     }
-
-    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, redirect: 'follow' });
-    if (!res.ok) throw new Error(`Download failed: HTTP ${res.status}`);
-    const bytes = Buffer.from(await res.arrayBuffer());
-    // A jar is a zip: check the PK magic so we never drop an HTML error page into plugins/.
-    if (bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) throw new Error('Downloaded file is not a .jar');
-
-    fs.mkdirSync(this.server.pluginsDir, { recursive: true });
-    const target = path.join(this.server.pluginsDir, safeJarName(fileName));
-    fs.writeFileSync(target, bytes);
+    const bytes = await this.download(url);
+    const needs = tooNew(bytes);
+    if (needs) throw new Error(`${label} is compiled for Java ${needs}, but the server runs Java ${java}. It would not load.`);
+    const target = this.save(bytes, fileName);
     return `Installed ${label} -> plugins/${path.basename(target)} (${Math.round(bytes.length / 1024)} KB). Restart the server to load it.`;
   }
 }

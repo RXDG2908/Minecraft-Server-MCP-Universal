@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-80-5fbf3b">
+  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-84-5fbf3b">
   <img alt="Versiones" src="https://img.shields.io/badge/Minecraft-1.8%20→%2026.x-3a4fa0">
   <img alt="Paper" src="https://img.shields.io/badge/Paper-RCON-d97757">
   <img alt="Licencia" src="https://img.shields.io/badge/licencia-Apache%202.0-lightgrey">
@@ -28,6 +28,7 @@
 | ✨ **Presentar** | Títulos, chat con colores, sonidos, partículas, efectos, bossbars y scoreboards. |
 | 🤖 **Automatizar 24/7** | Bienvenida, reglas con `!reglas`, comandos de chat, anuncios, filtro de malas palabras y reglas del tipo *"cuando pase X, haz Y"*. Con el plugin **McpBridge** todo sigue funcionando aunque cierres Claude. |
 | 🏰 **Construir** | Formas, edificios listos, letras gigantes, planos diseñados por Claude (incluso desde una imagen), estructuras vanilla, copiar y deshacer. |
+| 🧩 **Taller de plugins** | Una biblioteca de 41 plugins confiables con descripción en español. Claude te recomienda los que le sirven a *tu* server, instala el pack esencial con cada server nuevo, revisa actualizaciones y solo elige versiones que de verdad cargan en tu Minecraft y tu Java. |
 | ☕ **Programar plugins** | Claude escribe plugins en Java, los compila contra los jars de tu propio server, los instala y los prueba. |
 | 📚 **Saber comandos exactos** | La sintaxis oficial de **52 versiones** (1.13 → 26.4), más una referencia de 1.8–1.12. Adapta cada comando a tu versión y elige el Java correcto. |
 | 🎹 **Convertir tu música** | Pasa tu MP3, MP4, video musical, MIDI o tu propia voz cantando a notas de piano, y de ahí a note blocks de Minecraft. Se toca en vivo con letras, partículas y efectos, o como datapack que funciona sin Claude. |
@@ -64,13 +65,14 @@ Antes de instalar, Claude te va a pedir que aceptes el [EULA de Minecraft](https
 - *"Construye un castillo medieval donde estoy parado."* o *"Hazme esta casa"* (con una imagen).
 - *"Escribe SUPER SHOW con letras gigantes sobre el spawn."*
 - *"Instala LuckPerms y EssentialsX y configúralos."*
+- *"¿Qué plugins me recomiendas para un server público?"* o *"¿Hay actualizaciones de mis plugins?"*
 - *"Haz un plugin que bloquee el PvP cerca del spawn."*
 - *"¿Cómo era el comando de encantar en la 1.8 y cómo es en la 1.21?"*
 - *"Convierte mi cover de `micancion.mp3` en note blocks y tócalo en el escenario con la letra."*
 - *"Pasa estas notas a Minecraft: C4 E4 G4/2 C5."*
 - *"Organiza un show para mis amigos con minijuegos y un jefe final."*
 
-## Herramientas (80)
+## Herramientas (84)
 
 | Área | Herramientas |
 |---|---|
@@ -80,7 +82,7 @@ Antes de instalar, Claude te va a pedir que aceptes el [EULA de Minecraft](https
 | Automatización | `welcome-configure`, `welcome-preview`, `rules-set`, `rules-show`, `trigger-set`, `trigger-list`, `trigger-remove`, `chat-filter-set`, `chat-command-set`, `announcement-add`, `announcement-remove`, `automation-get` |
 | Jugadores y mundo | `manage-player`, `world-settings`, `entity-manage`, `server-properties`, `server-file-list`, `server-file-read`, `server-file-write` |
 | Construcción | `build-shape`, `build-prefab`, `build-blueprint`, `build-text`, `build-fill`, `build-clone`, `build-commands`, `build-undo`, `build-history`, `build-capture`, `blueprint-list`, `place-structure`, `structure-save` |
-| Plugins | `plugin-search`, `plugin-install`, `plugin-list`, `plugin-remove`, `plugin-inspect`, `bridge-install` |
+| Plugins | `plugin-library`, `plugin-recommend`, `plugin-library-install`, `plugin-updates`, `plugin-search`, `plugin-install`, `plugin-list`, `plugin-remove`, `plugin-inspect`, `bridge-install` |
 | Desarrollo de plugins | `plugin-dev-create`, `plugin-dev-write`, `plugin-dev-read`, `plugin-dev-list`, `plugin-dev-build`, `plugin-dev-addon` |
 | Música | `music-import`, `music-notes`, `music-list`, `music-scene-set`, `music-play`, `music-stop`, `music-export-datapack` |
 | Comandos por versión | `mc-version`, `commands-search`, `commands-list`, `commands-diff`, `commands-history`, `commands-validate`, `registry-search`, `gamerules-list` |
@@ -98,6 +100,17 @@ Están en `skills/` y se instalan solas con `install-global`. Le enseñan a Clau
 | `minecraft-plugin-dev` | Escribir, compilar y depurar plugins de Paper |
 | `minecraft-versions` | Usar la sintaxis exacta de cada versión |
 | `minecraft-shows` | Planear, ensayar y dirigir shows en vivo |
+
+## Taller de plugins
+
+Una biblioteca curada (`knowledge/plugin-catalog.json`) de 41 plugins conocidos y mantenidos, en 11 categorías: esenciales, protección, administración, versiones y Bedrock, chat y hologramas, mapas web, economía, mundos, diversión, comunidad y seguridad. Cada uno trae una descripción en español pensada para quien arma su primer server, un tip de primeros pasos, y sus dependencias y conflictos.
+
+- **Pack esencial por defecto.** `server-install` ya deja instalados LuckPerms, EssentialsX, VaultUnlocked, CoreProtect, WorldEdit, WorldGuard y Chunky, más SkinsRestorer si el server es `online-mode=false`. Si no los quieres: `essentials:false`.
+- **Recomendaciones.** `plugin-recommend` mira tu server (qué tiene, `online-mode`, cupos) y un perfil (`amigos`, `publico`, `minijuegos`, `creativo`, `shows`, `comunidad`), y explica por qué sugiere cada plugin. Por ejemplo, con `online-mode=false` y gente desconocida propone AuthMe primero.
+- **Siempre al día.** `plugin-library` consulta en vivo Modrinth y Hangar. `plugin-updates` revisa *todos* tus jars por su huella en Modrinth, actualiza con `apply:true` y guarda los viejos en `plugins/.mcp-old/`.
+- **Que sí carguen.** Antes de instalar, abre el jar y lee para qué Java está compilado. Si una versión no corre en tu server (pasa: hay builds marcadas como 1.21.11 que piden Java 25), baja a la más nueva que sí funciona. Tampoco te "actualiza" a builds hechas para otra versión de Minecraft.
+
+¿Falta un plugin bueno? Agrega una entrada al catálogo y abre un PR.
 
 ## Tu música en note blocks
 
@@ -127,7 +140,7 @@ Incluye el código del plugin **SuperShow**, los constructores del escenario, el
 Si eres una IA trabajando con este repo, empieza por [`CLAUDE.md`](CLAUDE.md). Las guías completas están en [`docs/ia/`](docs/ia/README.md):
 
 - [Cómo usar el MCP](docs/ia/usar-el-mcp.md): flujo de trabajo, recetas y buenas prácticas
-- [Catálogo de herramientas](docs/ia/herramientas.md): las 80 herramientas con sus parámetros
+- [Catálogo de herramientas](docs/ia/herramientas.md): las 84 herramientas con sus parámetros
 - [Límites y problemas conocidos](docs/ia/limites-y-problemas.md): lo que aprendimos rompiéndolo
 - [Desarrollar el repo](docs/ia/desarrollar.md): arquitectura, agregar herramientas, tests y versiones nuevas
 

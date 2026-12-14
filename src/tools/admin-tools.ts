@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { ToolFactory } from '../tool-factory.js';
 import { ServerContext } from '../admin/context.js';
 import { component } from '../admin/automation.js';
+import { loadCatalog, essentialsFor, withDependencies } from '../admin/plugin-library.js';
 
 const effectSchema = z.object({
   effect: z.string().describe('Effect id, e.g. speed, night_vision, regeneration, glowing, jump_boost'),
@@ -54,9 +55,25 @@ export function registerAdminTools(factory: ToolFactory, ctx: ServerContext): vo
       motd: z.string().optional().describe('Server list message'),
       port: z.number().int().optional().describe('Game port (default 25565)'),
       onlineMode: z.boolean().optional().describe('false allows offline/cracked accounts (needed for the offline LLM bot). true = only premium accounts'),
-      maxPlayers: z.number().int().optional()
+      maxPlayers: z.number().int().optional(),
+      essentials: z.boolean().default(true).describe('Also install the essential plugin pack (LuckPerms, EssentialsX, VaultUnlocked, CoreProtect, WorldEdit, WorldGuard, Chunky; SkinsRestorer when onlineMode=false). false = bare server')
     },
-    async (args) => { if (ctx.server.isRemote) throw new Error('Remote profile: install on its host.'); return ok(await ctx.server.install(args)); }
+    async ({ essentials, ...args }) => {
+      if (ctx.server.isRemote) throw new Error('Remote profile: install on its host.');
+      const installed = await ctx.server.install(args);
+      if (!essentials) return ok(installed);
+      const lines = [installed, '', '🧩 Plugins esenciales (desactiva con essentials:false):'];
+      const catalog = loadCatalog();
+      const pack = withDependencies(catalog, essentialsFor(catalog, { onlineMode: args.onlineMode ?? true, installedIds: new Set() }).map((p) => p.id), new Set());
+      for (const id of pack) {
+        const entry = catalog.plugins.find((p) => p.id === id)!;
+        const src = entry.sources[0];
+        lines.push(await ctx.plugins.install({ source: src.source, id: src.id, gameVersion: src.source === 'url' ? undefined : args.version, fileName: src.file })
+          .then((t) => `✅ ${t}`, (e) => `⚠ ${entry.name}: ${e instanceof Error ? e.message : e}`));
+      }
+      lines.push('', 'Más plugins: plugin-recommend / plugin-library.');
+      return ok(lines.join('\n'));
+    }
   );
 
   factory.registerAdminTool('server-start', 'Start the Minecraft server (runs detached; survives MCP restarts). Waits until RCON answers.', {},

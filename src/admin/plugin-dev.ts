@@ -10,7 +10,11 @@ const run = promisify(execFile);
 
 /** Read entries from a zip/jar without dependencies. */
 export function readZip(file: string): Map<string, () => Buffer> {
-  const buf = fs.readFileSync(file);
+  return readZipBuffer(fs.readFileSync(file));
+}
+
+/** Same as readZip, for a jar already in memory. */
+export function readZipBuffer(buf: Buffer): Map<string, () => Buffer> {
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
     if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }

@@ -1,4 +1,4 @@
-# Catálogo de herramientas (80)
+# Catálogo de herramientas (84)
 
 > Archivo generado con `node scripts/gen-tools-doc.mjs` desde las herramientas reales del MCP. No lo edites a mano: cambia la descripción en `src/tools/` y vuelve a generarlo.
 
@@ -16,6 +16,7 @@ Las herramientas se llaman `mcp__minecraft-admin__<nombre>`. Las descripciones e
 - **Desarrollo de plugins:** [`plugin-dev-create`](#plugin-dev-create), [`plugin-dev-write`](#plugin-dev-write), [`plugin-dev-read`](#plugin-dev-read), [`plugin-dev-list`](#plugin-dev-list), [`plugin-dev-build`](#plugin-dev-build), [`plugin-dev-addon`](#plugin-dev-addon)
 - **Música:** [`music-import`](#music-import), [`music-notes`](#music-notes), [`music-list`](#music-list), [`music-scene-set`](#music-scene-set), [`music-play`](#music-play), [`music-stop`](#music-stop), [`music-export-datapack`](#music-export-datapack)
 - **Comandos por versión:** [`mc-version`](#mc-version), [`commands-search`](#commands-search), [`commands-list`](#commands-list), [`commands-diff`](#commands-diff), [`commands-history`](#commands-history), [`commands-validate`](#commands-validate), [`registry-search`](#registry-search), [`gamerules-list`](#gamerules-list)
+- **Otras:** [`plugin-library`](#plugin-library), [`plugin-recommend`](#plugin-recommend), [`plugin-library-install`](#plugin-library-install), [`plugin-updates`](#plugin-updates)
 
 ## Ciclo de vida del server
 
@@ -37,6 +38,7 @@ Download the official Paper server jar (papermc.io) into the server folder and e
 | `port` | integer |  | Game port (default 25565) |
 | `onlineMode` | boolean |  | false allows offline/cracked accounts (needed for the offline LLM bot). true = only premium accounts |
 | `maxPlayers` | integer |  |  |
+| `essentials` | boolean |  | Also install the essential plugin pack (LuckPerms, EssentialsX, VaultUnlocked, CoreProtect, WorldEdit, WorldGuard, Chunky; SkinsRestorer when onlineMode=false). false = bare server |
 
 ### server-start
 
@@ -907,4 +909,51 @@ Gamerule names exactly as a version spells them (1.21.11 renamed them to snake_c
 | Parámetro | Tipo | Requerido | Descripción |
 |---|---|---|---|
 | `version` | string |  |  |
+
+
+## Otras
+
+### plugin-library
+
+Plugin workshop: browse a curated library of trusted Paper plugins with descriptions for the person building the server (Spanish), grouped by category (esenciales, proteccion, admin, versiones, chat, mapas, economia, mundos, diversion, comunidad, seguridad). Shows which are installed and the latest build compatible with the server version (live from Modrinth/Hangar, cached 6 h). Use it to propose plugins; install with plugin-library-install.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `category` | string |  | Only one category |
+| `query` | string |  | Filter by text in name/description/tags |
+| `live` | boolean |  | Check latest versions online (default true) |
+| `refresh` | boolean |  | Ignore the 6 h cache |
+
+### plugin-recommend
+
+Suggest plugins for this server from the curated library, based on its state (installed plugins, online-mode, slots) and a profile: amigos (friends survival), publico (public server), minijuegos, creativo, shows, comunidad. Returns reasons in Spanish to present to the user; nothing is installed. Ask which ones they want, then plugin-library-install.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `profile` | `amigos` \| `publico` \| `minijuegos` \| `creativo` \| `shows` \| `comunidad` |  |  |
+| `limit` | integer |  |  |
+
+### plugin-library-install
+
+Install plugins from the library by id (dependencies are added, conflicts and already-installed ones skipped), or the essentials pack (LuckPerms, EssentialsX, VaultUnlocked, CoreProtect, WorldEdit, WorldGuard, Chunky, plus SkinsRestorer when online-mode=false). Picks the newest stable build for the server version. Show the list to the user and get their OK first. dryRun shows the plan without installing.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `ids` | string[] |  |  |
+| `essentials` | boolean |  | Install the essentials pack |
+| `exclude` | string[] |  |  |
+| `dryRun` | boolean |  |  |
+| `restart` | boolean |  | Restart the server afterwards to load them (default false) |
+
+### plugin-updates
+
+Check every installed plugin jar for a newer build compatible with the server version (identified by file hash on Modrinth, so it works for any Modrinth plugin, not only the library). apply=true downloads the updates and keeps the old jars in plugins/.mcp-old/<date>/ as backup; restart to load them. Pre-releases are skipped unless allowPrerelease.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `apply` | boolean |  |  |
+| `only` | string[] |  | Only these jar files or plugin names |
+| `allowPrerelease` | boolean |  |  |
+| `allowDowngrade` | boolean |  | Also replace jars built for a newer Minecraft with the newest build made for this version |
+| `restart` | boolean |  |  |
 

@@ -31,7 +31,9 @@ MCP server `minecraft-admin` (tools appear as `mcp__minecraft-admin__<tool>`). I
 | Time, weather, difficulty, gamerules, border, spawn | `world-settings` |
 | server.properties (motd, pvp, slots, online-mode) | `server-properties` + `server-restart` |
 | Mobs / NPCs / clear lag | `entity-manage` |
-| Plugins | `plugin-search` → `plugin-install` → `server-restart` → `plugin-list` → `server-logs {filter}` |
+| Plugin workshop (curated, Spanish descriptions) | `plugin-recommend {profile}` → show the user → `plugin-library-install {ids}` → `server-restart`. Browse: `plugin-library {category}`. Essentials pack: `plugin-library-install {essentials:true}` |
+| Keep plugins updated | `plugin-updates` (check) → `plugin-updates {apply:true}` (old jars kept in `plugins/.mcp-old/`) → `server-restart` |
+| Any other plugin | `plugin-search` → `plugin-install` → `server-restart` → `plugin-list` → `server-logs {filter}` |
 | Plugin configs | `plugin-inspect` (descriptor, commands, permissions), `server-file-list/read/write`, then reload or restart |
 | Safety | `server-backup` before big changes. Builds can be undone with `build-undo` |
 | Exact syntax for the version | `commands-search`, `commands-validate`, `registry-search`, `gamerules-list`, `commands-diff` |
@@ -60,8 +62,13 @@ Welcome, goodbye, rules, chat commands, triggers, the chat filter and announceme
 - **Never transcribe copyrighted songs** (film themes, pop songs) into note blocks. Compose an original piece in that style, use the game's own discs, or play a melody the user wrote themself.
 - Melodies with commands alone are enough: no command blocks or redstone needed. A full show script lives in **minecraft-shows**.
 
-## Plugins worth suggesting
-LuckPerms (ranks/permissions), EssentialsX (homes, warps, kits, spawn, economy), CoreProtect (rollback), WorldGuard + WorldEdit/FAWE (regions, mass edits), Chunky (pregen), TAB (tablist), DecentHolograms (floating text), Geyser + Floodgate (Bedrock/phone players), ViaVersion, Simple Voice Chat, BlueMap (web map), Vault, PlaceholderAPI, Skript (scripting without Java). Always confirm the server version matches.
+## Plugin workshop
+- The library (`knowledge/plugin-catalog.json`) has 41 trusted plugins with Spanish descriptions, tips, dependencies and conflicts. Prefer it over free search when suggesting plugins.
+- When the user is setting up a server or asks "¿qué plugins pongo?", call `plugin-recommend` with the profile that fits (amigos, publico, minijuegos, creativo, shows, comunidad), present the list with the "Por qué", and install only what they pick.
+- `server-install` installs the essentials pack by default (`essentials:false` for a bare server). Tell the user what got installed and the first-steps tips.
+- Every install opens the jar and checks its Java class version: Modrinth sometimes tags builds for a Minecraft version that need a newer Java (e.g. WorldEdit 7.4.3+ for 1.21.11 needs Java 25). The installer steps back to the newest build that runs; trust its message.
+- `plugin-updates` skips pre-releases and "downgrades" (a jar built for a newer Minecraft) unless asked (`allowPrerelease`, `allowDowngrade`), and warns about jars that won't load on the server's Java.
+- Never remove a plugin the user installed without asking.
 
 ## Safety
 - `online-mode=false` lets any name join; that's fine locally or with a bot. Before the server goes public, switch it to `true` and use the whitelist.
