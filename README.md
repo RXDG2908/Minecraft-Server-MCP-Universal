@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-87-5fbf3b">
+  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-89-5fbf3b">
   <img alt="Versiones" src="https://img.shields.io/badge/Minecraft-1.8%20→%2026.x-3a4fa0">
   <img alt="Paper" src="https://img.shields.io/badge/Paper-RCON-d97757">
   <img alt="Licencia" src="https://img.shields.io/badge/licencia-Apache%202.0-lightgrey">
@@ -74,17 +74,17 @@ Antes de instalar, Claude te va a pedir que aceptes el [EULA de Minecraft](https
 - *"Organiza un show para mis amigos con minijuegos y un jefe final."*
 - *"Construye Times Square y el Empire State, y monta una pelea épica en la azotea."*
 
-## Herramientas (87)
+## Herramientas (89)
 
 | Área | Herramientas |
 |---|---|
-| Ciclo de vida | `server-install`, `server-start`, `server-stop`, `server-restart`, `server-status`, `server-backup`, `server-profiles`, `server-versions` |
+| Ciclo de vida | `server-install`, `server-start`, `server-stop`, `server-restart`, `server-status`, `server-backup`, `server-profiles`, `server-versions`, `server-java` |
 | Comandos y diagnóstico | `server-command`, `server-commands-batch`, `server-logs`, `server-snapshot`, `player-info`, `server-notes` |
 | Presentación | `show-title`, `broadcast`, `give-effect`, `play-sound`, `spawn-particles`, `bossbar-manage`, `scoreboard-manage` |
 | Automatización | `welcome-configure`, `welcome-preview`, `rules-set`, `rules-show`, `trigger-set`, `trigger-list`, `trigger-remove`, `chat-filter-set`, `chat-command-set`, `announcement-add`, `announcement-remove`, `automation-get` |
 | Jugadores y mundo | `manage-player`, `world-settings`, `entity-manage`, `server-properties`, `server-file-list`, `server-file-read`, `server-file-write` |
 | Construcción | `build-shape`, `build-prefab`, `build-blueprint`, `build-text`, `build-fill`, `build-clone`, `build-commands`, `build-undo`, `build-history`, `build-capture`, `blueprint-list`, `place-structure`, `structure-save` |
-| Plugins | `plugin-library`, `plugin-recommend`, `plugin-library-install`, `plugin-updates`, `plugin-search`, `plugin-install`, `plugin-list`, `plugin-remove`, `plugin-inspect`, `bridge-install` |
+| Plugins | `plugin-library`, `plugin-recommend`, `plugin-library-install`, `plugin-updates`, `plugin-search`, `plugin-install`, `plugin-list`, `plugin-remove`, `plugin-inspect`, `bridge-install`, `resource-pack-host` |
 | Desarrollo de plugins | `plugin-dev-create`, `plugin-dev-write`, `plugin-dev-read`, `plugin-dev-list`, `plugin-dev-build`, `plugin-dev-addon` |
 | Música | `music-import`, `music-notes`, `music-list`, `music-scene-set`, `music-play`, `music-stop`, `music-export-datapack` |
 | Comandos por versión | `mc-version`, `commands-search`, `commands-list`, `commands-diff`, `commands-history`, `commands-validate`, `registry-search`, `gamerules-list` |
@@ -148,7 +148,7 @@ Incluye el código del plugin **SuperShow**, los constructores del escenario, el
 Si eres una IA trabajando con este repo, empieza por [`CLAUDE.md`](CLAUDE.md). Las guías completas están en [`docs/ia/`](docs/ia/README.md):
 
 - [Cómo usar el MCP](docs/ia/usar-el-mcp.md): flujo de trabajo, recetas y buenas prácticas
-- [Catálogo de herramientas](docs/ia/herramientas.md): las 87 herramientas con sus parámetros
+- [Catálogo de herramientas](docs/ia/herramientas.md): las 89 herramientas con sus parámetros
 - [Límites y problemas conocidos](docs/ia/limites-y-problemas.md): lo que aprendimos rompiéndolo
 - [Desarrollar el repo](docs/ia/desarrollar.md): arquitectura, agregar herramientas, tests y versiones nuevas
 

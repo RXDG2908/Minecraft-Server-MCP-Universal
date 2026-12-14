@@ -1,3 +1,5 @@
+import { packHostRunning, sha1, startPackHost } from '../admin/pack-host.js';
+import { ServerManager } from '../admin/server-manager.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
@@ -43,6 +45,60 @@ export function registerAdminTools(factory: ToolFactory, ctx: ServerContext): vo
       }
       lines.push(`Plugins: ${ctx.plugins.list().map((p) => p.file).join(', ') || '(none)'}`);
       return ok(lines.join('\n'));
+    }
+  );
+
+  factory.registerAdminTool(
+    'server-java',
+    'Show the installed JDKs and which one starts the server; with major, require at least that Java for this server (saved in <server>/.mcp-java). Use it when a plugin needs a newer Java than the version minimum (e.g. BetterModel needs 25 on 1.21.11; Paper runs fine on newer Java). Restart after changing. major 0 clears it.',
+    { major: z.number().int().min(0).max(40).optional() },
+    async ({ major }) => {
+      if (ctx.server.isRemote) throw new Error('Remote server: Java is chosen where it runs.');
+      const javas = ctx.server.listJavas().filter((j) => j.major > 0).sort((a, b) => a.major - b.major);
+      if (major !== undefined) {
+        if (major > 0 && !javas.some((j) => j.major >= major)) throw new Error(`No Java ${major}+ installed (found ${javas.map((j) => j.major).join(', ') || 'none'}). Install it, e.g. winget install Microsoft.OpenJDK.${major}`);
+        ctx.server.setJavaPreference(major);
+      }
+      const mc = await ctx.server.mcVersion().catch(() => '');
+      let chosen = '';
+      try { chosen = ctx.server.findJava(mc || undefined); } catch (e) { chosen = String(e instanceof Error ? e.message : e); }
+      return ok([
+        `Installed: ${javas.map((j) => `Java ${j.major} (${j.path})`).join('\n  ') || 'none'}`,
+        `Minecraft ${mc || '?'} needs Java ${mc ? ServerManager.requiredJava(mc) : '?'}+; preference for this server: ${ctx.server.javaPreference() || 'none'}.`,
+        `Starts with: ${chosen}`,
+        major !== undefined ? 'Restart the server (server-restart) to use it.' : '',
+      ].filter(Boolean).join('\n'));
+    }
+  );
+
+  factory.registerAdminTool(
+    'resource-pack-host',
+    'Serve a resource pack zip to players from this PC (local HTTP host that survives the MCP) and point server.properties at it. Default file: the pack BetterModel builds (BetterModel/build.zip), so custom models show up. Without sha1 the client downloads it fresh on each join, so a rebuilt pack needs no new setup. publicHost: the LAN/public IP players use (default 127.0.0.1 = only this PC). Restart the server after the first setup.',
+    {
+      file: z.string().optional().describe('Zip relative to the server folder or absolute. Default plugins/BetterModel/build.zip'),
+      port: z.number().int().min(1024).max(65535).optional().describe('Default 8765'),
+      publicHost: z.string().optional().describe('Host/IP in the URL clients get. Default 127.0.0.1'),
+      require: z.boolean().optional().describe('Kick players who decline the pack (require-resource-pack). Default false'),
+      pinHash: z.boolean().optional().describe('Also set resource-pack-sha1 (client caches it, but you must run this again after every rebuild). Default false'),
+      prompt: z.string().optional().describe('Message shown when asking players to accept the pack')
+    },
+    async ({ file, port = 8765, publicHost = '127.0.0.1', require = false, pinHash = false, prompt }) => {
+      if (ctx.server.isRemote) throw new Error('Remote server: host the zip somewhere public and set resource-pack with server-properties.');
+      const zip = path.resolve(ctx.server.serverDir, file ?? 'plugins/BetterModel/build.zip');
+      if (!fs.existsSync(zip)) throw new Error(`Not found: ${zip}. For BetterModel, start the server once so it builds the pack.`);
+      let note = 'already running';
+      if (!await packHostRunning(port)) {
+        const pid = startPackHost(zip, port, path.join(ctx.server.serverDir, 'logs', 'pack-host.log'));
+        await new Promise((r) => setTimeout(r, 800));
+        if (!await packHostRunning(port)) throw new Error(`The pack host did not answer on port ${port}; see logs/pack-host.log`);
+        note = `started (pid ${pid})`;
+      }
+      const url = `http://${publicHost}:${port}/pack.zip`;
+      const updates: Record<string, string> = { 'resource-pack': url, 'resource-pack-sha1': pinHash ? sha1(zip) : '', 'require-resource-pack': String(require) };
+      if (prompt) updates['resource-pack-prompt'] = JSON.stringify({ text: prompt });
+      ctx.server.writeProperties(updates);
+      const kb = Math.round(fs.statSync(zip).size / 1024);
+      return ok(`Pack host ${note}: ${url} -> ${zip} (${kb} KB). server.properties updated; restart the server (server-restart) if this is the first time. The host stops when the PC restarts: run this tool again then.`);
     }
   );
 

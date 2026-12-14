@@ -71,7 +71,7 @@ Todo esto se aprendió usando el MCP con servers y jugadores reales. Si encuentr
 ## Cielo y mobs naturales (1.21.11)
 
 - **Quitar las nubes:** desde 1.21.11 el color de las nubes es un atributo del tipo de dimensión (`minecraft:visual/cloud_color`, ARGB). Un datapack que reemplaza `data/minecraft/dimension_type/overworld.json`, copiado del jar con `"#00ffffff"`, las vuelve invisibles para todos. Hace falta reiniciar, porque los tipos de dimensión se cargan al arrancar.
-- **Solo los mobs del show:** `gamerule spawn_monsters false` (1.21.11 lo separa de `spawn_mobs`, así que los animales siguen), más `spawn_phantoms`, `spawn_patrols` y `spawner_blocks_work false`. Mata a los que ya están con `kill @e[type=<tipo>,tag=!<tag del show>]`.
+- **Solo los mobs del show:** `gamerule spawn_monsters false` corta los monstruos, pero en 1.21.11 **los animales siguen saliendo** (vacas, ovejas): hace falta también `spawn_mobs false` y `spawn_wandering_traders false`. Se usan más `spawn_phantoms`, `spawn_patrols` y `spawner_blocks_work false`. Mata a los que ya están con `kill @e[type=<tipo>,tag=!<tag del show>]`.
 
 ## Jugadores y skins
 
@@ -107,3 +107,13 @@ Todo esto se aprendió usando el MCP con servers y jugadores reales. Si encuentr
 - Usa `python`, no `python3`.
 - Una salida larga pasada por `grep` puede parecer colgada: mejor escríbela a un archivo.
 - El server corre desacoplado. `server-stop` lo apaga bien y guarda los mundos.
+
+
+## Mundos de prueba, Java y modelos propios
+
+- **Mundo extra plano:** `level-type=minecraft:flat` con `generator-settings={}` vacío hace que Paper registre muchas veces "No key layers in MapLike[{}]". Define las capas: `{"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:stone","height":3},{"block":"minecraft:smooth_stone","height":1}],"biome":"minecraft:the_void","features":false,"lakes":false}`. Con el bioma `the_void` no aparecen mobs naturales. El suelo queda en y=-60, así que te paras en -59.
+- **Plugins que piden un Java más nuevo que el de la versión:** BetterModel 3.x (para 1.21.11) está compilado para Java 25. `plugin-install` lo detecta y avisa. Usa `server-java {major:25}` y reinicia: Paper 1.21.11 corre bien con Java 25. La preferencia se guarda en `<server>/.mcp-java`.
+- **Jar de Paper o de Spigot:** algunos proyectos de Modrinth publican las dos versiones del mismo número. BetterModel con el jar de Spigot en Paper se apaga solo ("You're using Paper, so you have to use Paper jar!"). `plugin-install` ahora prefiere la de Paper.
+- **`/bm spawn` no funciona desde la consola** ("Incorrect argument" aunque esté completo, porque exige que lo ejecute un jugador). Para shows usa el addon `examples/bettermodel/ModelCommands` (`/mcpmodel attach <modelo> <uuid>`).
+- **BetterModel no reparte su resource pack.** Genera `plugins/BetterModel/build.zip` y nada más. `resource-pack-host` lo sirve por HTTP y configura `server.properties`. Sin `sha1`, el cliente lo baja de nuevo cada vez que entra, así que un pack reconstruido no requiere más pasos.
+- **Efectos con muchas partículas:** no mandes cientos de `particle` por RCON. Genera un datapack con una función por cuadro (`examples/fx/portal.mjs`) y llama una función cada 100 ms. Con coordenadas `~` el mismo efecto sirve en cualquier lugar. Un portal de 60 cuadros son unos 2900 comandos y solo 60 llamadas.

@@ -1,6 +1,6 @@
 # CLAUDE.md: guía rápida para Claude y otros agentes
 
-Este repo es **Minecraft Server MCP Universal**: un servidor MCP (TypeScript, Node 20+) que da control total de un servidor de Minecraft Java (Paper) por RCON y por sus archivos. Tiene 87 herramientas de administración (incluidos mapas reales desde OpenStreetMap, la música: audio/MIDI → notas de piano → note blocks, y un taller de plugins con biblioteca curada, recomendaciones y actualizaciones) y un bot Mineflayer opcional.
+Este repo es **Minecraft Server MCP Universal**: un servidor MCP (TypeScript, Node 20+) que da control total de un servidor de Minecraft Java (Paper) por RCON y por sus archivos. Tiene 89 herramientas de administración (incluidos mapas reales desde OpenStreetMap, la música: audio/MIDI → notas de piano → note blocks, y un taller de plugins con biblioteca curada, recomendaciones y actualizaciones) y un bot Mineflayer opcional.
 
 ## Si vas a USAR el MCP (manejar un server de Minecraft)
 

@@ -49,8 +49,17 @@ Players can bring their own songs: a cover, themselves singing, a music video, a
 
 ## Custom-skinned enemies, clean sky
 - Mobs with a player skin: LibsDisguises (+ PacketEvents). Summon with a fixed `UUID:[I;...]`, then `disguiseplayer <uuid> player Name setSkin skin1 setNameVisible false` (selectors don't work from console). Load the PNG with `grabskin <file>` → `skin1`; show the user `scripts/skin-render.mjs` output first, and check with a bot that the disguise carries that texture.
-- Only show mobs: `gamerule spawn_monsters false` (+ phantoms, patrols, spawners) and kill the wild ones at show start. Downloaded maps may be in Peaceful: `difficulty hard`.
+- Only show mobs: `gamerule spawn_monsters false` AND `spawn_mobs false` (animals are separate in 1.21.11) + `spawn_wandering_traders`, phantoms, patrols, spawners; kill the wild ones (hostiles and animals, `tag=!<show tag>`) at show start. Downloaded maps may be in Peaceful: `difficulty hard`.
 - No clouds: datapack overriding the overworld dimension type with `minecraft:visual/cloud_color` `#00ffffff` (1.21.11+), then restart.
+
+## Portals and big particle effects
+- Never stream hundreds of `particle` commands over RCON. `examples/fx/portal.mjs` writes a datapack (`mcp_fx`) with one function per frame (60 frames, 10 fps, `~` coordinates): `portalCues(pos, {name, at})` gives the cues, `boomCue` the burst. `orient:'floor'` = rift on the ground (a boss rises out of it), `'wall'` = upright ring in the sky. Fully open at frame `OPEN_AT` (1.5 s): time the boss there.
+- Try effects first in a flat test world (`examples/fx/test-portal.mjs --at "x y z" [--orient wall] [--model titan]`), then put them in the show.
+
+## Bosses with custom bodies (BetterModel)
+- Giant / non-player proportions (a titan, an ogre): BetterModel + `examples/bettermodel`. Needs Java 25 on 1.21.11 (`server-java {major:25}`), the Paper jar, `resource-pack-host` so clients get the pack, and the `ModelCommands` addon so the console can do `mcpmodel attach <model> <uuid> [scale]` / `mcpmodel anim <uuid> <anim> once`.
+- `scripts/bbmodel-humanoid.mjs spec.json out.bbmodel preview.png` builds a humanoid with any proportions, a painted texture and idle/walk/attack/roar/snap/spawn/death. Show the preview PNG to the user before the show.
+- Characters from films or comics stay on the user's server (models, skins); only generic examples go into the repo.
 
 ## Making it personal
 - Read player names from `ss status` and use them everywhere: the greeting, titles, "Fan de <name>" mobs, giant block letters (`build-text`, A-Z and 0-9 only), and each player's own armor color.

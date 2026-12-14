@@ -1,4 +1,4 @@
-# Catálogo de herramientas (87)
+# Catálogo de herramientas (89)
 
 > Archivo generado con `node scripts/gen-tools-doc.mjs` desde las herramientas reales del MCP. No lo edites a mano: cambia la descripción en `src/tools/` y vuelve a generarlo.
 
@@ -16,7 +16,7 @@ Las herramientas se llaman `mcp__minecraft-admin__<nombre>`. Las descripciones e
 - **Desarrollo de plugins:** [`plugin-dev-create`](#plugin-dev-create), [`plugin-dev-write`](#plugin-dev-write), [`plugin-dev-read`](#plugin-dev-read), [`plugin-dev-list`](#plugin-dev-list), [`plugin-dev-build`](#plugin-dev-build), [`plugin-dev-addon`](#plugin-dev-addon)
 - **Música:** [`music-import`](#music-import), [`music-notes`](#music-notes), [`music-list`](#music-list), [`music-scene-set`](#music-scene-set), [`music-play`](#music-play), [`music-stop`](#music-stop), [`music-export-datapack`](#music-export-datapack)
 - **Comandos por versión:** [`mc-version`](#mc-version), [`commands-search`](#commands-search), [`commands-list`](#commands-list), [`commands-diff`](#commands-diff), [`commands-history`](#commands-history), [`commands-validate`](#commands-validate), [`registry-search`](#registry-search), [`gamerules-list`](#gamerules-list)
-- **Otras:** [`plugin-library`](#plugin-library), [`plugin-recommend`](#plugin-recommend), [`plugin-library-install`](#plugin-library-install), [`plugin-updates`](#plugin-updates), [`map-import`](#map-import), [`world-install`](#world-install), [`schematic-place`](#schematic-place)
+- **Otras:** [`server-java`](#server-java), [`resource-pack-host`](#resource-pack-host), [`plugin-library`](#plugin-library), [`plugin-recommend`](#plugin-recommend), [`plugin-library-install`](#plugin-library-install), [`plugin-updates`](#plugin-updates), [`map-import`](#map-import), [`world-install`](#world-install), [`schematic-place`](#schematic-place)
 
 ## Ciclo de vida del server
 
@@ -912,6 +912,27 @@ Gamerule names exactly as a version spells them (1.21.11 renamed them to snake_c
 
 
 ## Otras
+
+### server-java
+
+Show the installed JDKs and which one starts the server; with major, require at least that Java for this server (saved in <server>/.mcp-java). Use it when a plugin needs a newer Java than the version minimum (e.g. BetterModel needs 25 on 1.21.11; Paper runs fine on newer Java). Restart after changing. major 0 clears it.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `major` | integer |  |  |
+
+### resource-pack-host
+
+Serve a resource pack zip to players from this PC (local HTTP host that survives the MCP) and point server.properties at it. Default file: the pack BetterModel builds (BetterModel/build.zip), so custom models show up. Without sha1 the client downloads it fresh on each join, so a rebuilt pack needs no new setup. publicHost: the LAN/public IP players use (default 127.0.0.1 = only this PC). Restart the server after the first setup.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `file` | string |  | Zip relative to the server folder or absolute. Default plugins/BetterModel/build.zip |
+| `port` | integer |  | Default 8765 |
+| `publicHost` | string |  | Host/IP in the URL clients get. Default 127.0.0.1 |
+| `require` | boolean |  | Kick players who decline the pack (require-resource-pack). Default false |
+| `pinHash` | boolean |  | Also set resource-pack-sha1 (client caches it, but you must run this again after every rebuild). Default false |
+| `prompt` | string |  | Message shown when asking players to accept the pack |
 
 ### plugin-library
 

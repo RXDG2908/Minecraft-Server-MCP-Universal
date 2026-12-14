@@ -1,0 +1,11 @@
+{
+  "name": "gigante",
+  "materials": { "skin": "#6f8f4e", "suit": "#5b4636", "gold": "#8a8f96", "dark": "#3b2f26" },
+  "parts": {
+    "foreleg": [7, 9, 7, "skin"], "leg": [7, 9, 7, "suit"], "hip": [17, 5, 9, "dark"],
+    "torso": [20, 14, 10, "skin"], "chest": [21, 6, 11, "suit"], "shoulder": [8, 5, 10, "gold"],
+    "arm": [7, 10, 7, "skin"], "forearm": [8, 10, 8, "skin"], "hand": [7, 4, 7, "skin"],
+    "neck": [6, 2, 6, "skin"], "head": [10, 10, 10, "skin"]
+  },
+  "face": { "eyes": "#ffe14d", "mouth": "#2b1d14", "chin": false }
+}

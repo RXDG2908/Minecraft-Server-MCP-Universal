@@ -36,6 +36,8 @@ MCP server `minecraft-admin` (tools appear as `mcp__minecraft-admin__<tool>`). I
 | Keep plugins updated | `plugin-updates` (check) → `plugin-updates {apply:true}` (old jars kept in `plugins/.mcp-old/`) → `server-restart` |
 | Any other plugin | `plugin-search` → `plugin-install` → `server-restart` → `plugin-list` → `server-logs {filter}` |
 | Plugin configs | `plugin-inspect` (descriptor, commands, permissions), `server-file-list/read/write`, then reload or restart |
+| Java per server (a plugin needs newer Java) | `server-java {major}` → `server-restart` |
+| Serve a resource pack (BetterModel models, custom textures) | `resource-pack-host` → restart once |
 | Safety | `server-backup` before big changes. Builds can be undone with `build-undo` |
 | Exact syntax for the version | `commands-search`, `commands-validate`, `registry-search`, `gamerules-list`, `commands-diff` |
 | Companion plugin: 24/7 automation, persistent templates, reading blocks | `bridge-install` (once per server; restart needed) |

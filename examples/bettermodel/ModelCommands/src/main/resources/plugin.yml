@@ -1,0 +1,15 @@
+name: ModelCommands
+version: '1.0.0'
+main: com.mcpserver.modelcommands.ModelCommands
+api-version: '1.21'
+description: "Console commands for BetterModel: put a model on an existing entity (UUID or selector), scale it, play animations"
+author: "minecraft-mcp"
+depend: [BetterModel]
+commands:
+  mcpmodel:
+    description: "BetterModel on existing entities"
+    usage: "/mcpmodel <attach|anim|stop|remove|list> ..."
+    permission: modelcommands.use
+permissions:
+  modelcommands.use:
+    default: op

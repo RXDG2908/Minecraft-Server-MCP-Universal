@@ -120,16 +120,20 @@ export class PluginManager {
     if (params.source === 'modrinth') {
       const qs = `loaders=${encodeURIComponent(JSON.stringify(['paper', 'spigot', 'bukkit', 'purpur']))}` +
         (version ? `&game_versions=${encodeURIComponent(JSON.stringify([version]))}` : '');
-      const versions = await getJson<{ version_number: string; version_type?: string; files: { url: string; filename: string; primary: boolean }[] }[]>(
+      const versions = await getJson<{ version_number: string; version_type?: string; loaders?: string[]; files: { url: string; filename: string; primary: boolean }[] }[]>(
         `https://api.modrinth.com/v2/project/${encodeURIComponent(params.id)}/version?${qs}`
       );
       if (versions.length === 0) throw new Error(`No Modrinth release of "${params.id}" for Paper${version ? ` ${version}` : ''}`);
       // Newest stable first, then betas. Some builds are tagged for this Minecraft but compiled for a newer Java:
       // open each jar and step back until one runs on the server's Java.
-      const ordered = [...versions.filter((v) => v.version_type === 'release'), ...versions.filter((v) => v.version_type !== 'release')];
+      // A project may publish separate Paper and Spigot builds of the same version: a Paper build goes first.
+      const paperFirst = (list: typeof versions) => [...list.filter((v) => v.loaders?.includes('paper')), ...list.filter((v) => !v.loaders?.includes('paper'))];
+      const ordered = [...paperFirst(versions.filter((v) => v.version_type === 'release')), ...paperFirst(versions.filter((v) => v.version_type !== 'release'))];
       const skipped: string[] = [];
       for (const v of ordered.slice(0, 8)) {
-        const file = v.files.find((f) => f.primary) ?? v.files[0];
+        // Some projects ship one version with several jars (paper / spigot / javadoc): prefer the Paper one.
+        const jars = v.files.filter((f) => f.filename.endsWith('.jar') && !/-(javadoc|sources)\.jar$/i.test(f.filename));
+        const file = jars.find((f) => /paper/i.test(f.filename)) ?? jars.find((f) => f.primary) ?? jars[0] ?? v.files[0];
         const bytes = await this.download(file.url);
         const needs = tooNew(bytes);
         if (needs) { skipped.push(`${v.version_number} (Java ${needs})`); continue; }
@@ -138,7 +142,12 @@ export class PluginManager {
         const note = skipped.length ? ` Skipped builds that need a newer Java than the server's ${java}: ${skipped.join(', ')}.` : '';
         return `Installed ${params.id} ${v.version_number}${tag} (Modrinth) -> plugins/${path.basename(target)} (${Math.round(bytes.length / 1024)} KB).${note} Restart the server to load it.`;
       }
-      throw new Error(`Every recent build of "${params.id}" for ${version} needs a newer Java than the server's Java ${java} (${skipped.join(', ')}). Install a newer JDK or use another plugin.`);
+      const needMax = Math.min(...skipped.map((x) => parseInt(/Java (\d+)/.exec(x)?.[1] ?? '99', 10)));
+      const have = this.server.isRemote ? [] : this.server.listJavas().filter((j) => j.major >= needMax);
+      const hint = have.length
+        ? ` Java ${have[0].major} is installed here: run server-java {major:${needMax}} and restart (Paper runs fine on newer Java), then install again.`
+        : ` Install a JDK ${needMax}+ (e.g. winget install Microsoft.OpenJDK.${needMax}), then server-java {major:${needMax}}, or use another plugin.`;
+      throw new Error(`Every recent build of "${params.id}" for ${version} needs a newer Java than the server's Java ${java} (${skipped.join(', ')}).${hint}`);
     }
 
     let url: string;

@@ -284,11 +284,21 @@ export class ServerManager extends EventEmitter {
     return found;
   }
 
+  /** Minimum Java major chosen for this server (file <server>/.mcp-java), e.g. 25 for plugins built for Java 25. 0 = none. */
+  javaPreference(): number {
+    try { return parseInt(fs.readFileSync(path.join(this.serverDir, '.mcp-java'), 'utf8').trim(), 10) || 0; } catch { return 0; }
+  }
+
+  setJavaPreference(major: number): void {
+    const f = path.join(this.serverDir, '.mcp-java');
+    if (major > 0) fs.writeFileSync(f, `${major}\n`); else fs.rmSync(f, { force: true });
+  }
+
   /** Pick the lowest installed Java that satisfies the version (most compatible), else the newest. */
   findJava(mcVersion?: string): string {
     if (this.options.javaPath && fs.existsSync(this.options.javaPath)) return this.options.javaPath;
     const javas = this.listJavas().filter((j) => j.major > 0).sort((a, b) => a.major - b.major);
-    const need = mcVersion ? ServerManager.requiredJava(mcVersion) : 0;
+    const need = Math.max(mcVersion ? ServerManager.requiredJava(mcVersion) : 0, this.javaPreference());
     const ok = javas.filter((j) => j.major >= need);
     // Very old servers (< 1.17) dislike modern Java: prefer the lowest one that is >= 8.
     const pick = need ? ok[0] : javas[javas.length - 1];
