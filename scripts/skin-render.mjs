@@ -3,6 +3,9 @@
 // Usage: node scripts/skin-render.mjs <skin.png> <out.png> [scale=12] [--slim]
 import fs from 'node:fs';
 import zlib from 'node:zlib';
+import { Buffer } from 'node:buffer';
+import process from 'node:process';
+import console from 'node:console';
 
 const [inp, out, scaleArg] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const slim = process.argv.includes('--slim');
