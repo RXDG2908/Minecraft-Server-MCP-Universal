@@ -5,7 +5,10 @@ import { ToolFactory } from '../tool-factory.js';
 import { ServerContext } from '../admin/context.js';
 import { geocode, bboxAround, fetchOsm, planCity, extractWorld, BBox, LatLon } from '../admin/maps.js';
 import { USER_AGENT } from '../admin/server-manager.js';
-import { atLeast } from '../admin/knowledge.js';
+import { canBuildFast, runTilesFast } from '../admin/fast-build.js';
+import { readSchematic, schematicCommands, upgradeBlockIds } from '../admin/schematic.js';
+import { registries } from '../admin/knowledge.js';
+import type { Rotation } from '../admin/builder.js';
 import { packVersion } from './music-tools.js';
 
 export function registerMapTools(factory: ToolFactory, ctx: ServerContext): void {
@@ -69,41 +72,10 @@ export function registerMapTools(factory: ToolFactory, ctx: ServerContext): void
       const t0 = Date.now();
       const version = await ctx.server.mcVersion().catch(() => '');
       let mode = 'RCON';
-      if (!ctx.server.isRemote && version && atLeast(version, '1.19.4')) {
-        // Fast path: one datapack function per tile runs a whole tile in a single tick
-        // (RCON runs ~20 commands/s, which makes a city take half an hour).
+      if (canBuildFast(ctx.server, version)) {
+        // Fast path: each tile runs as a datapack function in one tick (RCON does ~20 commands/s).
         mode = 'datapack';
-        const world = ctx.server.readProperties().get('level-name') || 'world';
-        const pack = packVersion(ctx.server.serverDir, version);
-        const dir = path.join(ctx.server.serverDir, world, 'datapacks', 'mcp_maps');
-        const ns = (a.name ?? 'map').toLowerCase();
-        const fdir = path.join(dir, 'data', 'mcp_maps', atLeast(version, '1.21') ? 'function' : 'functions', ns);
-        fs.rmSync(fdir, { recursive: true, force: true });
-        fs.mkdirSync(fdir, { recursive: true });
-        const meta = pack.data >= 82
-          ? { pack: { description: 'MCP maps', min_format: [pack.data, pack.minor ?? 0], max_format: [pack.data, pack.minor ?? 0] } }
-          : { pack: { pack_format: pack.data, description: 'MCP maps' } };
-        fs.writeFileSync(path.join(dir, 'pack.mcmeta'), JSON.stringify(meta, null, 2));
-        const tiles = [...plan.tiles.values()];
-        tiles.forEach((t, i) => fs.writeFileSync(path.join(fdir, `t${i}.mcfunction`), t.commands.join('\n') + '\n'));
-        await ctx.server.command('reload');
-        await ctx.server.command('datapack enable "file/mcp_maps"').catch(() => '');
-        for (let i = 0; i < tiles.length; i++) {
-          const bx = tiles[i].box;
-          await ctx.server.command(`forceload add ${bx.min.x} ${bx.min.z} ${bx.max.x} ${bx.max.z}`);
-          // wait until the corners and the middle are generated and loaded
-          const probes = [[bx.min.x, bx.min.z], [bx.max.x, bx.min.z], [bx.min.x, bx.max.z], [bx.max.x, bx.max.z], [(bx.min.x + bx.max.x) >> 1, (bx.min.z + bx.max.z) >> 1]];
-          for (let tries = 0; tries < 60; tries++) {
-            const outs = await Promise.all(probes.map(([x, z]) => ctx.server.command(`execute if loaded ${x} 0 ${z}`).catch(() => '')));
-            if (outs.every((o) => /passed/i.test(o))) break;
-            await new Promise((r) => setTimeout(r, 500));
-          }
-          const out = await ctx.server.command(`function mcp_maps:${ns}/t${i}`).catch((e) => String(e));
-          if (!/Executed|Running function/i.test(out)) errors.push(`tile ${i}: ${out.slice(0, 160)}`);
-          await ctx.server.command(`forceload remove ${bx.min.x} ${bx.min.z} ${bx.max.x} ${bx.max.z}`).catch(() => '');
-        }
-        fs.rmSync(fdir, { recursive: true, force: true });
-        await ctx.server.command('reload').catch(() => '');
+        errors.push(...await runTilesFast(ctx.server, version, packVersion(ctx.server.serverDir, version), `map_${a.name ?? 'map'}`, [...plan.tiles.values()]));
       } else {
         for (const [key, tile] of plan.tiles) {
           const r = await ctx.builder.run({ label: `map ${key}`, commands: tile.commands, box: tile.box, snapshot: false });
@@ -161,5 +133,61 @@ export function registerMapTools(factory: ToolFactory, ctx: ServerContext): void
       }
       return ok(lines.join('\n'));
     }
+  );
+
+  factory.registerAdminTool(
+    'schematic-place',
+    'Paste a schematic file into the world without WorldEdit: Litematica (.litematic), Sponge/WorldEdit (.schem) or vanilla structure (.nbt). Reads the file, rotates it (stairs, doors and signs too) and builds it bottom-up; torches, doors, panes and plants go after the solid blocks. On a local 1.19.4+ server it runs as temporary datapack functions (hundreds of thousands of blocks in seconds); otherwise over RCON. Block-entity contents (sign text, chest items) and entities are not copied. Use dryRun first to see size and block count.',
+    {
+      file: z.string().describe('Path to the schematic (absolute, or inside <server>/schematics)'),
+      at: z.string().optional().describe('"x y z" of the lowest north-west corner. Required unless dryRun'),
+      rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).optional().describe('Clockwise rotation (default 0)'),
+      replaceAir: z.boolean().optional().describe('Also clear the air inside the box (default false)'),
+      dryRun: z.boolean().optional(),
+    },
+    async (a) => {
+      const file = path.isAbsolute(a.file) ? a.file : path.join(ctx.server.serverDir, 'schematics', a.file);
+      if (!fs.existsSync(file)) throw new Error(`No file at ${file}`);
+      const s = await readSchematic(fs.readFileSync(file), path.basename(file));
+      // old ids → current ids, and anything the server version does not know is left out
+      const version0 = await ctx.server.mcVersion().catch(() => '');
+      const known = version0 ? new Set(registries(version0).block ?? []) : null;
+      const renamed = upgradeBlockIds(s, known);
+      const nonVanilla = s.palette.filter((p, i) => i > 0 && (!p.startsWith('minecraft:') || (known && !known.has(p.replace(/^minecraft:/, '').replace(/\[.*$/, '')))));
+      const solid = s.blocks.reduce((n, v) => n + (v ? 1 : 0), 0);
+      const rot = (a.rotation ?? 0) as Rotation;
+      const [sx, sy, sz] = s.size;
+      const head = [
+        `🧱 ${path.basename(file)} (${s.format}${s.name ? `, "${s.name}"` : ''}${s.author ? ` de ${s.author}` : ''}${s.dataVersion ? `, DataVersion ${s.dataVersion}` : ''})`,
+        `Tamaño ${rot % 180 ? sz : sx}×${sy}×${rot % 180 ? sx : sz} (x×y×z), ${solid} bloques, ${s.palette.length - 1} tipos.`,
+        renamed.length ? `Nombres actualizados: ${renamed.join(', ')}` : '',
+        nonVanilla.length ? `⚠ Bloques que esta versión no tiene (se omiten): ${[...new Set(nonVanilla.map((x) => x.replace(/\[.*$/, '')))].slice(0, 6).join(', ')}` : '',
+        s.blockEntities || s.entities ? `No se copian: contenido de ${s.blockEntities} bloques con datos (carteles, cofres) ni ${s.entities} entidades.` : '',
+      ].filter(Boolean);
+      if (a.dryRun || !a.at) return ok(head.join('\n') + (a.at ? '' : '\nPasa at:"x y z" para pegarlo.'));
+      const p: number[] = a.at.trim().split(/\s+/).map(Number);
+      if (p.length !== 3 || p.some((n: number) => !Number.isFinite(n))) throw new Error('at must be "x y z"');
+      const origin = { x: p[0], y: p[1], z: p[2] };
+      if (origin.y + sy - 1 > 319) throw new Error(`It is ${sy} blocks tall: from y=${origin.y} it would pass the build limit (319). Lower "at".`);
+      const plan = schematicCommands(s, { origin, rotation: rot, replaceAir: a.replaceAir, skip: nonVanilla });
+      const t0 = Date.now();
+      const version = version0;
+      const errors: string[] = [];
+      let mode = 'RCON';
+      if (canBuildFast(ctx.server, version)) {
+        mode = 'datapack';
+        errors.push(...await runTilesFast(ctx.server, version, packVersion(ctx.server.serverDir, version), `schem_${path.basename(file).replace(/\.\w+$/, '')}`, [...plan.tiles.values()]));
+      } else {
+        for (const [key, tile] of plan.tiles) {
+          const r = await ctx.builder.run({ label: `schematic ${key}`, commands: tile.commands, box: tile.box, snapshot: false });
+          errors.push(...r.errors);
+        }
+      }
+      const b = plan.bounds;
+      return ok([...head, '',
+        `Pegado en ${Math.round((Date.now() - t0) / 1000)} s (${mode}), ${plan.commandCount} comandos. Caja: ${b.min.x} ${b.min.y} ${b.min.z} → ${b.max.x} ${b.max.y} ${b.max.z}.`,
+        errors.length ? `Errores (${errors.length}):\n${errors.slice(0, 8).join('\n')}` : 'Sin errores.',
+        `Para ir: tp @p ${Math.round((b.min.x + b.max.x) / 2)} ${b.max.y + 2} ${Math.round((b.min.z + b.max.z) / 2)}`].join('\n'));
+    },
   );
 }

@@ -1,4 +1,4 @@
-# Catálogo de herramientas (86)
+# Catálogo de herramientas (87)
 
 > Archivo generado con `node scripts/gen-tools-doc.mjs` desde las herramientas reales del MCP. No lo edites a mano: cambia la descripción en `src/tools/` y vuelve a generarlo.
 
@@ -16,7 +16,7 @@ Las herramientas se llaman `mcp__minecraft-admin__<nombre>`. Las descripciones e
 - **Desarrollo de plugins:** [`plugin-dev-create`](#plugin-dev-create), [`plugin-dev-write`](#plugin-dev-write), [`plugin-dev-read`](#plugin-dev-read), [`plugin-dev-list`](#plugin-dev-list), [`plugin-dev-build`](#plugin-dev-build), [`plugin-dev-addon`](#plugin-dev-addon)
 - **Música:** [`music-import`](#music-import), [`music-notes`](#music-notes), [`music-list`](#music-list), [`music-scene-set`](#music-scene-set), [`music-play`](#music-play), [`music-stop`](#music-stop), [`music-export-datapack`](#music-export-datapack)
 - **Comandos por versión:** [`mc-version`](#mc-version), [`commands-search`](#commands-search), [`commands-list`](#commands-list), [`commands-diff`](#commands-diff), [`commands-history`](#commands-history), [`commands-validate`](#commands-validate), [`registry-search`](#registry-search), [`gamerules-list`](#gamerules-list)
-- **Otras:** [`plugin-library`](#plugin-library), [`plugin-recommend`](#plugin-recommend), [`plugin-library-install`](#plugin-library-install), [`plugin-updates`](#plugin-updates), [`map-import`](#map-import), [`world-install`](#world-install)
+- **Otras:** [`plugin-library`](#plugin-library), [`plugin-recommend`](#plugin-recommend), [`plugin-library-install`](#plugin-library-install), [`plugin-updates`](#plugin-updates), [`map-import`](#map-import), [`world-install`](#world-install), [`schematic-place`](#schematic-place)
 
 ## Ciclo de vida del server
 
@@ -985,4 +985,16 @@ Install a ready-made Minecraft world/map from a .zip (an https URL the user gave
 | `file` | string |  | Path to a .zip on disk |
 | `name` | string | sí | Folder name for the world |
 | `activate` | boolean |  | Set level-name to this world (default false). Restart afterwards |
+
+### schematic-place
+
+Paste a schematic file into the world without WorldEdit: Litematica (.litematic), Sponge/WorldEdit (.schem) or vanilla structure (.nbt). Reads the file, rotates it (stairs, doors and signs too) and builds it bottom-up; torches, doors, panes and plants go after the solid blocks. On a local 1.19.4+ server it runs as temporary datapack functions (hundreds of thousands of blocks in seconds); otherwise over RCON. Block-entity contents (sign text, chest items) and entities are not copied. Use dryRun first to see size and block count.
+
+| Parámetro | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `file` | string | sí | Path to the schematic (absolute, or inside <server>/schematics) |
+| `at` | string |  | "x y z" of the lowest north-west corner. Required unless dryRun |
+| `rotation` | `0` \| `90` \| `180` \| `270` |  | Clockwise rotation (default 0) |
+| `replaceAir` | boolean |  | Also clear the air inside the box (default false) |
+| `dryRun` | boolean |  |  |
 

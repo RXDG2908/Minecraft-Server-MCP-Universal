@@ -67,7 +67,8 @@ Guía práctica para manejar un server de Minecraft con el MCP `minecraft-admin`
 1. Elige un sitio lejano y vacío de un mundo plano, y haz `server-backup`.
 2. `map-import {place:"Times Square, New York", radius:400, at:"5000 -60 5000", scale:0.5, rotate:29, dryRun:true}` para ver cuántos edificios y comandos son.
 3. Sin `dryRun` lo construye por zonas de 128×128 (Midtown: unos 39 000 comandos, varios minutos). Devuelve los edificios más altos con las coordenadas de su techo y lo guarda en `server-notes` (`map:<name>`).
-4. Para un mapa ya hecho que el usuario descargó: `world-install {url, name, activate:true}` y `server-restart`.
+4. Para un mapa ya hecho que el usuario descargó: `world-install {url, name, activate:true}` y `server-restart`. Revisa antes la versión real del `level.dat` (ver limites-y-problemas).
+5. Para una construcción suelta (.litematic, .schem, .nbt): `schematic-place {file, dryRun:true}` para ver tamaño y bloques, y luego `{file, at, replaceAir:true}`.
 
 ### Armar el server con el taller de plugins
 1. Un server nuevo con `server-install` ya trae el pack esencial (a menos que pases `essentials:false`).

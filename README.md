@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-86-5fbf3b">
+  <img alt="Herramientas" src="https://img.shields.io/badge/herramientas-87-5fbf3b">
   <img alt="Versiones" src="https://img.shields.io/badge/Minecraft-1.8%20→%2026.x-3a4fa0">
   <img alt="Paper" src="https://img.shields.io/badge/Paper-RCON-d97757">
   <img alt="Licencia" src="https://img.shields.io/badge/licencia-Apache%202.0-lightgrey">
@@ -28,7 +28,7 @@
 | ✨ **Presentar** | Títulos, chat con colores, sonidos, partículas, efectos, bossbars y scoreboards. |
 | 🤖 **Automatizar 24/7** | Bienvenida, reglas con `!reglas`, comandos de chat, anuncios, filtro de malas palabras y reglas del tipo *"cuando pase X, haz Y"*. Con el plugin **McpBridge** todo sigue funcionando aunque cierres Claude. |
 | 🏰 **Construir** | Formas, edificios listos, letras gigantes, planos diseñados por Claude (incluso desde una imagen), estructuras vanilla, copiar y deshacer. |
-| 🗺️ **Mapas reales** | Construye cualquier lugar del mundo desde OpenStreetMap: cada edificio con su altura real, parques y agua. Nueva York, tu barrio o tu colegio en minutos. También instala mapas descargados (.zip). |
+| 🗺️ **Mapas reales** | Construye cualquier lugar del mundo desde OpenStreetMap: cada edificio con su altura real, parques y agua. Nueva York, tu barrio o tu colegio en minutos. También instala mapas descargados (.zip) y pega construcciones de la comunidad (.litematic, .schem, .nbt) sin WorldEdit. |
 | 🧩 **Taller de plugins** | Una biblioteca de 41 plugins confiables con descripción en español. Claude te recomienda los que le sirven a *tu* server, instala el pack esencial con cada server nuevo, revisa actualizaciones y solo elige versiones que de verdad cargan en tu Minecraft y tu Java. |
 | ☕ **Programar plugins** | Claude escribe plugins en Java, los compila contra los jars de tu propio server, los instala y los prueba. |
 | 📚 **Saber comandos exactos** | La sintaxis oficial de **52 versiones** (1.13 → 26.4), más una referencia de 1.8–1.12. Adapta cada comando a tu versión y elige el Java correcto. |
@@ -74,7 +74,7 @@ Antes de instalar, Claude te va a pedir que aceptes el [EULA de Minecraft](https
 - *"Organiza un show para mis amigos con minijuegos y un jefe final."*
 - *"Construye Times Square y el Empire State, y monta una pelea épica en la azotea."*
 
-## Herramientas (86)
+## Herramientas (87)
 
 | Área | Herramientas |
 |---|---|
@@ -148,7 +148,7 @@ Incluye el código del plugin **SuperShow**, los constructores del escenario, el
 Si eres una IA trabajando con este repo, empieza por [`CLAUDE.md`](CLAUDE.md). Las guías completas están en [`docs/ia/`](docs/ia/README.md):
 
 - [Cómo usar el MCP](docs/ia/usar-el-mcp.md): flujo de trabajo, recetas y buenas prácticas
-- [Catálogo de herramientas](docs/ia/herramientas.md): las 86 herramientas con sus parámetros
+- [Catálogo de herramientas](docs/ia/herramientas.md): las 87 herramientas con sus parámetros
 - [Límites y problemas conocidos](docs/ia/limites-y-problemas.md): lo que aprendimos rompiéndolo
 - [Desarrollar el repo](docs/ia/desarrollar.md): arquitectura, agregar herramientas, tests y versiones nuevas
 

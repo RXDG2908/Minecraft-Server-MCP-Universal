@@ -31,6 +31,7 @@ Builds use block ids and states from 1.13+. Undo needs 1.14+, and `place-structu
 | Undo | `build-history`, `build-undo` (keeps the last 8 builds) |
 | Copy an existing build | `build-capture` → saves it as a blueprint → `build-blueprint {file, rotation}` (rotates doors/stairs/panes too). `blueprint-list` |
 | A real place (city, landmark, the user's neighborhood) | `map-import {place or bbox, radius, at, scale, rotate}`: OpenStreetMap buildings with real heights. Use a far empty spot of a flat world, `server-backup` first, `dryRun:true` to see the size. scale 0.5 keeps 400 m towers under the build limit; `rotate` = the street grid angle (Manhattan 29). It returns the tallest landmarks with roof coordinates |
+| A community build (.litematic, .schem, .nbt) | `schematic-place {file, at, rotation, replaceAir, dryRun}`: no WorldEdit needed, renames old block ids, runs as datapack functions (300k blocks in seconds). Sign/chest contents and entities are not copied |
 | A downloaded map (.zip) | `world-install {url or file, name, activate}`, then `server-restart`. Only links the user gave you |
 | Persistent templates | `bridge-install` once, then `structure-save` (any size, written to disk) |
 

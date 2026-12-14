@@ -5,6 +5,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { rasterize, pointInPolygon, colourBlock, planCity, extractWorld, bboxAround } from '../src/admin/maps.js';
 import { parseNoteTable, looksLikeNoteTable } from '../src/admin/music.js';
+import { unpackSpanning, schematicCommands, upgradeBlockIds } from '../src/admin/schematic.js';
 
 test('rasterize fills a square by cell centers', (t) => {
   const runs = rasterize([[0, 0], [4, 0], [4, 3], [0, 3]]);
@@ -91,4 +92,30 @@ test('note tables (time | notes) become bass, chords and melody tracks', (t) => 
   t.is(by.melody[0].d, 500);
   t.is(by.melody[2].t, 60250);
   t.false(looksLikeNoteTable('C4 E4 G4'));
+});
+
+test('litematic spanning bit unpack reads entries across long boundaries', (t) => {
+  // 5 bits per entry: values 0..24 packed tightly into longs
+  const vals = Array.from({ length: 25 }, (_, i) => i);
+  let big = 0n; vals.forEach((v, i) => { big |= BigInt(v) << BigInt(i * 5); });
+  const longs = [big & ((1n << 64n) - 1n), (big >> 64n) & ((1n << 64n) - 1n)];
+  t.deepEqual([...unpackSpanning(longs, 5, 25)], vals);
+});
+
+test('schematic placement: runs, rotation, renamed ids, attached blocks last', (t) => {
+  // 3×2×2: bottom layer stone, top layer a torch and an old chain
+  const s = { format: 'structure' as const, size: [3, 2, 2] as [number, number, number],
+    palette: ['minecraft:air', 'minecraft:stone', 'minecraft:torch', 'minecraft:chain[axis=x]', 'minecraft:oak_stairs[facing=north,half=bottom]'],
+    blocks: new Uint32Array([1, 1, 1, 1, 1, 4, 2, 0, 0, 3, 0, 0]), entities: 0, blockEntities: 0 };
+  t.deepEqual(upgradeBlockIds(s, new Set(['iron_chain'])), ['chain→iron_chain']);
+  t.is(s.palette[3], 'minecraft:iron_chain[axis=x]');
+  const plan = schematicCommands(s, { origin: { x: 0, y: 0, z: 0 } });
+  const cmds = [...plan.tiles.values()].flatMap((x) => x.commands);
+  t.true(cmds.includes('fill 0 0 0 2 0 0 stone'));
+  t.is(cmds[cmds.length - 1].endsWith('iron_chain[axis=x]') || cmds[cmds.length - 1].endsWith('torch'), true, 'attached blocks go last');
+  t.is(plan.blocks, 8);
+  const r = schematicCommands(s, { origin: { x: 0, y: 0, z: 0 }, rotation: 90 });
+  const rc = [...r.tiles.values()].flatMap((x) => x.commands);
+  t.true(rc.some((c) => c.includes('oak_stairs[facing=east')), 'stairs turn with the build');
+  t.deepEqual(r.bounds.max, { x: 1, y: 1, z: 2 });
 });

@@ -1,12 +1,15 @@
 // Plays the "torre-heroica" scene live over one persistent RCON connection (same engine as music-play).
 // Usage: node examples/torre-heroica/show.mjs            (the real show, for the players online)
+//        node examples/torre-heroica/show.mjs --scene <name>  (any scene in music/scenes)
 //        node examples/torre-heroica/show.mjs --bots 2   (rehearsal: bots join, fight, and the log is checked)
 import fs from 'node:fs';
 import path from 'node:path';
 import { cmd, closeRcon, music, SERVER, wait, errors } from './lib.mjs';
 
 const { arrange, MusicPlayer } = await music();
-const scene = JSON.parse(fs.readFileSync(path.join(SERVER, 'music', 'scenes', 'torre-heroica.json'), 'utf8'));
+const sceneArg = process.argv.indexOf('--scene');
+const sceneName = sceneArg > 0 ? process.argv[sceneArg + 1] : 'torre-heroica';
+const scene = JSON.parse(fs.readFileSync(path.join(SERVER, 'music', 'scenes', `${sceneName}.json`), 'utf8'));
 const songsDir = path.join(SERVER, 'music', 'songs');
 const song = fs.readdirSync(songsDir).filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(fs.readFileSync(path.join(songsDir, f), 'utf8'))).find((x) => x.name === scene.song);
@@ -48,7 +51,7 @@ console.log(`■ Terminó en ${((Date.now() - t0) / 1000).toFixed(1)} s. Comando
 
 if (nBots) {
   const log = fs.readFileSync(logFile, 'utf8').slice(logFrom);
-  const kills = (log.match(/(Zombi de Netherite|Esqueleto Espadachín|Señor de la Torre) (was slain by|died)/g) ?? []).length;
+  const kills = (log.match(/(Zombi de Netherite|Esqueleto Espadachín|Señor de la Torre|Chitauri|Líder Chitauri)'?.*? (was slain by|died)/g) ?? []).length;
   console.log(`Mobs derrotados en el log: ${kills}. Jefe derrotado por un héroe: ${/Señor de la Torre was slain by Heroe/.test(log)}.`);
   for (const b of bots) b.quit();
   await wait(800);

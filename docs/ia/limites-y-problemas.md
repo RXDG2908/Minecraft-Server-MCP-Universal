@@ -50,6 +50,22 @@ Todo esto se aprendió usando el MCP con servers y jugadores reales. Si encuentr
 - **Sin `rotate`, Manhattan sale en serrucho:** su cuadrícula está girada 29°. Con `rotate:29` los edificios llenan el 87 % de su caja, contra el 49 % sin rotar.
 - Los multipolígonos (edificios con patio, mapeados como relación) no se importan todavía. Algunos edificios grandes pueden faltar.
 
+## Schematics y mapas descargados
+
+- **`schematic-place` pega .litematic, .schem y .nbt sin WorldEdit.** WorldEdit no lee .litematic, y muchas construcciones de la comunidad vienen así. Corre como funciones de datapack temporales: 337 mil bloques en 3 segundos.
+- **Si una línea de una función de datapack es inválida, el server descarta la función entera** ("Failed to load function"). Por eso `schematic-place` traduce ids viejos (`chain`→`iron_chain` en 1.21.9, `grass`→`short_grass` en 1.20.3) y omite los bloques que la versión no tiene, comparando contra `knowledge/registries`.
+- **Una función de datapack corre como máximo 65 536 comandos por llamada** (`maxCommandChainLength`). `fast-build.ts` las parte en bloques de 50 000.
+- **No se copian** el contenido de carteles y cofres ni las entidades del schematic.
+- **Los mapas de la comunidad no siempre son de la versión que dice la página.** MetroManhattan decía 1.21.11 y su `level.dat` era de 1.20.1 (DataVersion 3465), guardado con Forge. Antes de instalar, revisa el `level.dat` y busca en las regiones bloques de otros namespaces (mods), porque esos se pierden. Paper actualiza los chunks vanilla al cargarlos.
+- **Un mundo descargado puede venir en dificultad Pacífica**, y ahí `summon` de monstruos falla ("cannot be summoned in Peaceful"). Pon `difficulty hard` en los `startCommands` del show.
+- Los mapas y construcciones de terceros ("All Rights Reserved") se usan en el server del usuario, pero **no se suben al repo**. Los scripts de shows que dependen de ellos van en `server/shows/`, que está en .gitignore.
+
+## Partículas y disfraces (1.21.11)
+
+- `particle flash` pide color: `particle flash{color:[1.0,1.0,1.0,1.0]} x y z 0 0 0 0 1`.
+- **LibsDisguises** (con PacketEvents) disfraza mobs de jugador con cualquier skin, y el mob conserva su IA. Desde la consola **no acepta selectores** (`@e[...]`): invoca el mob con un `UUID:[I;a,b,c,d]` fijo y después corre `disguiseplayer <uuid> player Nombre setSkin <skin> setNameVisible false`. `setScale` agranda el disfraz. Las skins se cargan con `grabskin <archivo en plugins/LibsDisguises/Skins> <nombre>`, que las firma con MineSkin.
+- Sitios como minecraftskins.com están detrás de una verificación de Cloudflare: el usuario baja el PNG desde su navegador.
+
 ## Jugadores y skins
 
 - Con `online-mode=false`, los jugadores aparecen sin skin. Instala **SkinsRestorer**: aplica solo la skin de la cuenta premium con el mismo nombre, y `skin set <skin> <jugador>` (primero la skin) cambia cualquiera.
