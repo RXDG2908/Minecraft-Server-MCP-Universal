@@ -28,7 +28,7 @@
     "docs:tools": "node scripts/gen-tools-doc.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "minecraft-data": "^3.113.1",
     "mineflayer": "^4.37.1",
     "mineflayer-pathfinder": "^2.4.2",
